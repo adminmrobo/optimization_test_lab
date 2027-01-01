@@ -313,7 +313,7 @@ details.abbr summary{cursor:pointer;font-weight:700;color:var(--muted)}
 .ez-c p{font-weight:600}
 .ez-tb{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
 .ez-tb th,.ez-tb td{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
-.ez-tb td:first-child{white-space:nowrap;font-weight:600}
+.ez-tb td:first-child{white-space:nowrap;font-weight:600}.ez-tb td[colspan]{white-space:normal;font-weight:400}
 .dialog.lvtalk{display:flex;flex-direction:column;gap:14px;padding:18px 20px;border-radius:12px;border:1px dashed var(--rule);margin:16px 0}
 .pair{gap:20px}.pair>div{padding:18px 20px}
 .panel{padding:22px}
@@ -728,12 +728,12 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: 보폭 0.15</pre>
       <li><b>해법 셋: ① AdaGrad — 지금까지 받은 기울기를 모두 제곱해 더하고, 그 뿌리로 나눈다. ② RMSprop — 최근 기울기 위주로 보고 옛것은 흐린다. ③ AdamW — Adam 앞에 "숫자를 조금 0 쪽으로 당기는 일"을 따로 붙인다.</b></li></ol>
       <p class="ez-easy"><b>쉽게 말하면</b> Adam을 둘로 뜯어 본 것입니다. 방향만 손본 것이 모멘텀, 한 걸음의 크기만 손본 것이 AdaGrad와 RMSprop, 둘 다 한 것이 Adam입니다.</p></details>
     <div class="ez-math"><div class="ez-t">수학 수식을 어려워하는 조수가 대신 물어봅니다</div>
-      <div class="ez-q"><img data-mood="asst_e24" alt="" aria-hidden="true"><p>AdaGrad랑 RMSprop은 식이 거의 똑같아 보여요. 한 글자 차이인데 뭐가 달라지나요?</p></div>
+      <div class="ez-q"><img data-mood="asst_e24" alt="" aria-hidden="true"><p>AdaGrad랑 RMSprop은 식이 거의 똑같아 보여요. 조금 다를 뿐인데 뭐가 달라지나요?</p></div>
       <p><b>학교 수학으로 보면</b> 두 식의 차이는 <b>더하기냐, 평균이냐</b> 하나입니다. 더하기는 커지기만 하고, 평균은 다시 작아질 수 있습니다.</p>
       <table class="ez-tb"><thead><tr><th>식 조각</th><th>읽는 법</th></tr></thead><tbody>
         <tr><td>G ← G + g²</td><td>AdaGrad. 받은 기울기의 제곱을 <b>계속 더한다</b>. 더하기만 하니 G는 줄지 않는다.</td></tr>
         <tr><td>s ← 0.9 s + 0.1 g²</td><td>RMSprop. 옛 값은 0.9배로 흐리고 새 값을 0.1만큼 섞는다. 요즘 기울기가 작으면 s도 작아진다.</td></tr>
-        <tr><td>θ ← θ − η g ÷ (√G + ε)</td><td>둘 다 같은 꼴. 기울기를 그 크기로 나누니, 한 걸음의 크기가 기울기 크기와 거의 상관없어진다.</td></tr>
+        <tr><td>θ ← θ − η g ÷ (√G + ε)</td><td>둘 다 같은 꼴(RMSprop은 G 자리에 s). 기울기를 그 크기로 나누니, 한 걸음의 크기가 기울기 크기와 거의 상관없어진다.</td></tr>
         <tr><td colspan="2" style="padding:0"><details class="eqx" style="margin:4px 0"><summary>AdamW 식 조각 한 줄 더 보기 (넘어가도 괜찮아요)</summary><table class="ez-tb"><tbody><tr><td>θ ← θ − η λ θ</td><td>AdamW의 앞부분. 기울기와 상관없이, 숫자 자신에 비례해 조금 0 쪽으로 당긴다. λ(람다)가 당기는 세기(감쇠).</td></tr>
         <tr><td>그다음 Adam 한 걸음</td><td>당긴 뒤에 Adam을 그대로 한 번. 그래서 한 걸음이 두 부분이다.</td></tr></tbody></table></details></td></tr></tbody></table>
       <p><b>숫자로 한 번 해 보기</b> 같은 기울기 1을 열 번 받았다고 합시다. AdaGrad의 G는 1 → 2 → … → 10이라 나누는 수가 √10 ≈ 3.16으로 커집니다. RMSprop의 s는 0.1 → 0.19 → … → 1에 가까워져 나누는 수가 1 근처에 머뭅니다. 기울기가 줄어들면 AdaGrad의 G는 그대로지만 RMSprop의 s는 같이 줄어듭니다.</p>
@@ -744,8 +744,8 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: 보폭 0.15</pre>
     <div><div class="tr">인공지능에서는</div>AdaGrad는 드물게 나오는 단어처럼 기울기를 가끔만 받는 숫자에 큰 걸음을 내주려고 만들었습니다. 다만 오래 학습하면 걸음이 거의 멈춥니다. RMSprop은 그 점을 고쳐 긴 학습에서도 걸음이 살아 있게 했고, 여기에 방향(모멘텀)을 더한 것이 Adam입니다.</div>
   </div>
   <div class="panel">
-    <div class="ptitle">같은 보폭 η = 0.05로 출발했을 때, 한 걸음의 실제 크기(가로 방향)가 걸음마다 어떻게 변하나</div>
-    <canvas id="cvx1" aria-label="AdaGrad와 RMSprop의 걸음 크기 변화"></canvas>
+    <div class="ptitle">같은 η = 0.05로 출발했을 때, 기울기에 실제로 곱해지는 보폭(가로 방향)이 어떻게 변하나</div>
+    <div class="cwrap"><canvas id="cvx1" aria-label="AdaGrad와 RMSprop의 실제 보폭 변화"></canvas></div>
     <div class="insight" id="ix1" aria-live="polite"></div>
   </div>
   <div class="panel">
@@ -764,7 +764,7 @@ torch.optim.RMSprop(params, lr=0.05, alpha=0.9)      # 요즘 것 위주로 평�
 torch.optim.AdamW(params, lr=0.15, weight_decay=0.005)  # Adam + 숫자를 조금 0 쪽으로</pre>
     <p>alpha가 위 식의 0.9, weight_decay가 λ입니다. 이 페이지의 계산은 같은 규칙을 브라우저에서 직접 계산한 것입니다.</p></details>
   <div class="assume"><b>이 연습의 가정</b> 지형·출발점·도착 기준은 연습 5와 같습니다. 보폭은 걸음법마다 따로 정했습니다(적응형은 η의 뜻이 달라 같은 값으로 맞출 수 없습니다). 위 그래프만 AdaGrad와 RMSprop에 같은 η 0.05를 주어 "식의 차이"만 드러나게 했습니다. <b>설정에 대한 솔직한 말</b> 이 골짜기에서 AdamW의 감쇠는 숫자를 원점 쪽으로 당기는데, 도착점이 원점이 아니라서 감쇠가 커질수록 손해만 납니다. AdamW가 왜 쓰이는지는 이 지형으로는 보일 수 없습니다 — 아래 한계를 보세요.</div>
-  <p class="lim"><b>이 연습의 한계</b> ① 여기 순위는 이 지형, 이 보폭에서의 결과입니다. 보폭을 걸음법마다 충분히 조정하면 순위가 바뀝니다(연습 6에서 직접 해 보세요). ② AdamW의 감쇠는 <b>처음 보는 데이터에서 더 잘 맞히게 하려고</b> 쓰는 장치입니다. 이 페이지처럼 지형이 고정되어 있고 도착점만 맞히면 되는 문제에서는 도움이 될 수 없고, 여기서 보여 준 것은 "한 걸음이 두 부분으로 나뉜다"는 모양뿐입니다. ③ AdaGrad가 느리게 나온 것은 걸음이 줄기만 하기 때문인데, 학습을 짧게 끝내거나 기울기를 가끔만 받는 숫자가 많은 문제에서는 같은 성질이 오히려 장점이 됩니다.</p>
+  <p class="lim"><b>이 연습의 한계</b> ① 여기 순위는 이 지형, 이 보폭에서의 결과입니다. 보폭을 걸음법마다 다시 조정하면 순위가 바뀔 수 있습니다(연습 6에서 앞의 세 걸음법으로 직접 해 보세요). ② AdamW의 감쇠는 <b>처음 보는 데이터에서 더 잘 맞히게 하려고</b> 쓰는 장치입니다. 이 페이지처럼 지형이 고정되어 있고 도착점만 맞히면 되는 문제에서는 도움이 될 수 없고, 여기서 보여 준 것은 "한 걸음이 두 부분으로 나뉜다"는 모양뿐입니다. ③ AdaGrad가 느리게 나온 것은 걸음이 줄기만 하기 때문인데, 학습을 짧게 끝내거나 기울기를 가끔만 받는 숫자가 많은 문제에서는 같은 성질이 오히려 장점이 됩니다.</p>
   <div class="quiz" data-quiz="p5x"></div>
 </div></section>
 
@@ -835,8 +835,8 @@ torch.optim.AdamW(params, lr=0.15, weight_decay=0.005)  # Adam + 숫자를 조�
     <tr><td style="color:var(--r2)"><b>모멘텀 (X2)</b></td><td>앞 걸음 속도의 β배를 이어 받는다</td><td>완만하고 긴 길에서 가속</td><td>β와 η가 둘 다 크면 튕겨 나간다</td></tr>
     <tr><td style="color:var(--r3)"><b>Adam (X3)</b></td><td>방향마다 기울기 크기로 나눠 보폭을 맞춘다</td><td>휘어지고 방향마다 가파름이 다른 지형</td><td>바닥 근처에서 보폭이 줄지 않아 맴돌 수 있다</td></tr>
     <tr><td style="color:var(--r4)"><b>AdaGrad</b></td><td>받은 기울기의 제곱을 모두 더해 그 뿌리로 나눈다</td><td>기울기를 가끔만 받는 숫자가 많을 때(드문 단어 등), 짧은 학습</td><td>더하기만 하니 걸음이 줄기만 해서 긴 학습에서 거의 멈춘다</td></tr>
-    <tr><td style="color:var(--r5)"><b>RMSprop</b></td><td>기울기 제곱을 요즘 것 위주로 평균 내어 나눈다</td><td>긴 학습 — 걸음이 다시 커질 수 있다</td><td>방향은 손대지 않아 여전히 흔들린다. 보폭을 키우면 쉽게 튕긴다</td></tr>
-    <tr><td style="color:var(--r6)"><b>AdamW</b></td><td>숫자를 조금 0 쪽으로 당긴 뒤 Adam 한 걸음</td><td>처음 보는 데이터에서 더 잘 맞히게 할 때. 요즘 큰 모델의 기본값</td><td>당기는 세기 λ를 키우면 맞혀야 할 답에서 멀어진다</td></tr>
+    <tr><td style="color:var(--r5)"><b>RMSprop</b></td><td>기울기 제곱을 요즘 것 위주로 평균 내어 나눈다</td><td>긴 학습 — 걸음이 다시 커질 수 있다</td><td>방향은 손대지 않아 여전히 흔들린다. 보폭을 키우면 바닥 근처에서 맴돌 수 있다</td></tr>
+    <tr><td style="color:var(--r6)"><b>AdamW</b></td><td>숫자를 조금 0 쪽으로 당긴 뒤 Adam 한 걸음</td><td>처음 보는 데이터에서 더 잘 맞히게 할 때. 요즘 큰 모델에서 널리 쓴다</td><td>당기는 세기 λ를 키우면 맞혀야 할 답에서 멀어진다</td></tr>
   </tbody></table></div>
   <p class="lim" style="margin-top:8px"><b>여섯을 한 줄로</b> 걸음의 <b>방향</b>만 손본 것이 모멘텀, <b>크기</b>만 손본 것이 AdaGrad·RMSprop(더하기냐 평균이냐가 둘의 차이), <b>둘 다</b> 손본 것이 Adam, 거기에 <b>0 쪽으로 당기기</b>를 따로 붙인 것이 AdamW입니다.</p>
   <h3>용어 대응 카드</h3>
@@ -1369,21 +1369,21 @@ var TRG=OM.trace(TVAL,'adagrad',{eta:0.05},200),TRR=OM.trace(TVAL,'rmsprop',{eta
 var vx1=V($('#cvx1'),function(){
   U.plot($('#cvx1'),{xr:[0,200],yr:[0.008,1],logy:true,
     xt:[0,50,100,150,200],yt:[0.01,0.03,0.1,0.3,1],
-    yf:function(v){return v>=1?'1':(''+v);},xl:'걸음 수',yl:'한 걸음의 실제 크기',
+    yf:function(v){return v>=1?'1':(''+v);},xl:'걸음 수',yl:'실제 보폭',
     series:[{pts:TRG.fx,color:rc('x4'),name:'AdaGrad',width:2.4},
             {pts:TRR.fx,color:rc('x5'),name:'RMSprop',width:2.4}],
-    stamp:'설명용 예시',aria:'AdaGrad의 걸음 크기는 계속 줄고, RMSprop은 줄었다가 다시 커진다'});});
-U.ins($('#ix1'),[['m','같은 η 0.05로 출발했는데 3걸음째에 둘 다 0.044까지 줄었습니다. 여기서부터 갈립니다.'],
-  ['r','AdaGrad는 계속 줄기만 해서 200걸음째에 0.0136 — 첫 걸음의 5.4%입니다. 제곱을 더하기만 하니 나누는 수가 줄 수 없습니다.'],
-  ['g','RMSprop은 106걸음째에 0.1281까지 다시 커졌습니다(최솟값의 2.9배). 옛 기울기가 흐려지면서 걸음이 되살아난 것입니다.'],
-  ['a','200걸음 뒤 도착점까지 남은 거리: AdaGrad 3.91, RMSprop 0.33. 걸음이 되살아나는지가 이만큼 갈라놓습니다.']]);
+    stamp:'설명용 예시',aria:'AdaGrad의 실제 보폭은 계속 줄고, RMSprop은 줄었다가 다시 커진다'});});
+U.ins($('#ix1'),[['m','세로축은 기울기에 실제로 곱해지는 수(η ÷ √G, η ÷ √s)입니다. 3걸음째에 AdaGrad는 0.0724, RMSprop은 0.0442로 둘 다 크게 줄었습니다. 그 뒤가 다릅니다.'],
+  ['r','AdaGrad는 계속 줄기만 해서 200걸음째에 0.0136 — 첫 값 0.2500의 5.4%입니다. 제곱을 더하기만 하니 나누는 수가 줄 수 없습니다.'],
+  ['g','RMSprop은 106걸음째에 0.1281까지 다시 커졌습니다(최솟값의 2.9배). 옛 기울기가 흐려지면서 보폭이 되살아난 것입니다.'],
+  ['a','200걸음 뒤 도착점까지 남은 거리: AdaGrad 3.91, RMSprop 0.33. 같은 η를 주면 이만큼 벌어집니다. 다만 AdaGrad도 η를 1.5로 키우면 331걸음에 도착합니다(아래 표).']]);
 
 var WD=[0,0.005,0.02,0.05];
 function upxw(d){var r=OM.race(TVAL,'adamw',{eta:0.15,decay:d}),w0=2,w1=w0-0.15*d*w0;
   var it=[['m','숫자 하나가 2.0이고 Adam 한 걸음의 크기가 0.15라고 하면: ① 감쇠로 2.0 → '+w1.toFixed(4)+' ② 그다음 Adam 한 걸음으로 '+(w1-0.15).toFixed(4)+'. 감쇠는 기울기와 상관없이 늘 숫자 자신에 비례해 당깁니다.']];
   if(d===0)it.push(['g','감쇠 0이면 AdamW는 Adam과 똑같습니다. 도착 '+r.steps+'걸음.']);
   else if(r.steps)it.push([d<=0.005?'g':'a','감쇠 '+d+' → 도착 '+r.steps+'걸음.'+(d>0.005?' 당기는 힘이 커져 도착이 늦어졌습니다.':' Adam과 거의 같습니다.')]);
-  else it.push(['r','감쇠 '+d+' → 800걸음 안에 도착하지 못했습니다. 원점 쪽으로 당기는 힘이 골짜기를 내려가는 힘을 이겼습니다.']);
+  else it.push(['r','감쇠 '+d+' → 800걸음 안에 도착하지 못했습니다. 원점 쪽으로 당기는 힘 때문에 도착점 바로 앞(거리 약 0.16)에 머물고, 도착 기준 0.1 안으로 들어가지 못합니다.']);
   it.push(['m','이 골짜기의 도착점은 원점이 아닙니다. 그래서 여기서 감쇠는 손해만 납니다 — AdamW를 쓰는 진짜 이유는 아래 한계를 보세요.']);
   U.ins($('#ixw'),it);}
 U.btns($('#bxw'),WD.map(function(d){return [d,'감쇠 λ = '+d];}),0.005,upxw);upxw(0.005);
@@ -1396,7 +1396,7 @@ U.btns($('#bxw'),WD.map(function(d){return [d,'감쇠 λ = '+d];}),0.005,upxw);u
              x3:'방향과 걸음 크기를 둘 다 손봤다.',
              x4:'걸음 크기만 손봤는데, 그마저 줄기만 한다.',
              x5:'걸음 크기만 손봤다. 되살아나지만 방향은 여전히 흔들린다.',
-             x6:'Adam과 같고, 감쇠 0.005만큼 늦다.'}[k],
+             x6:'Adam에 감쇠를 붙였다. 이 골짜기에서는 2걸음 늦다.'}[k],
         eta={x1:'η 0.06',x2:'η 0.06 · β 0.7',x3:'η 0.15',x4:'η 1.5',x5:'η 0.05',x6:'η 0.15 · λ 0.005'}[k];
     return '<tr><td style="color:var('+RC[k]+')"><b>'+RM[k]+'</b></td><td>'+eta+'</td><td><b>'+st+'</b></td><td>'+rk+'</td><td>'+why+'</td></tr>';}).join('');
   $('#tbx6').innerHTML='<table class="cmp"><thead><tr><th>걸음법</th><th>설정</th><th>도착</th><th>순위</th><th>왜 그런가</th></tr></thead><tbody>'+rows+'</tbody></table>';})();
@@ -1478,8 +1478,8 @@ U.Study({quiz:{
  p4:[{q:'η = 0.3에서 x가 바닥(1)을 사이에 두고 1.175 → 0.832 → 1.109처럼 흔들렸다. 가장 알맞은 조치는?',o:['보폭을 조금 줄인다','보폭을 더 키운다','기울기의 부호를 바꾼다'],a:0,why:'바닥을 지나칠 만큼 걸음이 크다는 신호입니다. η = 0.2나 0.1이면 흔들림이 줄어듭니다.',hint:'연습 4 (나)의 표에서 0.2와 0.3을 비교해 보세요.'}],
  p5:[{q:'휘어진 골짜기에서 바닐라 SGD가 느렸던 가장 큰 이유는?',o:['가파른 벽 때문에 보폭을 작게 잡아야 해서 완만한 바닥길에서 기어갔다','기울기를 잘못 계산했다','출발점이 가장 멀었다'],a:0,why:'세 사람의 출발점과 기울기 계산은 같습니다. 차이는 걸음 규칙과 보폭입니다.',hint:'연습 5의 "왜 이 방법을 쓰나" 2번.'},
      {q:'Adam의 첫 걸음 크기는 기울기가 0.01일 때와 100일 때 어떻게 다른가?',o:['거의 같다 (약 η)','100일 때 1만 배 크다','0.01일 때 더 크다'],a:0,why:'첫 걸음에서 m̂ ÷ √v̂ = g ÷ |g| = ±1이라 크기는 η입니다. 기울기 크기를 나눠 없애는 것이 Adam의 핵심입니다.',hint:'조수 수식 상자의 "숫자로 한 번 해 보기".'}],
- p5x:[{q:'AdaGrad의 한 걸음이 갈수록 작아지기만 하는 이유는?',o:['받은 기울기의 제곱을 계속 더하기만 해서 나누는 수가 줄 수 없다','기울기를 잘못 계산해서','학습률 η를 걸음마다 줄이도록 정해 두어서'],a:0,why:'G ← G + g²는 더하기뿐이라 G는 절대 줄지 않습니다. 그 뿌리로 나누니 걸음은 줄기만 합니다.',hint:'AdaGrad와 RMSprop의 식에서 다른 글자 하나를 보세요.'},
-     {q:'RMSprop의 걸음이 다시 커질 수 있는 이유는?',o:['옛 기울기를 0.9배로 흐리기 때문에, 요즘 기울기가 작아지면 나누는 수도 작아진다','기울기의 부호를 뒤집기 때문에','관성 β를 함께 쓰기 때문에'],a:0,why:'s ← 0.9 s + 0.1 g²는 평균에 가까워서 최근 기울기가 작아지면 s도 작아집니다. 이 페이지에서는 106걸음째에 최솟값의 2.9배까지 되살아났습니다.',hint:'그래프에서 초록 선이 내려갔다가 올라가는 곳을 보세요.'},
+ p5x:[{q:'AdaGrad의 실제 보폭이 갈수록 줄기만 하는 이유는?',o:['받은 기울기의 제곱을 계속 더하기만 해서 나누는 수가 줄 수 없다','기울기를 잘못 계산해서','학습률 η를 걸음마다 줄이도록 정해 두어서'],a:0,why:'G ← G + g²는 더하기뿐이라 G는 절대 줄지 않습니다. 그 뿌리로 나누니 실제 보폭은 줄기만 합니다.',hint:'AdaGrad와 RMSprop의 식에서 다른 곳 하나를 보세요.'},
+     {q:'RMSprop의 실제 보폭이 다시 커질 수 있는 이유는?',o:['옛 기울기를 0.9배로 흐리기 때문에, 요즘 기울기가 작아지면 나누는 수도 작아진다','기울기의 부호를 뒤집기 때문에','관성 β를 함께 쓰기 때문에'],a:0,why:'s ← 0.9 s + 0.1 g²는 평균에 가까워서 최근 기울기가 작아지면 s도 작아집니다. 이 페이지에서는 106걸음째에 최솟값의 2.9배까지 되살아났습니다.',hint:'그래프에서 초록 선이 내려갔다가 올라가는 곳을 보세요.'},
      {q:'이 골짜기에서 AdamW의 감쇠를 키울수록 도착이 늦어졌다. 가장 알맞은 해석은?',o:['감쇠는 숫자를 원점 쪽으로 당기는데 도착점이 원점이 아니라서, 이 문제에서는 도움이 될 수 없다','AdamW가 Adam보다 원래 나쁜 걸음법이다','감쇠 값이 잘못 계산되었다'],a:0,why:'감쇠는 처음 보는 데이터에서 더 잘 맞히게 하려는 장치입니다. 지형이 고정되고 도착점만 맞히면 되는 이 문제는 그 효과를 잴 수 있는 자리가 아닙니다.',hint:'이 연습의 한계 ②를 보세요.'}],
  p6:[{q:'β 0.9, η 0.10에서 X2가 튕겨 나갔다. 가장 알맞은 설명은?',o:['관성과 보폭이 함께 커서 가파른 벽에서 멈추지 못했다','Adam보다 느려서 탈락했다','지형이 둥근 그릇이라서'],a:0,why:'모멘텀의 속도는 최대 1 ÷ (1 − β)배까지 커집니다. β 0.9면 10배, 여기에 보폭까지 크면 벽을 넘어갑니다.',hint:'미션 2의 힌트를 보세요.'}],
  duel:[{q:'대결 결과를 반영해 결론을 가장 잘 고친 것은?',o:['"Adam은 휘어지고 방향마다 가파름이 다른 지형에서 특히 강하다"','"Adam은 언제나 1등이다"','"모멘텀이 언제나 1등이다"'],a:0,why:'둥근 그릇에서는 모멘텀이 1등이었고, 나머지 두 지형에서는 Adam이 1등이었습니다. 결론에 조건을 붙입니다.',hint:'반례가 하나라도 있으면 "언제나"는 쓸 수 없습니다.'}]

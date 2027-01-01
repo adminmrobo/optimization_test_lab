@@ -313,7 +313,7 @@ details.abbr summary{cursor:pointer;font-weight:700;color:var(--muted)}
 .ez-c p{font-weight:600}
 .ez-tb{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
 .ez-tb th,.ez-tb td{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
-.ez-tb td:first-child{white-space:nowrap;font-weight:600}
+.ez-tb td:first-child{white-space:nowrap;font-weight:600}.ez-tb td[colspan]{white-space:normal;font-weight:400}
 .dialog.lvtalk{display:flex;flex-direction:column;gap:14px;padding:18px 20px;border-radius:12px;border:1px dashed var(--rule);margin:16px 0}
 .pair{gap:20px}.pair>div{padding:18px 20px}
 .panel{padding:22px}
@@ -355,7 +355,7 @@ details.eqx[open] summary{margin-bottom:6px}
 
 </style>
 <style>
-:root{--r1:#c23d72;--r2:#0b7f88;--r3:#a86f00}
+:root{--r1:#c23d72;--r2:#0b7f88;--r3:#a86f00;--r4:#6a3fb5;--r5:#2e7d32;--r6:#b4451f}
 .sub{font-size:13px;color:var(--muted);font-weight:500;margin-left:6px}
 .tag{display:inline-block;font-size:12.5px;color:var(--terrain);border:1px solid #bfe3e4;background:#f3fbfb;border-radius:999px;padding:1px 10px;margin:0 6px 6px 0}
 .assume{border:1px dashed var(--terrain);background:#f4fbfb;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:14.5px}
@@ -414,7 +414,7 @@ details.eqx[open] summary{margin-bottom:6px}
 <nav class="top" aria-label="Jump to section"><div class="row">
   <a class="logo" href="#top">Optimization <i>Practice Room</i></a>
   <div class="links">
-    <a href="#prologue">Prologue</a><a href="#map">Big picture</a><a href="#p1">① Slope</a><a href="#p2">② Rate of change</a><a href="#p3">③ Zero slope</a><a href="#p4">④ Small increments</a><a href="#p5">Race</a><a href="#p6">Practice ground</a><a href="#duel">Showdown</a><a href="#sum">Summary</a><a href="#kg">Index</a><a href="#export">Export</a>
+    <a href="#prologue">Prologue</a><a href="#map">Big picture</a><a href="#p1">① Slope</a><a href="#p2">② Rate of change</a><a href="#p3">③ Zero slope</a><a href="#p4">④ Small increments</a><a href="#p5">Race</a><a href="#p5x">Three more</a><a href="#p6">Practice ground</a><a href="#duel">Showdown</a><a href="#sum">Summary</a><a href="#kg">Index</a><a href="#export">Export</a>
   </div>
 </div></nav>
 
@@ -432,7 +432,7 @@ details.eqx[open] summary{margin-bottom:6px}
   <div class="eyebrow">Optimization Practice Room · Hands-on edition · Read alongside the bowl series on coordinate axes</div>
   <h1>Optimization Lab — Secret practice by X1, X2, and X3</h1>
   <p class="question">Once you know the four meanings of the derivative, can you also read the race of "real" optimization?</p>
-  <p class="lead">Night after night someone kept the lab light on and practiced. They were the new recruits X1, X2, and X3, hiding their identities. This page follows the practice those three secretly did. ① Slope ② Rate of change ③ Zero slope ④ Small increments: one curve confirms the four meanings of the derivative, and then the three step methods (vanilla SGD, momentum, and Adam) that move by that rule race down a curved valley. At the end, you change the step size and the terrain yourself and try to flip the ranking.</p>
+  <p class="lead">Night after night someone kept the lab light on and practiced. They were the new recruits X1, X2, and X3, hiding their identities. This page follows the practice those three secretly did. ① Slope ② Rate of change ③ Zero slope ④ Small increments: one curve confirms the four meanings of the derivative, and then six step methods that move by that rule (vanilla SGD, momentum, Adam, AdaGrad, RMSprop, and AdamW) are compared in a curved valley. At the end, you change the step size and the terrain yourself and try to flip the ranking.</p>
   <p class="byline">By Ahn Sangsun (CEO, M-Robo Inc.) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">About the author</a> · 2026-11-23 · v1.2</p>
   <div class="start"><b>If this is your first time</b>, go through Exercise 1 → 2 → 3 → 4 → Race → Practice ground in order. Wherever a formula appears, the assistant Haru asks on your behalf, and you calculate with small numbers. If calculus is brand new to you, you may want to read <a href="https://adminmrobo.github.io/optimization_3d_map/first_step_1.html">First steps in optimization ①</a> first.</div>
   <div class="kpis" aria-label="Number summary">
@@ -448,10 +448,10 @@ details.eqx[open] summary{margin-bottom:6px}
   <ol class="plain3">
     <li><b>What</b> You turn the four meanings of the derivative by hand, using one curve and one valley, into the "one step" of machine learning.</li>
     <li><b>Why it matters</b> When model training is slow or suddenly breaks, the cause usually lies in the choice of step size (learning rate) and step method.</li>
-    <li><b>At work</b> When someone says "Adam is fine, right?", you can ask back, "Did you check whether that holds on this data's terrain?"</li>
+    <li><b>At work</b> When someone says "Adam is fine, right?", you can ask back, "Did you check whether that holds on this data's terrain, and did you tune the step size for each method?"</li>
   </ol>
   <p class="plain-note">You don't need to know code or formulas. Wherever a formula appears in an exercise, the assistant Haru asks on your behalf and works it out with school math and single numbers. You only need to move the sliders and buttons.</p>
-  <details class="abbr"><summary>English abbreviations and symbol guide (7 items)</summary><div class="abbr-list">
+  <details class="abbr"><summary>English abbreviations and symbol guide (10 items)</summary><div class="abbr-list">
     <div><b>dy/dx (dee-why dee-ex)</b> <span>derivative</span> — the ratio at which y moves when x moves a tiny bit. That is, the slope of the tangent line.</div>
     <div><b>Δ (delta)</b> <span>change</span> — "how much it changed". Δx is the change in x.</div>
     <div><b>η (eta)</b> <span>learning rate · step size</span> — the number multiplied by the slope to set the size of one step.</div>
@@ -459,6 +459,9 @@ details.eqx[open] summary{margin-bottom:6px}
     <div><b>SGD</b> <span>Stochastic Gradient Descent</span> — the most basic step method, walking opposite the slope. On this page, data is not split, so it is the same as "vanilla (basic) gradient descent".</div>
     <div><b>Momentum</b> <span>gradient descent with inertia</span> — like a rolling ball, it carries the speed of the previous step forward.</div>
     <div><b>Adam</b> <span>Adaptive Moment Estimation</span> — a step method that measures the slope size in each direction and adjusts the step size on its own. ε (epsilon) is a tiny number added to avoid dividing by zero.</div>
+    <div><b>AdaGrad</b> <span>Adaptive Gradient</span> — a step method that adds up the squares of every slope received so far and divides by the square root of that sum, giving each number its own step size.</div>
+    <div><b>RMSprop</b> <span>Root Mean Square propagation</span> — a step method that averages the squared slopes with more weight on recent ones, then divides by the square root. Its steps can grow again.</div>
+    <div><b>AdamW</b> <span>Adam with decoupled Weight decay</span> — a step method that adds a separate move before each Adam step: pulling the numbers slightly toward 0. λ (lambda) is the strength of the pull.</div>
   </div></details>
 </div></section>
 
@@ -714,6 +717,57 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: step size 0.15</pre>
   <div class="quiz" data-quiz="p5"></div>
 </div></section>
 
+<!-- 연습 5+ 보폭을 스스로 정하는 셋 -->
+<section class="sec" id="p5x" aria-labelledby="h-p5x"><div class="wrap">
+  <h2 id="h-p5x"><span class="hex">5+</span>Exercise 5+ — Three that set their own step size <span class="sub">AdaGrad · RMSprop · AdamW</span></h2>
+  <span class="tag">Method: three more step methods</span><span class="tag">Settings: AdaGrad η 1.5 · RMSprop η 0.05 · AdamW η 0.15 · decay 0.005</span>
+  <div class="easy">
+    <details class="ez-why" open><summary>Why use this method</summary><ol>
+      <li>Problem: Adam came first in Exercise 5, but Adam does two things at once, so we can't tell which one made the difference.</li>
+      <li>Limit of the previous method: momentum only adjusted <b>the direction of travel</b>; for the size of a step it used the same η in every direction.</li>
+      <li><b>Three fixes: ① AdaGrad — square every slope received so far, add them up, and divide by the square root. ② RMSprop — look mostly at recent slopes and let old ones fade. ③ AdamW — before Adam, add a separate move that "pulls the numbers slightly toward 0".</b></li></ol>
+      <p class="ez-easy"><b>Put simply</b> we are taking Adam apart. Momentum adjusts only the direction, AdaGrad and RMSprop adjust only the size of a step, and Adam does both.</p></details>
+    <div class="ez-math"><div class="ez-t">The assistant, who finds math formulas hard, asks on your behalf</div>
+      <div class="ez-q"><img data-mood="asst_e24" alt="" aria-hidden="true"><p>The AdaGrad and RMSprop formulas look almost the same. They differ only a little, so what does that change?</p></div>
+      <p><b>Seen through school math</b> there is just one difference between the two formulas: <b>a sum or an average</b>. A sum only grows, while an average can get smaller again.</p>
+      <table class="ez-tb"><thead><tr><th>Formula pieces</th><th>How to read it</th></tr></thead><tbody>
+        <tr><td>G ← G + g²</td><td>AdaGrad. <b>Keep adding</b> the square of each slope. Since we only add, G never shrinks.</td></tr>
+        <tr><td>s ← 0.9 s + 0.1 g²</td><td>RMSprop. Fade the old value to 0.9 of itself and mix in 0.1 of the new one. When recent slopes are small, s gets small too.</td></tr>
+        <tr><td>θ ← θ − η g ÷ (√G + ε)</td><td>Both have the same form (RMSprop has s in place of G). Dividing the slope by its own size makes the size of a step almost independent of the size of the slope.</td></tr>
+        <tr><td colspan="2" style="padding:0"><details class="eqx" style="margin:4px 0"><summary>See one more formula piece for AdamW (fine to skip)</summary><table class="ez-tb"><tbody><tr><td>θ ← θ − η λ θ</td><td>The first part of AdamW. Regardless of the slope, it pulls the number slightly toward 0, in proportion to the number itself. λ (lambda) is the strength of the pull (the decay).</td></tr>
+        <tr><td>Then one Adam step</td><td>After the pull, do one ordinary Adam step. That is why a single step has two parts.</td></tr></tbody></table></details></td></tr></tbody></table>
+      <p><b>Try once with a number</b> Suppose you receive the same slope, 1, ten times. AdaGrad's G goes 1 → 2 → … → 10, so the divisor grows to √10 ≈ 3.16. RMSprop's s goes 0.1 → 0.19 → … and approaches 1, so the divisor stays near 1. When the slopes get smaller, AdaGrad's G stays put, but RMSprop's s gets smaller with them.</p>
+      <div class="ez-q ez-c"><img data-mood="asst_e19" alt="" aria-hidden="true"><p>Ah, AdaGrad means "everything so far" and RMSprop means "only lately". So that's why one only shrinks and the other can grow again!</p></div></div>
+  </div>
+  <div class="pair">
+    <div><div class="tl">In everyday terms</div>AdaGrad is someone who sets the remaining budget by adding up everything spent that day. Spend a lot in the morning and the evening has to be very frugal; that record is never erased. RMSprop looks only at the last few days, so after spending little for a while it spends more freely again.</div>
+    <div><div class="tr">In artificial intelligence</div>AdaGrad was made to give large steps to numbers that receive a slope only now and then, like rare words. But in long training its steps almost stop. RMSprop fixed that so steps stay alive in long training, and adding direction (momentum) to it gives Adam.</div>
+  </div>
+  <div class="panel">
+    <div class="ptitle">Starting with the same η = 0.05, how the step size actually multiplied by the slope (horizontal direction) changes</div>
+    <div class="cwrap"><canvas id="cvx1" aria-label="How the effective step sizes of AdaGrad and RMSprop change"></canvas></div>
+    <div class="insight" id="ix1" aria-live="polite"></div>
+  </div>
+  <div class="panel">
+    <div class="ptitle">One AdamW step has two parts — try changing the decay strength (curved valley, η 0.15)</div>
+    <div class="ctrl"><div class="group" id="bxw"></div></div>
+    <div class="insight" id="ixw" aria-live="polite"></div>
+  </div>
+  <div class="panel">
+    <div class="ptitle">Steps each of the six methods took to reach the goal in the same valley — each has its own step size</div>
+    <div class="tblwrap" id="tbx6"></div>
+  </div>
+  <details class="fold"><summary>In real code (you don't need to know it)</summary>
+    <p>In PyTorch these three are one line each as well. Just read the meaning.</p>
+    <pre>torch.optim.Adagrad(params, lr=1.5)                  # add up everything so far, then divide
+torch.optim.RMSprop(params, lr=0.05, alpha=0.9)      # average mostly recent ones, then divide
+torch.optim.AdamW(params, lr=0.15, weight_decay=0.005)  # Adam + pull the numbers slightly toward 0</pre>
+    <p>alpha is the 0.9 in the formula above, and weight_decay is λ. The numbers on this page are computed directly in your browser with the same rules.</p></details>
+  <div class="assume"><b>Assumptions of this exercise</b> The terrain, start, and arrival rule are the same as in Exercise 5. Each step method has its own step size (for adaptive methods η means something different, so they can't be matched with one value). Only the graph above gives AdaGrad and RMSprop the same η 0.05, so that only the difference between the formulas shows. <b>An honest note on the settings</b> In this valley, AdamW's decay pulls the numbers toward the origin, but the goal is not the origin, so more decay only hurts. This terrain cannot show why AdamW is used — see the limits below.</div>
+  <p class="lim"><b>Limits of this exercise</b> ① The ranking holds for this terrain and these step sizes. If you retune the step size for each method, the ranking can change (try it with the first three methods in Exercise 6). ② AdamW's decay is a device for <b>doing better on data the model has never seen</b>. It cannot help in a problem like this one, where the terrain is fixed and you only need to hit the goal; all we showed here is that "one step splits into two parts". ③ AdaGrad came out slow because its steps only shrink, but that same property becomes an advantage when training is short or when many numbers receive a slope only now and then.</p>
+  <div class="quiz" data-quiz="p5x"></div>
+</div></section>
+
 <!-- 연습 6 실전 연습장 -->
 <section class="sec" id="p6" aria-labelledby="h-p6"><div class="wrap">
   <h2 id="h-p6"><span class="hex">6</span>Exercise 6 — Practice lab: flip the ranking <span class="sub">Your turn</span></h2>
@@ -768,7 +822,7 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: step size 0.15</pre>
 
 <!-- 정리 -->
 <section class="sec" id="sum" aria-labelledby="h-sum"><div class="wrap">
-  <h2 id="h-sum">Summary — four meanings and three optimizers</h2>
+  <h2 id="h-sum">Summary — four meanings and six optimizers</h2>
   <div class="biz"><b>Three sentences for the team lead — when receiving a training report</b>① What to ask: "What are the optimizer and learning rate, and did you run them side by side with other settings?" ② Warning signs: an error curve that suddenly spikes or keeps falling forever, or a report showing the result of only one setting. ③ What to request: training and validation error curves by step count, and a table of results with the learning rate changed two or three ways.</div>
   <div class="tblwrap"><table class="cmp"><thead><tr><th>The meaning of the derivative</th><th>What optimization does</th><th>Practice</th></tr></thead><tbody>
     <tr><td>① Slope (tangent)</td><td>Tells you which way is downhill. Move opposite to the slope.</td><td>1</td></tr>
@@ -780,7 +834,11 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: step size 0.15</pre>
     <tr><td style="color:var(--r1)"><b>Vanilla SGD (X1)</b></td><td>Opposite the slope by η</td><td>A round bowl-like terrain, with the step size well matched</td><td>If steepness differs by direction, choosing the step size is hard</td></tr>
     <tr><td style="color:var(--r2)"><b>Momentum (X2)</b></td><td>Inherits β times the previous step's velocity</td><td>Speeds up on long gentle slopes</td><td>If β and η are both large, it bounces out</td></tr>
     <tr><td style="color:var(--r3)"><b>Adam (X3)</b></td><td>Scales the step by direction using slope magnitude</td><td>A curved terrain where steepness differs by direction</td><td>Near the bottom the step doesn't shrink, so it can circle around</td></tr>
+    <tr><td style="color:var(--r4)"><b>AdaGrad</b></td><td>Adds up the squares of all slopes received and divides by the square root</td><td>When many numbers receive a slope only now and then (rare words, for example), and for short training</td><td>It only adds, so steps only shrink and almost stop in long training</td></tr>
+    <tr><td style="color:var(--r5)"><b>RMSprop</b></td><td>Averages squared slopes, weighted toward recent ones, and divides by the square root</td><td>Long training — steps can grow again</td><td>It leaves the direction alone, so it still wobbles. With a larger step size it can circle near the bottom</td></tr>
+    <tr><td style="color:var(--r6)"><b>AdamW</b></td><td>Pulls the numbers slightly toward 0, then takes one Adam step</td><td>When you want to do better on unseen data. Widely used for today's large models</td><td>A larger pull λ moves you away from the answer you need to hit</td></tr>
   </tbody></table></div>
+  <p class="lim" style="margin-top:8px"><b>The six in one line</b> Momentum adjusts only the <b>direction</b> of a step; AdaGrad and RMSprop adjust only its <b>size</b> (a sum or an average is the difference between them); Adam adjusts <b>both</b>; and AdamW adds a separate <b>pull toward 0</b>.</p>
   <h3>Term correspondence card</h3>
   <div class="gloss">
     <div><b>Tangent</b> = a straight line that just touches the curve at a point. Its slope is the derivative.</div>
@@ -789,6 +847,9 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: step size 0.15</pre>
     <div><b>Learning rate (step size) η</b> = the number multiplied by the slope to set the size of one step.</div>
     <div><b>Inertia β</b> = how much of the previous step's velocity is kept.</div>
     <div><b>Adam</b> = an optimizer that scales the step by direction using the mean (direction) and root mean square (magnitude) of the slope.</div>
+    <div><b>AdaGrad's G</b> = the sum of the squares of all slopes received so far. It only adds, so it never shrinks.</div>
+    <div><b>RMSprop's s</b> = the average of squared slopes, weighted toward recent ones. When recent slopes get smaller, so does s.</div>
+    <div><b>Weight decay λ</b> = how strongly the numbers are pulled toward 0, regardless of the slope. AdamW takes this out of the division and applies it separately.</div>
   </div>
   <h3>Limits of the analogy</h3>
   <ul>
@@ -871,11 +932,14 @@ var TER={
 var TOL=0.1,NMAX=800;
 /* 걸음법 하나로 달리기. p={eta,beta} (Adam은 β₁ 0.9, β₂ 0.999 고정)
    돌려주는 값: {path:[[x,y]...], steps: 도착한 걸음 수 또는 null, out: 튕겨 나갔으면 true} */
-function race(T,opt,p,n){n=n||NMAX;var x=T.s[0],y=T.s[1],vx=0,vy=0,mx=0,my=0,sx=0,sy=0,P=[[x,y]],steps=null,out=false;
+function race(T,opt,p,n){n=n||NMAX;var x=T.s[0],y=T.s[1],vx=0,vy=0,mx=0,my=0,sx=0,sy=0,ax=0,ay=0,P=[[x,y]],steps=null,out=false;
   for(var t=1;t<=n;t++){var g=T.g(x,y),gx=g[0],gy=g[1];
     if(opt==='sgd'){x-=p.eta*gx;y-=p.eta*gy;}
     else if(opt==='mom'){vx=p.beta*vx+gx;vy=p.beta*vy+gy;x-=p.eta*vx;y-=p.eta*vy;}
-    else{mx=0.9*mx+0.1*gx;my=0.9*my+0.1*gy;sx=0.999*sx+0.001*gx*gx;sy=0.999*sy+0.001*gy*gy;
+    else if(opt==='adagrad'){ax+=gx*gx;ay+=gy*gy;x-=p.eta*gx/(Math.sqrt(ax)+1e-8);y-=p.eta*gy/(Math.sqrt(ay)+1e-8);}
+    else if(opt==='rmsprop'){sx=0.9*sx+0.1*gx*gx;sy=0.9*sy+0.1*gy*gy;x-=p.eta*gx/(Math.sqrt(sx)+1e-8);y-=p.eta*gy/(Math.sqrt(sy)+1e-8);}
+    else{if(opt==='adamw'&&p.decay){x-=p.eta*p.decay*x;y-=p.eta*p.decay*y;}
+      mx=0.9*mx+0.1*gx;my=0.9*my+0.1*gy;sx=0.999*sx+0.001*gx*gx;sy=0.999*sy+0.001*gy*gy;
       var c1=1-Math.pow(0.9,t),c2=1-Math.pow(0.999,t);x-=p.eta*(mx/c1)/(Math.sqrt(sx/c2)+1e-8);y-=p.eta*(my/c1)/(Math.sqrt(sy/c2)+1e-8);}
     if(!isFinite(x)||!isFinite(y)||Math.abs(x)>9||Math.abs(y)>9){out=true;break;}
     P.push([x,y]);
@@ -885,7 +949,21 @@ function race(T,opt,p,n){n=n||NMAX;var x=T.s[0],y=T.s[1],vx=0,vy=0,mx=0,my=0,sx=
 var DEF={eta:0.06,beta:0.7,etaA:0.15};
 function all(T,s){s=s||DEF;return {x1:race(T,'sgd',{eta:s.eta}),x2:race(T,'mom',{eta:s.eta,beta:s.beta}),x3:race(T,'adam',{eta:s.etaA})};}
 function rank(R){var k=['x1','x2','x3'].filter(function(q){return R[q].steps;}).sort(function(a,b){return R[a].steps-R[b].steps;});return k;}
-return {C:C,gd1:gd1,TER:TER,race:race,all:all,rank:rank,DEF:DEF,TOL:TOL,NMAX:NMAX};
+/* 여섯 걸음법: 연습 5+에서 쓴다. 보폭은 걸음법마다 따로 — 적응형은 η의 뜻이 달라 같은 값으로 맞출 수 없다 */
+var DEF6={eta:0.06,beta:0.7,etaA:0.15,etaG:1.5,etaR:0.05,etaW:0.15,decay:0.005};
+function all6(T,s){s=s||DEF6;return {x1:race(T,'sgd',{eta:s.eta}),x2:race(T,'mom',{eta:s.eta,beta:s.beta}),x3:race(T,'adam',{eta:s.etaA}),
+  x4:race(T,'adagrad',{eta:s.etaG}),x5:race(T,'rmsprop',{eta:s.etaR}),x6:race(T,'adamw',{eta:s.etaW,decay:s.decay})};}
+function rank6(R){var k=['x1','x2','x3','x4','x5','x6'].filter(function(q){return R[q]&&R[q].steps;}).sort(function(a,b){return R[a].steps-R[b].steps;});return k;}
+/* 한 걸음의 실제 크기가 걸음마다 어떻게 바뀌는지 따라간다(AdaGrad 대 RMSprop 비교용) */
+function trace(T,opt,p,n){n=n||200;var x=T.s[0],y=T.s[1],ax=0,ay=0,sx=0,sy=0,FX=[],FY=[],D=[];
+  for(var t=1;t<=n;t++){var g=T.g(x,y),gx=g[0],gy=g[1],fx,fy;
+    if(opt==='adagrad'){ax+=gx*gx;ay+=gy*gy;fx=1/(Math.sqrt(ax)+1e-8);fy=1/(Math.sqrt(ay)+1e-8);}
+    else{sx=0.9*sx+0.1*gx*gx;sy=0.9*sy+0.1*gy*gy;fx=1/(Math.sqrt(sx)+1e-8);fy=1/(Math.sqrt(sy)+1e-8);}
+    x-=p.eta*gx*fx;y-=p.eta*gy*fy;
+    FX.push([t,p.eta*fx]);FY.push([t,p.eta*fy]);D.push([t,Math.hypot(x-T.m[0],y-T.m[1])]);
+    if(!isFinite(x)||!isFinite(y)||Math.abs(x)>9||Math.abs(y)>9)break;}
+  return {fx:FX,fy:FY,dist:D};}
+return {C:C,gd1:gd1,TER:TER,race:race,all:all,rank:rank,DEF:DEF,all6:all6,rank6:rank6,trace:trace,DEF6:DEF6,TOL:TOL,NMAX:NMAX};
 })();
 if(typeof module!=='undefined')module.exports=OM;
 
@@ -1091,7 +1169,7 @@ var $=U.$,$$=U.$$,fmt=U.fmt,cssv=U.cssv;
 function V(cv,draw,anim){var o={dirty:true};U.reg(cv,function(dt){if(anim&&dt>0)anim(dt);if(o.dirty||dt===0){draw();o.dirty=false;}});return o;}
 function rng(id,vid,fv,cb){var r=$('#'+id);r.oninput=function(){$('#'+vid).textContent=fv(+r.value);cb(+r.value);};return +r.value;}
 function lin(x0,x1,f,n){var o=[];n=n||160;for(var i=0;i<=n;i++){var x=x0+(x1-x0)*i/n;o.push([x,f(x)]);}return o;}
-var f=OM.C.f,d=OM.C.d,RC={x1:'--r1',x2:'--r2',x3:'--r3'},RN={x1:'X1 · Vanilla',x2:'X2 · Momentum',x3:'X3 · Adam'},RM={x1:'Vanilla SGD',x2:'Momentum',x3:'Adam'};
+var f=OM.C.f,d=OM.C.d,RC={x1:'--r1',x2:'--r2',x3:'--r3',x4:'--r4',x5:'--r5',x6:'--r6'},RN={x1:'X1 · Vanilla',x2:'X2 · Momentum',x3:'X3 · Adam',x4:'AdaGrad',x5:'RMSprop',x6:'AdamW'},RM={x1:'Vanilla SGD',x2:'Momentum',x3:'Adam',x4:'AdaGrad',x5:'RMSprop',x6:'AdamW'};
 function rc(k){return cssv(RC[k]);}
 
 /* ── 대사 ── */
@@ -1285,6 +1363,44 @@ $('#b5s').onclick=function(){play5=false;$('#b5p').textContent='▶ Resume';set5
 $('#b5e').onclick=function(){play5=false;$('#b5p').textContent='▶ Start over';set5(MAXK);};
 $('#b5r').onclick=function(){play5=false;$('#b5p').textContent='▶ Start the race';set5(0);};set5(0);
 
+/* ── 연습 5+: 보폭을 스스로 정하는 셋 ── */
+var TVAL=OM.TER.valley,RVX=OM.all6(TVAL),ORDX=OM.rank6(RVX);
+var TRG=OM.trace(TVAL,'adagrad',{eta:0.05},200),TRR=OM.trace(TVAL,'rmsprop',{eta:0.05},200);
+var vx1=V($('#cvx1'),function(){
+  U.plot($('#cvx1'),{xr:[0,200],yr:[0.008,1],logy:true,
+    xt:[0,50,100,150,200],yt:[0.01,0.03,0.1,0.3,1],
+    yf:function(v){return v>=1?'1':(''+v);},xl:'Steps',yl:'Effective step size',
+    series:[{pts:TRG.fx,color:rc('x4'),name:'AdaGrad',width:2.4},
+            {pts:TRR.fx,color:rc('x5'),name:'RMSprop',width:2.4}],
+    stamp:'Illustrative example',aria:'AdaGrad\'s effective step size keeps shrinking; RMSprop\'s shrinks and then grows again'});});
+U.ins($('#ix1'),[['m','The vertical axis is the number actually multiplied by the slope (η ÷ √G, η ÷ √s). By step 3 both have dropped a lot: AdaGrad to 0.0724 and RMSprop to 0.0442. What happens next is different.'],
+  ['r','AdaGrad only keeps shrinking: 0.0136 at step 200, which is 5.4% of its first value, 0.2500. It only adds squares, so the divisor can\'t get smaller.'],
+  ['g','RMSprop grew back to 0.1281 at step 106 (2.9 times its minimum). As old slopes faded, the step size recovered.'],
+  ['a','Distance left to the goal after 200 steps: AdaGrad 3.91, RMSprop 0.33. With the same η, the gap is this wide. But if you raise AdaGrad\'s η to 1.5, it arrives in 331 steps (table below).']]);
+
+var WD=[0,0.005,0.02,0.05];
+function upxw(d){var r=OM.race(TVAL,'adamw',{eta:0.15,decay:d}),w0=2,w1=w0-0.15*d*w0;
+  var it=[['m','Say a number is 2.0 and one Adam step has size 0.15: ① decay takes 2.0 → '+w1.toFixed(4)+' ② then one Adam step takes it to '+(w1-0.15).toFixed(4)+'. Decay always pulls in proportion to the number itself, regardless of the slope.']];
+  if(d===0)it.push(['g','With decay 0, AdamW is exactly the same as Adam. Arrival: '+r.steps+' steps.']);
+  else if(r.steps)it.push([d<=0.005?'g':'a','Decay '+d+' → arrival: '+r.steps+' steps.'+(d>0.005?' The stronger pull delayed arrival.':' Almost the same as Adam.')]);
+  else it.push(['r','Decay '+d+' → did not arrive within 800 steps. The pull toward the origin keeps it just short of the goal (about 0.16 away), so it never gets inside the arrival radius of 0.1.']);
+  it.push(['m','The goal of this valley is not the origin, so decay only hurts here — for the real reason to use AdamW, see the limits below.']);
+  U.ins($('#ixw'),it);}
+U.btns($('#bxw'),WD.map(function(d){return [d,'Decay λ = '+d];}),0.005,upxw);upxw(0.005);
+
+(function(){var rows=['x3','x6','x2','x4','x5','x1'].map(function(k){
+    var r=RVX[k],st=r.steps?(r.steps+' steps'):'Not within 800 steps',
+        rk=ORDX.indexOf(k)>=0?(ORDX.indexOf(k)+1)+'':'—',
+        why={x1:'A person sets the size of a step, and that\'s it. It crawls along the gentle floor.',
+             x2:'Adjusts only the direction. It picks up speed along the floor.',
+             x3:'Adjusts both the direction and the size of a step.',
+             x4:'Adjusts only the size of a step, and even that only shrinks.',
+             x5:'Adjusts only the size of a step. It recovers, but the direction still wobbles.',
+             x6:'Adam plus decay. In this valley it is 2 steps slower.'}[k],
+        eta={x1:'η 0.06',x2:'η 0.06 · β 0.7',x3:'η 0.15',x4:'η 1.5',x5:'η 0.05',x6:'η 0.15 · λ 0.005'}[k];
+    return '<tr><td style="color:var('+RC[k]+')"><b>'+RM[k]+'</b></td><td>'+eta+'</td><td><b>'+st+'</b></td><td>'+rk+'</td><td>'+why+'</td></tr>';}).join('');
+  $('#tbx6').innerHTML='<table class="cmp"><thead><tr><th>Step method</th><th>Settings</th><th>Arrival</th><th>Rank</th><th>Why</th></tr></thead><tbody>'+rows+'</tbody></table>';})();
+
 /* ── 연습 6: 실전 연습장 ── */
 var TK=['valley','bowl','ravine'],DESC={valley:'Curved valley — steep across, gentle along the bottom. The same terrain as Exercise 5.',bowl:'Round bowl — the steepness is the same in every direction. The bottom is visible straight from the start.',ravine:'Narrow straight valley — very steep up and down, very gentle sideways (100× difference in steepness).'};
 var S6={ter:'valley',eta:OM.DEF.eta,beta:OM.DEF.beta,etaA:OM.DEF.etaA},touched=false,PASS={},R6;
@@ -1362,6 +1478,9 @@ U.Study({quiz:{
  p4:[{q:'With η = 0.3, x zigzagged around the bottom (1) as 1.175 → 0.832 → 1.109. What is the best fix?',o:['Reduce the step size a little','Increase the step size further','Flip the sign of the gradient'],a:0,why:'A sign that the steps are big enough to overshoot the bottom. With η = 0.2 or 0.1, the wobble decreases.',hint:'Compare 0.2 and 0.3 in the table of Exercise 4 (B).'}],
  p5:[{q:'What was the biggest reason vanilla SGD was slow on the curved valley?',o:['Steep walls forced small steps, so it crawled along the gentle floor','It calculated the gradient wrongly','It started farthest away'],a:0,why:'All three start from the same point and compute the same gradient. The difference is the step rule and the step size.',hint:'Question 2 of "Why use this method" in Exercise 5.'},
      {q:'How does Adam\'s first step size differ when the gradient is 0.01 versus 100?',o:['About the same (roughly η)','At 100 it is 10,000 times larger','Larger when the gradient is 0.01'],a:0,why:'On the first step m̂ ÷ √v̂ = g ÷ |g| = ±1, so the size is η. Dividing out the gradient magnitude is the core of Adam.',hint:'"Try the numbers once" in the assistant\'s formula box.'}],
+ p5x:[{q:'Why does AdaGrad\'s effective step size only keep shrinking?',o:['It keeps adding the squares of the slopes, so the divisor can\'t get smaller','Because the slope was computed wrongly','Because the learning rate η was set to shrink at every step'],a:0,why:'G ← G + g² only adds, so G never shrinks. Dividing by its square root means the effective step size only shrinks.',hint:'Look for the one place where the AdaGrad and RMSprop formulas differ.'},
+     {q:'Why can RMSprop\'s effective step size grow again?',o:['Old slopes fade to 0.9 of their value, so when recent slopes get smaller the divisor does too','Because it flips the sign of the slope','Because it also uses inertia β'],a:0,why:'s ← 0.9 s + 0.1 g² behaves like an average, so when recent slopes get smaller, s does too. On this page it recovered to 2.9 times its minimum at step 106.',hint:'Look at where the green line goes down and then up in the graph.'},
+     {q:'In this valley, the more AdamW\'s decay was raised, the later it arrived. Which reading fits best?',o:['Decay pulls the numbers toward the origin, but the goal is not the origin, so it can\'t help in this problem','AdamW is simply a worse step method than Adam','The decay value was computed wrongly'],a:0,why:'Decay is a device for doing better on unseen data. This problem, with a fixed terrain and only a goal to hit, is not a place where that effect can be measured.',hint:'See limit ② of this exercise.'}],
  p6:[{q:'With β 0.9 and η 0.10, X2 flew off. Which explanation fits best?',o:['Inertia and step size were both large, so it couldn\'t stop at the steep wall','It was too slow compared with Adam and was eliminated','Because the terrain is a round bowl'],a:0,why:'Momentum speed can grow up to 1 ÷ (1 − β) times. With β 0.9 that is 10×; add a large step size and it crosses the wall.',hint:'See the hint for Mission 2.'}],
  duel:[{q:'Which revision best reflects the result of the showdown?',o:['"Adam is especially strong on curved valleys where steepness differs by direction"','"Adam is always first"','"Momentum is always first"'],a:0,why:'On the round bowl momentum was first; on the other two terrains Adam was first. The conclusion needs a condition.',hint:'If even one counterexample exists, "always" cannot be used.'}]
 }});

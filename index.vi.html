@@ -313,7 +313,7 @@ details.abbr summary{cursor:pointer;font-weight:700;color:var(--muted)}
 .ez-c p{font-weight:600}
 .ez-tb{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
 .ez-tb th,.ez-tb td{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
-.ez-tb td:first-child{white-space:nowrap;font-weight:600}
+.ez-tb td:first-child{white-space:nowrap;font-weight:600}.ez-tb td[colspan]{white-space:normal;font-weight:400}
 .dialog.lvtalk{display:flex;flex-direction:column;gap:14px;padding:18px 20px;border-radius:12px;border:1px dashed var(--rule);margin:16px 0}
 .pair{gap:20px}.pair>div{padding:18px 20px}
 .panel{padding:22px}
@@ -355,7 +355,7 @@ details.eqx[open] summary{margin-bottom:6px}
 
 </style>
 <style>
-:root{--r1:#c23d72;--r2:#0b7f88;--r3:#a86f00}
+:root{--r1:#c23d72;--r2:#0b7f88;--r3:#a86f00;--r4:#6a3fb5;--r5:#2e7d32;--r6:#b4451f}
 .sub{font-size:13px;color:var(--muted);font-weight:500;margin-left:6px}
 .tag{display:inline-block;font-size:12.5px;color:var(--terrain);border:1px solid #bfe3e4;background:#f3fbfb;border-radius:999px;padding:1px 10px;margin:0 6px 6px 0}
 .assume{border:1px dashed var(--terrain);background:#f4fbfb;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:14.5px}
@@ -414,7 +414,7 @@ details.eqx[open] summary{margin-bottom:6px}
 <nav class="top" aria-label="Chuyển nhanh đến mục"><div class="row">
   <a class="logo" href="#top">Phòng <i>luyện tối ưu</i></a>
   <div class="links">
-    <a href="#prologue">Mở đầu</a><a href="#map">Bức tranh lớn</a><a href="#p1">① Độ dốc</a><a href="#p2">② Tốc độ thay đổi</a><a href="#p3">③ Độ dốc bằng 0</a><a href="#p4">④ Gia số nhỏ</a><a href="#p5">Cuộc đua</a><a href="#p6">Phòng thực hành</a><a href="#duel">Đối đầu</a><a href="#sum">Tổng kết</a><a href="#kg">Chỉ mục</a><a href="#export">Gói xuất</a>
+    <a href="#prologue">Mở đầu</a><a href="#map">Bức tranh lớn</a><a href="#p1">① Độ dốc</a><a href="#p2">② Tốc độ thay đổi</a><a href="#p3">③ Độ dốc bằng 0</a><a href="#p4">④ Gia số nhỏ</a><a href="#p5">Cuộc đua</a><a href="#p5x">Thêm ba cách</a><a href="#p6">Phòng thực hành</a><a href="#duel">Đối đầu</a><a href="#sum">Tổng kết</a><a href="#kg">Chỉ mục</a><a href="#export">Gói xuất</a>
   </div>
 </div></nav>
 
@@ -432,7 +432,7 @@ details.eqx[open] summary{margin-bottom:6px}
   <div class="eyebrow">Phòng luyện tối ưu · Phần thực hành · Nên xem cùng loạt bài bát trên các trục tọa độ</div>
   <h1>Sân luyện tối ưu — bài tập lén của X1·X2·X3 chưa công bố</h1>
   <p class="question">Nếu đã hiểu bốn nghĩa của đạo hàm, có thể đọc được cuộc đua tối ưu "thật" không?</p>
-  <p class="lead">Mỗi đêm có người thức khuya luyện tập ở phòng thí nghiệm. Đó là những tân binh X1, X2, X3 giấu danh tính. Trang này sẽ làm theo đúng những gì ba người đã luyện trộm. ① Độ dốc ② Tốc độ thay đổi ③ Độ dốc bằng 0 ④ Gia số nhỏ: xác nhận bốn nghĩa của đạo hàm trên một đường cong, rồi cho ba cách bước (SGD thuần, động lượng, Adam) chạy đua trên thung lũng cong theo quy tắc đó. Cuối cùng, bạn tự thay đổi bước và địa hình để đảo thứ hạng.</p>
+  <p class="lead">Mỗi đêm có người thức khuya luyện tập ở phòng thí nghiệm. Đó là những tân binh X1, X2, X3 giấu danh tính. Trang này sẽ làm theo đúng những gì ba người đã luyện trộm. ① Độ dốc ② Tốc độ thay đổi ③ Độ dốc bằng 0 ④ Gia số nhỏ: xác nhận bốn nghĩa của đạo hàm trên một đường cong, rồi so sánh sáu cách bước theo quy tắc đó (SGD thuần, động lượng, Adam, AdaGrad, RMSprop, AdamW) trên thung lũng cong. Cuối cùng, bạn tự thay đổi bước và địa hình để đảo thứ hạng.</p>
   <p class="byline">Viết bởi Ahn Sangsun (Giám đốc điều hành M-Robo) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Giới thiệu tác giả</a> · 2026-11-23 · v1.2</p>
   <div class="start"><b>Nếu là lần đầu</b> hãy xem theo thứ tự Luyện tập 1 → 2 → 3 → 4 → Cuộc đua → Phòng thực hành. Chỗ nào có công thức, trợ lý Haru sẽ hỏi thay bạn và tự tính với số nhỏ. Nếu hoàn toàn mới với đạo hàm, bạn có thể xem trước <a href="https://adminmrobo.github.io/optimization_3d_map/first_step_1.html">Bước đầu tối ưu ①</a>.</div>
   <div class="kpis" aria-label="Tóm tắt con số">
@@ -448,10 +448,10 @@ details.eqx[open] summary{margin-bottom:6px}
   <ol class="plain3">
     <li><b>Nội dung</b> Chúng ta cho bốn nghĩa của đạo hàm chạy qua quá trình trở thành một "bước" học của trí tuệ nhân tạo, trên một đường cong và một thung lũng.</li>
     <li><b>Vì sao quan trọng</b> Khi huấn luyện mô hình chậm hoặc đột nhiên hỏng, nguyên nhân thường nằm ở việc chọn bước (tốc độ học) và cách bước.</li>
-    <li><b>Trong công việc</b> Khi ai đó nói "dùng Adam là được chứ?", bạn có thể hỏi lại "đã kiểm tra trên địa hình của dữ liệu này chưa?".</li>
+    <li><b>Trong công việc</b> Khi ai đó nói "dùng Adam là được chứ?", bạn có thể hỏi lại "đã kiểm tra trên địa hình của dữ liệu này và đã chỉnh độ lớn bước cho từng cách chưa?".</li>
   </ol>
   <p class="plain-note">Không cần biết mã hay công thức. Ở mỗi bài luyện có công thức, trợ lý Haru sẽ hỏi thay và giải thích bằng toán phổ thông và một con số. Chỉ cần di chuyển thanh trượt và nút bấm.</p>
-  <details class="abbr"><summary>Giải thích ký hiệu và viết tắt tiếng Anh (7 mục)</summary><div class="abbr-list">
+  <details class="abbr"><summary>Giải thích ký hiệu và viết tắt tiếng Anh (10 mục)</summary><div class="abbr-list">
     <div><b>dy/dx (đi-vai đi-éch-xơ)</b> <span>Đạo hàm</span> — Tỉ lệ y thay đổi khi x dịch chuyển rất nhỏ. Tức là độ dốc của tiếp tuyến.</div>
     <div><b>Δ (đen-ta)</b> <span>Lượng thay đổi</span> — "đã thay đổi bao nhiêu". Δx là lượng thay đổi của x.</div>
     <div><b>η (ê-ta)</b> <span>Tốc độ học · bước</span> — Số nhân với độ dốc để quyết định độ lớn của một bước.</div>
@@ -459,6 +459,9 @@ details.eqx[open] summary{margin-bottom:6px}
     <div><b>SGD</b> <span>Stochastic Gradient Descent, hạ gradient ngẫu nhiên</span> — Cách bước cơ bản nhất, đi ngược hướng độ dốc. Ở trang này không chia dữ liệu nên giống "hạ gradient thuần (cơ bản)".</div>
     <div><b>Momentum (động lượng)</b> <span>Hạ gradient có quán tính</span> — Như quả bóng lăn, giữ tiếp tốc độ của bước trước.</div>
     <div><b>Adam</b> <span>Adaptive Moment Estimation</span> — Cách bước tự điều chỉnh bước theo độ lớn độ dốc của từng hướng. ε (epsilon) là số rất nhỏ được cộng vào để không chia cho 0.</div>
+    <div><b>AdaGrad</b> <span>Adaptive Gradient</span> — cách bước cộng bình phương của mọi độ dốc đã nhận rồi chia cho căn bậc hai của tổng đó, để mỗi con số có độ lớn bước riêng.</div>
+    <div><b>RMSprop</b> <span>Root Mean Square propagation</span> — cách bước lấy trung bình bình phương độ dốc, nghiêng về những giá trị gần đây, rồi chia cho căn bậc hai. Bước có thể lớn trở lại.</div>
+    <div><b>AdamW</b> <span>Adam with decoupled Weight decay</span> — cách bước thêm riêng một việc trước mỗi bước Adam: kéo các con số về phía 0 một chút. λ (lambda) là lực kéo.</div>
   </div></details>
 </div></section>
 
@@ -714,6 +717,57 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: bước 0.15</pre>
   <div class="quiz" data-quiz="p5"></div>
 </div></section>
 
+<!-- 연습 5+ 보폭을 스스로 정하는 셋 -->
+<section class="sec" id="p5x" aria-labelledby="h-p5x"><div class="wrap">
+  <h2 id="h-p5x"><span class="hex">5+</span>Luyện tập 5+ — Ba cách tự chọn độ lớn bước <span class="sub">AdaGrad · RMSprop · AdamW</span></h2>
+  <span class="tag">Phương pháp: thêm ba cách bước</span><span class="tag">Thiết lập: AdaGrad η 1.5 · RMSprop η 0.05 · AdamW η 0.15 · suy giảm 0.005</span>
+  <div class="easy">
+    <details class="ez-why" open><summary>Vì sao dùng phương pháp này</summary><ol>
+      <li>Vấn đề: Ở Luyện tập 5, Adam đứng nhất, nhưng Adam làm hai việc cùng lúc nên không biết việc nào đã có tác dụng.</li>
+      <li>Giới hạn của phương pháp trước: Động lượng chỉ chỉnh <b>hướng đi</b>, còn độ lớn của một bước vẫn dùng cùng một η cho mọi hướng.</li>
+      <li><b>Ba lời giải: ① AdaGrad — bình phương mọi độ dốc đã nhận, cộng lại rồi chia cho căn bậc hai. ② RMSprop — chủ yếu nhìn độ dốc gần đây và làm mờ những cái cũ. ③ AdamW — trước Adam, thêm riêng việc "kéo các con số về phía 0 một chút".</b></li></ol>
+      <p class="ez-easy"><b>Nói đơn giản</b> là tách Adam ra để xem. Chỉ chỉnh hướng là động lượng, chỉ chỉnh độ lớn của bước là AdaGrad và RMSprop, làm cả hai là Adam.</p></details>
+    <div class="ez-math"><div class="ez-t">Trợ lý Haru, người ngại công thức, sẽ hỏi thay bạn</div>
+      <div class="ez-q"><img data-mood="asst_e24" alt="" aria-hidden="true"><p>Công thức của AdaGrad và RMSprop trông gần như giống hệt. Chỉ khác một chút thôi, vậy điều gì thay đổi ạ?</p></div>
+      <p><b>Nhìn theo toán phổ thông</b> hai công thức chỉ khác nhau một điểm: <b>cộng dồn hay lấy trung bình</b>. Tổng cộng dồn chỉ lớn lên, còn trung bình có thể nhỏ lại.</p>
+      <table class="ez-tb"><thead><tr><th>Mảnh công thức</th><th>Cách đọc</th></tr></thead><tbody>
+        <tr><td>G ← G + g²</td><td>AdaGrad. <b>Cộng dồn mãi</b> bình phương của độ dốc nhận được. Vì chỉ cộng nên G không giảm.</td></tr>
+        <tr><td>s ← 0.9 s + 0.1 g²</td><td>RMSprop. Làm mờ giá trị cũ còn 0.9 lần và trộn thêm 0.1 phần giá trị mới. Khi độ dốc gần đây nhỏ thì s cũng nhỏ đi.</td></tr>
+        <tr><td>θ ← θ − η g ÷ (√G + ε)</td><td>Cả hai cùng một dạng (RMSprop dùng s ở chỗ của G). Chia độ dốc cho chính độ lớn của nó, nên độ lớn của bước gần như không phụ thuộc vào độ lớn của độ dốc.</td></tr>
+        <tr><td colspan="2" style="padding:0"><details class="eqx" style="margin:4px 0"><summary>Xem thêm một dòng công thức của AdamW (bỏ qua cũng được)</summary><table class="ez-tb"><tbody><tr><td>θ ← θ − η λ θ</td><td>Phần đầu của AdamW. Không phụ thuộc độ dốc, kéo con số về phía 0 một chút, tỉ lệ với chính nó. λ (lambda) là lực kéo (độ suy giảm).</td></tr>
+        <tr><td>Sau đó một bước Adam</td><td>Kéo xong thì thực hiện một bước Adam như thường. Vì vậy một bước gồm hai phần.</td></tr></tbody></table></details></td></tr></tbody></table>
+      <p><b>Thử bằng số</b> Giả sử nhận cùng một độ dốc 1 mười lần. G của AdaGrad là 1 → 2 → … → 10 nên số chia lớn đến √10 ≈ 3.16. s của RMSprop là 0.1 → 0.19 → … và tiến gần 1, nên số chia ở quanh 1. Khi độ dốc nhỏ đi, G của AdaGrad giữ nguyên, còn s của RMSprop nhỏ theo.</p>
+      <div class="ez-q ez-c"><img data-mood="asst_e19" alt="" aria-hidden="true"><p>À, AdaGrad là "tất cả từ trước đến nay", còn RMSprop là "chỉ gần đây thôi". Vì thế một cái chỉ nhỏ dần, cái kia có thể lớn trở lại!</p></div></div>
+  </div>
+  <div class="pair">
+    <div><div class="tl">Trong đời thường</div>AdaGrad giống người cộng hết số tiền đã tiêu trong ngày để quyết định ngân sách còn lại. Buổi sáng tiêu nhiều thì buổi tối phải rất tiết kiệm, và ghi chép đó không bị xóa. RMSprop chỉ nhìn vài ngày gần đây, nên nếu một thời gian tiêu ít thì lại có thể tiêu thoải mái hơn.</div>
+    <div><div class="tr">Trong trí tuệ nhân tạo</div>AdaGrad được tạo ra để cho những con số chỉ thỉnh thoảng mới nhận độ dốc, chẳng hạn từ hiếm, một bước lớn. Nhưng khi huấn luyện lâu, các bước gần như dừng lại. RMSprop sửa điểm đó để bước vẫn còn sức khi huấn luyện dài, và thêm hướng (động lượng) vào thì thành Adam.</div>
+  </div>
+  <div class="panel">
+    <div class="ptitle">Cùng xuất phát với η = 0.05, độ lớn bước thực sự nhân với độ dốc (hướng ngang) thay đổi thế nào</div>
+    <div class="cwrap"><canvas id="cvx1" aria-label="Độ lớn bước thực tế của AdaGrad và RMSprop thay đổi thế nào"></canvas></div>
+    <div class="insight" id="ix1" aria-live="polite"></div>
+  </div>
+  <div class="panel">
+    <div class="ptitle">Một bước của AdamW gồm hai phần — hãy thử đổi độ suy giảm (thung lũng cong, η 0.15)</div>
+    <div class="ctrl"><div class="group" id="bxw"></div></div>
+    <div class="insight" id="ixw" aria-live="polite"></div>
+  </div>
+  <div class="panel">
+    <div class="ptitle">Số bước mà sáu cách cần để tới đích trong cùng một thung lũng — mỗi cách có độ lớn bước riêng</div>
+    <div class="tblwrap" id="tbx6"></div>
+  </div>
+  <details class="fold"><summary>Nhìn trong mã thực tế (không cần biết cũng được)</summary>
+    <p>Trong PyTorch, mỗi cách trong ba cách này cũng chỉ một dòng. Chỉ cần xem ý nghĩa.</p>
+    <pre>torch.optim.Adagrad(params, lr=1.5)                  # cộng tất cả từ trước đến nay rồi chia
+torch.optim.RMSprop(params, lr=0.05, alpha=0.9)      # lấy trung bình nghiêng về gần đây rồi chia
+torch.optim.AdamW(params, lr=0.15, weight_decay=0.005)  # Adam + kéo các con số về phía 0 một chút</pre>
+    <p>alpha là 0.9 trong công thức trên, weight_decay là λ. Các con số trên trang này được tính trực tiếp trong trình duyệt theo cùng quy tắc.</p></details>
+  <div class="assume"><b>Giả định của bài tập này</b> Địa hình, điểm xuất phát và tiêu chuẩn tới đích giống Luyện tập 5. Độ lớn bước được đặt riêng cho từng cách (với các cách thích ứng, η mang nghĩa khác nên không thể dùng chung một giá trị). Chỉ riêng đồ thị trên cho AdaGrad và RMSprop cùng η 0.05 để chỉ lộ ra "khác biệt của công thức". <b>Nói thẳng về thiết lập</b> Trong thung lũng này, suy giảm của AdamW kéo các con số về gốc tọa độ, nhưng đích không phải gốc tọa độ, nên suy giảm càng lớn chỉ càng thiệt. Địa hình này không thể cho thấy vì sao người ta dùng AdamW — hãy xem giới hạn bên dưới.</div>
+  <p class="lim"><b>Giới hạn của bài tập này</b> ① Thứ hạng ở đây chỉ là kết quả với địa hình này và các bước này. Nếu chỉnh lại độ lớn bước cho từng cách, thứ hạng có thể thay đổi (hãy tự thử với ba cách đầu ở Luyện tập 6). ② Suy giảm của AdamW là công cụ <b>để mô hình dự đoán tốt hơn trên dữ liệu chưa từng thấy</b>. Với bài toán có địa hình cố định và chỉ cần tới đích như trang này, nó không giúp được; ở đây chỉ cho thấy "một bước chia thành hai phần". ③ AdaGrad chậm vì bước chỉ nhỏ dần, nhưng khi huấn luyện ngắn hoặc khi nhiều con số chỉ thỉnh thoảng mới nhận độ dốc, chính tính chất đó lại là ưu điểm.</p>
+  <div class="quiz" data-quiz="p5x"></div>
+</div></section>
+
 <!-- 연습 6 실전 연습장 -->
 <section class="sec" id="p6" aria-labelledby="h-p6"><div class="wrap">
   <h2 id="h-p6"><span class="hex">6</span>Bài 6 — Sân luyện thực chiến: lật ngược thứ hạng <span class="sub">Đến lượt bạn</span></h2>
@@ -768,7 +822,7 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: bước 0.15</pre>
 
 <!-- 정리 -->
 <section class="sec" id="sum" aria-labelledby="h-sum"><div class="wrap">
-  <h2 id="h-sum">Tổng kết — bốn nghĩa và ba cách bước</h2>
+  <h2 id="h-sum">Tổng kết — bốn nghĩa và sáu cách bước</h2>
   <div class="biz"><b>Ba câu dành cho trưởng nhóm — khi nhận báo cáo học</b>① Hỏi gì: "Cách bước và tốc độ học là gì, anh/chị có chạy song song với các thiết lập khác không?" ② Tín hiệu cảnh báo: đường sai số vọt lên đột ngột hoặc giảm mãi không dừng; báo cáo chỉ có kết quả của một thiết lập. ③ Yêu cầu: đường sai số huấn luyện–kiểm định theo số bước, và bảng kết quả khi đổi tốc độ học sang hai ba giá trị.</div>
   <div class="tblwrap"><table class="cmp"><thead><tr><th>Ý nghĩa của đạo hàm</th><th>Việc tối ưu hóa làm</th><th>Bài tập</th></tr></thead><tbody>
     <tr><td>① Độ dốc (tiếp tuyến)</td><td>Cho biết hướng xuống dốc. Đi ngược hướng độ dốc.</td><td>1</td></tr>
@@ -780,7 +834,11 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: bước 0.15</pre>
     <tr><td style="color:var(--r1)"><b>SGD vanilla (X1)</b></td><td>Ngược độ dốc, mỗi bước η</td><td>Địa hình đều như chậu tròn, khi chọn bước vừa phải</td><td>Khi độ dốc khác nhau theo hướng thì khó chọn bước</td></tr>
     <tr><td style="color:var(--r2)"><b>Momentum (X2)</b></td><td>Nhận tốc độ bước trước nhân β</td><td>Tăng tốc trên đường thoai thoải và dài</td><td>Khi β và η đều lớn sẽ bị văng ra ngoài</td></tr>
     <tr><td style="color:var(--r3)"><b>Adam (X3)</b></td><td>Chia bước theo độ lớn gradient từng hướng</td><td>Địa hình cong và độ dốc khác nhau theo hướng</td><td>Gần đáy bước không ngắn lại nên có thể quanh quẩn</td></tr>
+    <tr><td style="color:var(--r4)"><b>AdaGrad</b></td><td>Cộng bình phương mọi gradient đã nhận rồi chia cho căn bậc hai</td><td>Khi nhiều con số chỉ thỉnh thoảng mới nhận gradient (như từ hiếm), và khi huấn luyện ngắn</td><td>Chỉ cộng nên bước chỉ nhỏ dần, gần như dừng khi huấn luyện lâu</td></tr>
+    <tr><td style="color:var(--r5)"><b>RMSprop</b></td><td>Lấy trung bình bình phương gradient, nghiêng về gần đây, rồi chia cho căn bậc hai</td><td>Huấn luyện dài — bước có thể lớn trở lại</td><td>Không chỉnh hướng nên vẫn lắc. Tăng độ lớn bước thì có thể quanh quẩn gần đáy</td></tr>
+    <tr><td style="color:var(--r6)"><b>AdamW</b></td><td>Kéo các con số về phía 0 một chút rồi thực hiện một bước Adam</td><td>Khi muốn dự đoán tốt hơn trên dữ liệu mới. Được dùng rộng rãi cho các mô hình lớn hiện nay</td><td>Lực kéo λ càng lớn thì càng xa đáp án cần đạt</td></tr>
   </tbody></table></div>
+  <p class="lim" style="margin-top:8px"><b>Sáu cách trong một dòng</b> Chỉ chỉnh <b>hướng</b> của bước là động lượng, chỉ chỉnh <b>độ lớn</b> là AdaGrad và RMSprop (cộng dồn hay trung bình là điểm khác nhau), chỉnh <b>cả hai</b> là Adam, còn thêm riêng việc <b>kéo về phía 0</b> là AdamW.</p>
   <h3>Thẻ đối chiếu thuật ngữ</h3>
   <div class="gloss">
     <div><b>Tiếp tuyến</b> = đường thẳng chạm nhẹ vào đường cong tại một điểm. Độ dốc của nó là đạo hàm.</div>
@@ -789,6 +847,9 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: bước 0.15</pre>
     <div><b>Tốc độ học (bước) η</b> = số nhân với độ dốc để định kích thước một bước.</div>
     <div><b>Quán tính β</b> = số quyết định giữ lại bao nhiêu tốc độ của bước trước.</div>
     <div><b>Adam</b> = cách bước chia bước theo từng hướng dựa trên trung bình (hướng) và trung bình bình phương (độ lớn) của gradient.</div>
+    <div><b>G của AdaGrad</b> = tổng bình phương của mọi gradient đã nhận. Chỉ cộng nên không giảm.</div>
+    <div><b>s của RMSprop</b> = trung bình bình phương gradient, nghiêng về gần đây. Gradient gần đây nhỏ đi thì s cũng nhỏ theo.</div>
+    <div><b>Suy giảm trọng số λ</b> = lực kéo các con số về phía 0 một chút, không phụ thuộc gradient. AdamW đưa nó ra ngoài phép chia và áp dụng riêng.</div>
   </div>
   <h3>Giới hạn của phép ví von</h3>
   <ul>
@@ -871,11 +932,14 @@ var TER={
 var TOL=0.1,NMAX=800;
 /* 걸음법 하나로 달리기. p={eta,beta} (Adam은 β₁ 0.9, β₂ 0.999 고정)
    돌려주는 값: {path:[[x,y]...], steps: 도착한 걸음 수 또는 null, out: 튕겨 나갔으면 true} */
-function race(T,opt,p,n){n=n||NMAX;var x=T.s[0],y=T.s[1],vx=0,vy=0,mx=0,my=0,sx=0,sy=0,P=[[x,y]],steps=null,out=false;
+function race(T,opt,p,n){n=n||NMAX;var x=T.s[0],y=T.s[1],vx=0,vy=0,mx=0,my=0,sx=0,sy=0,ax=0,ay=0,P=[[x,y]],steps=null,out=false;
   for(var t=1;t<=n;t++){var g=T.g(x,y),gx=g[0],gy=g[1];
     if(opt==='sgd'){x-=p.eta*gx;y-=p.eta*gy;}
     else if(opt==='mom'){vx=p.beta*vx+gx;vy=p.beta*vy+gy;x-=p.eta*vx;y-=p.eta*vy;}
-    else{mx=0.9*mx+0.1*gx;my=0.9*my+0.1*gy;sx=0.999*sx+0.001*gx*gx;sy=0.999*sy+0.001*gy*gy;
+    else if(opt==='adagrad'){ax+=gx*gx;ay+=gy*gy;x-=p.eta*gx/(Math.sqrt(ax)+1e-8);y-=p.eta*gy/(Math.sqrt(ay)+1e-8);}
+    else if(opt==='rmsprop'){sx=0.9*sx+0.1*gx*gx;sy=0.9*sy+0.1*gy*gy;x-=p.eta*gx/(Math.sqrt(sx)+1e-8);y-=p.eta*gy/(Math.sqrt(sy)+1e-8);}
+    else{if(opt==='adamw'&&p.decay){x-=p.eta*p.decay*x;y-=p.eta*p.decay*y;}
+      mx=0.9*mx+0.1*gx;my=0.9*my+0.1*gy;sx=0.999*sx+0.001*gx*gx;sy=0.999*sy+0.001*gy*gy;
       var c1=1-Math.pow(0.9,t),c2=1-Math.pow(0.999,t);x-=p.eta*(mx/c1)/(Math.sqrt(sx/c2)+1e-8);y-=p.eta*(my/c1)/(Math.sqrt(sy/c2)+1e-8);}
     if(!isFinite(x)||!isFinite(y)||Math.abs(x)>9||Math.abs(y)>9){out=true;break;}
     P.push([x,y]);
@@ -885,7 +949,21 @@ function race(T,opt,p,n){n=n||NMAX;var x=T.s[0],y=T.s[1],vx=0,vy=0,mx=0,my=0,sx=
 var DEF={eta:0.06,beta:0.7,etaA:0.15};
 function all(T,s){s=s||DEF;return {x1:race(T,'sgd',{eta:s.eta}),x2:race(T,'mom',{eta:s.eta,beta:s.beta}),x3:race(T,'adam',{eta:s.etaA})};}
 function rank(R){var k=['x1','x2','x3'].filter(function(q){return R[q].steps;}).sort(function(a,b){return R[a].steps-R[b].steps;});return k;}
-return {C:C,gd1:gd1,TER:TER,race:race,all:all,rank:rank,DEF:DEF,TOL:TOL,NMAX:NMAX};
+/* 여섯 걸음법: 연습 5+에서 쓴다. 보폭은 걸음법마다 따로 — 적응형은 η의 뜻이 달라 같은 값으로 맞출 수 없다 */
+var DEF6={eta:0.06,beta:0.7,etaA:0.15,etaG:1.5,etaR:0.05,etaW:0.15,decay:0.005};
+function all6(T,s){s=s||DEF6;return {x1:race(T,'sgd',{eta:s.eta}),x2:race(T,'mom',{eta:s.eta,beta:s.beta}),x3:race(T,'adam',{eta:s.etaA}),
+  x4:race(T,'adagrad',{eta:s.etaG}),x5:race(T,'rmsprop',{eta:s.etaR}),x6:race(T,'adamw',{eta:s.etaW,decay:s.decay})};}
+function rank6(R){var k=['x1','x2','x3','x4','x5','x6'].filter(function(q){return R[q]&&R[q].steps;}).sort(function(a,b){return R[a].steps-R[b].steps;});return k;}
+/* 한 걸음의 실제 크기가 걸음마다 어떻게 바뀌는지 따라간다(AdaGrad 대 RMSprop 비교용) */
+function trace(T,opt,p,n){n=n||200;var x=T.s[0],y=T.s[1],ax=0,ay=0,sx=0,sy=0,FX=[],FY=[],D=[];
+  for(var t=1;t<=n;t++){var g=T.g(x,y),gx=g[0],gy=g[1],fx,fy;
+    if(opt==='adagrad'){ax+=gx*gx;ay+=gy*gy;fx=1/(Math.sqrt(ax)+1e-8);fy=1/(Math.sqrt(ay)+1e-8);}
+    else{sx=0.9*sx+0.1*gx*gx;sy=0.9*sy+0.1*gy*gy;fx=1/(Math.sqrt(sx)+1e-8);fy=1/(Math.sqrt(sy)+1e-8);}
+    x-=p.eta*gx*fx;y-=p.eta*gy*fy;
+    FX.push([t,p.eta*fx]);FY.push([t,p.eta*fy]);D.push([t,Math.hypot(x-T.m[0],y-T.m[1])]);
+    if(!isFinite(x)||!isFinite(y)||Math.abs(x)>9||Math.abs(y)>9)break;}
+  return {fx:FX,fy:FY,dist:D};}
+return {C:C,gd1:gd1,TER:TER,race:race,all:all,rank:rank,DEF:DEF,all6:all6,rank6:rank6,trace:trace,DEF6:DEF6,TOL:TOL,NMAX:NMAX};
 })();
 if(typeof module!=='undefined')module.exports=OM;
 
@@ -1091,7 +1169,7 @@ var $=U.$,$$=U.$$,fmt=U.fmt,cssv=U.cssv;
 function V(cv,draw,anim){var o={dirty:true};U.reg(cv,function(dt){if(anim&&dt>0)anim(dt);if(o.dirty||dt===0){draw();o.dirty=false;}});return o;}
 function rng(id,vid,fv,cb){var r=$('#'+id);r.oninput=function(){$('#'+vid).textContent=fv(+r.value);cb(+r.value);};return +r.value;}
 function lin(x0,x1,f,n){var o=[];n=n||160;for(var i=0;i<=n;i++){var x=x0+(x1-x0)*i/n;o.push([x,f(x)]);}return o;}
-var f=OM.C.f,d=OM.C.d,RC={x1:'--r1',x2:'--r2',x3:'--r3'},RN={x1:'X1 · Vanilla',x2:'X2 · Momentum',x3:'X3 · Adam'},RM={x1:'SGD vanilla',x2:'Momentum',x3:'Adam'};
+var f=OM.C.f,d=OM.C.d,RC={x1:'--r1',x2:'--r2',x3:'--r3',x4:'--r4',x5:'--r5',x6:'--r6'},RN={x1:'X1 · Vanilla',x2:'X2 · Momentum',x3:'X3 · Adam',x4:'AdaGrad',x5:'RMSprop',x6:'AdamW'},RM={x1:'SGD vanilla',x2:'Momentum',x3:'Adam',x4:'AdaGrad',x5:'RMSprop',x6:'AdamW'};
 function rc(k){return cssv(RC[k]);}
 
 /* ── 대사 ── */
@@ -1285,6 +1363,44 @@ $('#b5s').onclick=function(){play5=false;$('#b5p').textContent='▶ Tiếp tục
 $('#b5e').onclick=function(){play5=false;$('#b5p').textContent='▶ Chạy lại';set5(MAXK);};
 $('#b5r').onclick=function(){play5=false;$('#b5p').textContent='▶ Bắt đầu cuộc đua';set5(0);};set5(0);
 
+/* ── 연습 5+: 보폭을 스스로 정하는 셋 ── */
+var TVAL=OM.TER.valley,RVX=OM.all6(TVAL),ORDX=OM.rank6(RVX);
+var TRG=OM.trace(TVAL,'adagrad',{eta:0.05},200),TRR=OM.trace(TVAL,'rmsprop',{eta:0.05},200);
+var vx1=V($('#cvx1'),function(){
+  U.plot($('#cvx1'),{xr:[0,200],yr:[0.008,1],logy:true,
+    xt:[0,50,100,150,200],yt:[0.01,0.03,0.1,0.3,1],
+    yf:function(v){return v>=1?'1':(''+v);},xl:'Số bước',yl:'Độ lớn bước thực tế',
+    series:[{pts:TRG.fx,color:rc('x4'),name:'AdaGrad',width:2.4},
+            {pts:TRR.fx,color:rc('x5'),name:'RMSprop',width:2.4}],
+    stamp:'Ví dụ minh họa',aria:'Độ lớn bước thực tế của AdaGrad giảm mãi, còn của RMSprop giảm rồi lại tăng'});});
+U.ins($('#ix1'),[['m','Trục dọc là con số thực sự nhân với độ dốc (η ÷ √G, η ÷ √s). Đến bước thứ 3, cả hai đều giảm mạnh: AdaGrad còn 0.0724, RMSprop còn 0.0442. Sau đó thì khác nhau.'],
+  ['r','AdaGrad chỉ giảm: ở bước 200 còn 0.0136 — bằng 5.4% giá trị đầu 0.2500. Chỉ cộng bình phương nên số chia không thể nhỏ đi.'],
+  ['g','RMSprop tăng trở lại 0.1281 ở bước 106 (gấp 2.9 lần giá trị nhỏ nhất). Độ dốc cũ mờ đi nên độ lớn bước hồi phục.'],
+  ['a','Khoảng cách còn lại tới đích sau 200 bước: AdaGrad 3.91, RMSprop 0.33. Với cùng η thì chênh nhau đến vậy. Nhưng nếu tăng η của AdaGrad lên 1.5, nó cũng tới đích sau 331 bước (bảng dưới).']]);
+
+var WD=[0,0.005,0.02,0.05];
+function upxw(d){var r=OM.race(TVAL,'adamw',{eta:0.15,decay:d}),w0=2,w1=w0-0.15*d*w0;
+  var it=[['m','Giả sử một con số là 2.0 và một bước Adam có độ lớn 0.15: ① suy giảm làm 2.0 → '+w1.toFixed(4)+' ② rồi một bước Adam đưa tới '+(w1-0.15).toFixed(4)+'. Suy giảm không phụ thuộc độ dốc, luôn kéo tỉ lệ với chính con số đó.']];
+  if(d===0)it.push(['g','Suy giảm bằng 0 thì AdamW giống hệt Adam. Tới đích: '+r.steps+' bước.']);
+  else if(r.steps)it.push([d<=0.005?'g':'a','Suy giảm '+d+' → tới đích: '+r.steps+' bước.'+(d>0.005?' Lực kéo mạnh hơn nên tới đích muộn hơn.':' Gần như giống Adam.')]);
+  else it.push(['r','Suy giảm '+d+' → không tới đích trong 800 bước. Vì lực kéo về gốc tọa độ, nó dừng ngay trước đích (cách khoảng 0.16) và không vào được trong bán kính 0.1.']);
+  it.push(['m','Đích của thung lũng này không phải gốc tọa độ, nên ở đây suy giảm chỉ gây thiệt — lý do thật sự để dùng AdamW, hãy xem giới hạn bên dưới.']);
+  U.ins($('#ixw'),it);}
+U.btns($('#bxw'),WD.map(function(d){return [d,'Suy giảm λ = '+d];}),0.005,upxw);upxw(0.005);
+
+(function(){var rows=['x3','x6','x2','x4','x5','x1'].map(function(k){
+    var r=RVX[k],st=r.steps?(r.steps+' bước'):'Không tới trong 800 bước',
+        rk=ORDX.indexOf(k)>=0?(ORDX.indexOf(k)+1)+'':'—',
+        why={x1:'Con người đặt độ lớn bước, thế là hết. Bò chậm trên đường đáy thoải.',
+             x2:'Chỉ chỉnh hướng. Tăng tốc dần trên đường đáy.',
+             x3:'Chỉnh cả hướng lẫn độ lớn bước.',
+             x4:'Chỉ chỉnh độ lớn bước, mà nó cũng chỉ nhỏ dần.',
+             x5:'Chỉ chỉnh độ lớn bước. Bước hồi phục được nhưng hướng vẫn lắc.',
+             x6:'Adam thêm suy giảm. Trong thung lũng này chậm hơn 2 bước.'}[k],
+        eta={x1:'η 0.06',x2:'η 0.06 · β 0.7',x3:'η 0.15',x4:'η 1.5',x5:'η 0.05',x6:'η 0.15 · λ 0.005'}[k];
+    return '<tr><td style="color:var('+RC[k]+')"><b>'+RM[k]+'</b></td><td>'+eta+'</td><td><b>'+st+'</b></td><td>'+rk+'</td><td>'+why+'</td></tr>';}).join('');
+  $('#tbx6').innerHTML='<table class="cmp"><thead><tr><th>Cách bước</th><th>Thiết lập</th><th>Tới đích</th><th>Thứ hạng</th><th>Vì sao</th></tr></thead><tbody>'+rows+'</tbody></table>';})();
+
 /* ── 연습 6: 실전 연습장 ── */
 var TK=['valley','bowl','ravine'],DESC={valley:'Thung lũng cong — ngang thì dốc, dọc đường đáy thì thoai thoải. Cùng địa hình bài 5.',bowl:'Chậu tròn — độ dốc như nhau mọi hướng. Đáy nhìn thấy ngay từ điểm xuất phát.',ravine:'Thung lũng hẹp thẳng — lên xuống rất dốc, sang ngang rất thoai (chênh độ dốc 100 lần).'};
 var S6={ter:'valley',eta:OM.DEF.eta,beta:OM.DEF.beta,etaA:OM.DEF.etaA},touched=false,PASS={},R6;
@@ -1362,6 +1478,9 @@ U.Study({quiz:{
  p4:[{q:'Với η = 0.3, x dao động quanh đáy (1) như 1.175 → 0.832 → 1.109. Cách xử lý phù hợp nhất là gì?',o:['Giảm bước một chút','Tăng bước thêm nữa','Đổi dấu gradient'],a:0,why:'Đây là dấu hiệu bước quá lớn khiến vượt qua đáy. Với η = 0,2 hoặc 0,1 thì dao động giảm.',hint:'Hãy so sánh 0,2 và 0,3 trong bảng ở Bài tập 4 (phần b).'}],
  p5:[{q:'Lý do lớn nhất khiến SGD vanilla chậm trên thung lũng cong là gì?',o:['Vì vách dốc buộc phải chọn bước nhỏ nên nó bò chậm trên đường đáy thoải','Đã tính gradient sai','Điểm xuất phát xa nhất'],a:0,why:'Điểm xuất phát và cách tính gradient của cả ba người đều giống nhau. Khác biệt nằm ở quy tắc bước và độ dài bước.',hint:'Câu 2 trong "Vì sao dùng phương pháp này" của Bài tập 5.'},
      {q:'Độ dài bước đầu tiên của Adam khác nhau thế nào khi gradient là 0,01 và khi là 100?',o:['Gần như bằng nhau (khoảng η)','Khi là 100 thì lớn gấp 10.000 lần','Khi 0,01 thì lớn hơn'],a:0,why:'Ở bước đầu m̂ ÷ √v̂ = g ÷ |g| = ±1 nên độ dài là η. Chia cho độ lớn gradient để khử nó chính là bí quyết của Adam.',hint:'"Thử tính bằng số" trong khung công thức của trợ lý.'}],
+ p5x:[{q:'Vì sao độ lớn bước thực tế của AdaGrad chỉ nhỏ dần?',o:['Vì cứ cộng dồn bình phương độ dốc nên số chia không thể nhỏ đi','Vì tính sai độ dốc','Vì đã đặt tốc độ học η giảm sau mỗi bước'],a:0,why:'G ← G + g² chỉ có phép cộng nên G không bao giờ giảm. Chia cho căn bậc hai của nó thì độ lớn bước thực tế chỉ nhỏ dần.',hint:'Hãy tìm một chỗ khác nhau giữa công thức của AdaGrad và RMSprop.'},
+     {q:'Vì sao độ lớn bước thực tế của RMSprop có thể lớn trở lại?',o:['Vì độ dốc cũ bị làm mờ còn 0.9 lần, nên khi độ dốc gần đây nhỏ đi thì số chia cũng nhỏ đi','Vì nó đảo dấu của độ dốc','Vì nó dùng thêm quán tính β'],a:0,why:'s ← 0.9 s + 0.1 g² gần giống trung bình, nên khi độ dốc gần đây nhỏ đi thì s cũng nhỏ đi. Trên trang này, ở bước 106 nó hồi phục tới 2.9 lần giá trị nhỏ nhất.',hint:'Hãy nhìn chỗ đường màu xanh lá đi xuống rồi đi lên trong đồ thị.'},
+     {q:'Trong thung lũng này, càng tăng suy giảm của AdamW thì càng tới đích muộn. Cách hiểu nào phù hợp nhất?',o:['Suy giảm kéo các con số về gốc tọa độ, nhưng đích không phải gốc tọa độ, nên không giúp được trong bài toán này','AdamW vốn là cách bước kém hơn Adam','Giá trị suy giảm bị tính sai'],a:0,why:'Suy giảm là công cụ để dự đoán tốt hơn trên dữ liệu chưa từng thấy. Bài toán này có địa hình cố định và chỉ cần tới đích, nên không phải nơi để đo hiệu quả đó.',hint:'Xem giới hạn ② của bài tập này.'}],
  p6:[{q:'Với β 0,9 và η 0,10, X2 bị văng ra. Giải thích nào phù hợp nhất?',o:['Vì quán tính và bước đều lớn nên không dừng được trước vách dốc','Chậm hơn Adam nên bị loại','Vì địa hình là bát tròn'],a:0,why:'Vận tốc của đà có thể tăng tối đa tới 1 ÷ (1 − β) lần. Với β 0,9 là 10 lần, nếu bước cũng lớn thì sẽ vượt qua vách.',hint:'Xem gợi ý của Nhiệm vụ 2.'}],
  duel:[{q:'Dựa trên kết quả đối đầu, kết luận nào được sửa tốt nhất?',o:['"Adam mạnh đặc biệt trên địa hình cong và có độ dốc khác nhau theo hướng"','"Adam luôn đứng nhất"','"Đà luôn đứng nhất"'],a:0,why:'Trong bát tròn đà đứng nhất, còn trên hai địa hình còn lại Adam đứng nhất. Kết luận phải kèm điều kiện.',hint:'Chỉ một phản ví dụ là "luôn luôn" không thể dùng được.'}]
 }});
