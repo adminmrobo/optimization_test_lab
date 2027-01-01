@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <!--@@CSS@@-->
 <style>
-:root{--r1:#c23d72;--r2:#0b7f88;--r3:#a86f00}
+:root{--r1:#c23d72;--r2:#0b7f88;--r3:#a86f00;--r4:#6a3fb5;--r5:#2e7d32;--r6:#b4451f}
 .sub{font-size:13px;color:var(--muted);font-weight:500;margin-left:6px}
 .tag{display:inline-block;font-size:12.5px;color:var(--terrain);border:1px solid #bfe3e4;background:#f3fbfb;border-radius:999px;padding:1px 10px;margin:0 6px 6px 0}
 .assume{border:1px dashed var(--terrain);background:#f4fbfb;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:14.5px}
@@ -61,7 +61,7 @@
 <nav class="top" aria-label="섹션 바로가기"><div class="row">
   <a class="logo" href="#top">최적화 <i>연습실</i></a>
   <div class="links">
-    <a href="#prologue">프롤로그</a><a href="#map">큰 그림</a><a href="#p1">① 기울기</a><a href="#p2">② 변화율</a><a href="#p3">③ 기울기 0</a><a href="#p4">④ 작은 증분</a><a href="#p5">경주</a><a href="#p6">실전 연습장</a><a href="#duel">대결</a><a href="#sum">정리</a><a href="#kg">색인</a><a href="#export">꾸러미</a>
+    <a href="#prologue">프롤로그</a><a href="#map">큰 그림</a><a href="#p1">① 기울기</a><a href="#p2">② 변화율</a><a href="#p3">③ 기울기 0</a><a href="#p4">④ 작은 증분</a><a href="#p5">경주</a><a href="#p5x">보폭 셋 더</a><a href="#p6">실전 연습장</a><a href="#duel">대결</a><a href="#sum">정리</a><a href="#kg">색인</a><a href="#export">꾸러미</a>
   </div>
 </div></nav>
 
@@ -79,7 +79,7 @@
   <div class="eyebrow">최적화 연습실 · 실습편 · 좌표축 위의 그릇 시리즈와 함께 보기</div>
   <h1>최적화 연습실 — 미공개 X1·X2·X3의 몰래 연습</h1>
   <p class="question">미분의 네 가지 뜻을 알면, "진짜" 최적화의 경주도 읽을 수 있을까?</p>
-  <p class="lead">밤마다 연구실 불을 켜 두고 누군가 연습을 하고 있었습니다. 정체를 숨긴 신입 X1·X2·X3입니다. 이 페이지는 세 사람이 몰래 해 온 연습을 그대로 따라 합니다. ① 기울기 ② 변화율 ③ 기울기 0 ④ 작은 증분 — 미분의 네 가지 뜻을 곡선 하나로 확인하고, 그 규칙으로 움직이는 세 걸음법(바닐라 SGD · 모멘텀 · Adam)을 휘어진 골짜기에서 경주시킵니다. 마지막에는 여러분이 직접 보폭과 지형을 바꿔 순위를 뒤집어 봅니다.</p>
+  <p class="lead">밤마다 연구실 불을 켜 두고 누군가 연습을 하고 있었습니다. 정체를 숨긴 신입 X1·X2·X3입니다. 이 페이지는 세 사람이 몰래 해 온 연습을 그대로 따라 합니다. ① 기울기 ② 변화율 ③ 기울기 0 ④ 작은 증분 — 미분의 네 가지 뜻을 곡선 하나로 확인하고, 그 규칙으로 움직이는 여섯 걸음법(바닐라 SGD · 모멘텀 · Adam · AdaGrad · RMSprop · AdamW)을 휘어진 골짜기에서 견주어 봅니다. 마지막에는 여러분이 직접 보폭과 지형을 바꿔 순위를 뒤집어 봅니다.</p>
   <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 2026-11-23 · v1.2</p>
   <div class="start"><b>처음이라면</b> 연습 1 → 2 → 3 → 4 → 경주 → 실전 연습장 순서로 보세요. 식이 나오는 곳마다 조수 하루가 대신 묻고, 작은 숫자로 한 번 계산해 봅니다. 미분이 아주 처음이면 <a href="https://adminmrobo.github.io/optimization_3d_map/first_step_1.html">최적화 첫걸음 ①</a>을 먼저 봐도 좋습니다.</div>
   <div class="kpis" aria-label="숫자 요약">
@@ -95,10 +95,10 @@
   <ol class="plain3">
     <li><b>무엇을</b> 미분의 네 가지 뜻이 인공지능 학습의 "한 걸음"이 되는 과정을 곡선 하나와 골짜기 하나로 직접 돌려 봅니다.</li>
     <li><b>왜 중요한가</b> 모델 학습이 느리거나 갑자기 망가질 때, 원인은 대개 보폭(학습률)과 걸음법의 선택에 있습니다.</li>
-    <li><b>업무에서는</b> "Adam 쓰면 되죠?"라는 말에 "이 데이터의 지형에서도 그런지 확인했나요?"라고 물을 수 있게 됩니다.</li>
+    <li><b>업무에서는</b> "Adam 쓰면 되죠?"라는 말에 "이 데이터의 지형에서도 그런지, 보폭은 걸음법마다 맞춰 봤는지 확인했나요?"라고 물을 수 있게 됩니다.</li>
   </ol>
   <p class="plain-note">코드와 수식을 몰라도 됩니다. 수식이 나오는 연습마다 조수 하루가 대신 묻고, 학교 수학과 숫자 하나로 풀어 줍니다. 슬라이더와 버튼만 움직이면 됩니다.</p>
-  <details class="abbr"><summary>영어 약어·기호 풀이 (7개)</summary><div class="abbr-list">
+  <details class="abbr"><summary>영어 약어·기호 풀이 (10개)</summary><div class="abbr-list">
     <div><b>dy/dx (디와이 디엑스)</b> <span>미분</span> — x를 아주 조금 움직였을 때 y가 움직이는 비율. 곧 접선의 기울기.</div>
     <div><b>Δ (델타)</b> <span>변화량</span> — "얼마나 바뀌었나". Δx는 x의 변화량.</div>
     <div><b>η (에타)</b> <span>학습률 · 보폭</span> — 기울기에 곱해 한 걸음의 크기를 정하는 수.</div>
@@ -106,6 +106,9 @@
     <div><b>SGD</b> <span>Stochastic Gradient Descent, 확률적 경사하강</span> — 기울기 반대쪽으로 걷는 가장 기본 걸음법. 이 페이지에서는 데이터를 나누지 않으므로 "바닐라(기본) 경사하강"과 같다.</div>
     <div><b>Momentum (모멘텀)</b> <span>관성 붙은 경사하강</span> — 굴러가는 공처럼 앞 걸음의 속도를 이어 간다.</div>
     <div><b>Adam</b> <span>Adaptive Moment Estimation</span> — 방향마다 기울기 크기를 재서 보폭을 스스로 맞추는 걸음법. ε(엡실론)은 0으로 나누지 않게 더하는 아주 작은 수.</div>
+    <div><b>AdaGrad</b> <span>Adaptive Gradient</span> — 지금까지 받은 기울기의 제곱을 모두 더하고, 그 뿌리로 나눠 숫자마다 걸음 크기를 따로 주는 걸음법.</div>
+    <div><b>RMSprop</b> <span>Root Mean Square propagation</span> — 기울기 제곱을 "요즘 것 위주"로 평균 내고 뿌리를 씌워 나누는 걸음법. 걸음이 다시 커질 수 있다.</div>
+    <div><b>AdamW</b> <span>Adam with decoupled Weight decay</span> — Adam 한 걸음 앞에, 숫자를 조금 0 쪽으로 당기는 일을 따로 붙인 걸음법. λ(람다)가 당기는 세기.</div>
   </div></details>
 </div></section>
 
@@ -361,6 +364,57 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: 보폭 0.15</pre>
   <div class="quiz" data-quiz="p5"></div>
 </div></section>
 
+<!-- 연습 5+ 보폭을 스스로 정하는 셋 -->
+<section class="sec" id="p5x" aria-labelledby="h-p5x"><div class="wrap">
+  <h2 id="h-p5x"><span class="hex">5+</span>연습 5+ — 보폭을 스스로 정하는 셋 <span class="sub">AdaGrad · RMSprop · AdamW</span></h2>
+  <span class="tag">방법: 걸음법 셋 더</span><span class="tag">설정: AdaGrad η 1.5 · RMSprop η 0.05 · AdamW η 0.15 · 감쇠 0.005</span>
+  <div class="easy">
+    <details class="ez-why" open><summary>왜 이 방법을 쓰나</summary><ol>
+      <li>문제: 연습 5에서 Adam이 1등이었지만, Adam은 두 가지를 한꺼번에 하는 방법이라 어느 쪽이 효과를 냈는지 알 수 없다.</li>
+      <li>앞 방법의 한계: 모멘텀은 <b>가는 방향</b>만 손봤고, 한 걸음의 크기는 모든 방향에 같은 η를 그대로 썼다.</li>
+      <li><b>해법 셋: ① AdaGrad — 지금까지 받은 기울기를 모두 제곱해 더하고, 그 뿌리로 나눈다. ② RMSprop — 최근 기울기 위주로 보고 옛것은 흐린다. ③ AdamW — Adam 앞에 "숫자를 조금 0 쪽으로 당기는 일"을 따로 붙인다.</b></li></ol>
+      <p class="ez-easy"><b>쉽게 말하면</b> Adam을 둘로 뜯어 본 것입니다. 방향만 손본 것이 모멘텀, 한 걸음의 크기만 손본 것이 AdaGrad와 RMSprop, 둘 다 한 것이 Adam입니다.</p></details>
+    <div class="ez-math"><div class="ez-t">수학 수식을 어려워하는 조수가 대신 물어봅니다</div>
+      <div class="ez-q"><img data-mood="asst_e24" alt="" aria-hidden="true"><p>AdaGrad랑 RMSprop은 식이 거의 똑같아 보여요. 조금 다를 뿐인데 뭐가 달라지나요?</p></div>
+      <p><b>학교 수학으로 보면</b> 두 식의 차이는 <b>더하기냐, 평균이냐</b> 하나입니다. 더하기는 커지기만 하고, 평균은 다시 작아질 수 있습니다.</p>
+      <table class="ez-tb"><thead><tr><th>식 조각</th><th>읽는 법</th></tr></thead><tbody>
+        <tr><td>G ← G + g²</td><td>AdaGrad. 받은 기울기의 제곱을 <b>계속 더한다</b>. 더하기만 하니 G는 줄지 않는다.</td></tr>
+        <tr><td>s ← 0.9 s + 0.1 g²</td><td>RMSprop. 옛 값은 0.9배로 흐리고 새 값을 0.1만큼 섞는다. 요즘 기울기가 작으면 s도 작아진다.</td></tr>
+        <tr><td>θ ← θ − η g ÷ (√G + ε)</td><td>둘 다 같은 꼴(RMSprop은 G 자리에 s). 기울기를 그 크기로 나누니, 한 걸음의 크기가 기울기 크기와 거의 상관없어진다.</td></tr>
+        <tr><td colspan="2" style="padding:0"><details class="eqx" style="margin:4px 0"><summary>AdamW 식 조각 한 줄 더 보기 (넘어가도 괜찮아요)</summary><table class="ez-tb"><tbody><tr><td>θ ← θ − η λ θ</td><td>AdamW의 앞부분. 기울기와 상관없이, 숫자 자신에 비례해 조금 0 쪽으로 당긴다. λ(람다)가 당기는 세기(감쇠).</td></tr>
+        <tr><td>그다음 Adam 한 걸음</td><td>당긴 뒤에 Adam을 그대로 한 번. 그래서 한 걸음이 두 부분이다.</td></tr></tbody></table></details></td></tr></tbody></table>
+      <p><b>숫자로 한 번 해 보기</b> 같은 기울기 1을 열 번 받았다고 합시다. AdaGrad의 G는 1 → 2 → … → 10이라 나누는 수가 √10 ≈ 3.16으로 커집니다. RMSprop의 s는 0.1 → 0.19 → … → 1에 가까워져 나누는 수가 1 근처에 머뭅니다. 기울기가 줄어들면 AdaGrad의 G는 그대로지만 RMSprop의 s는 같이 줄어듭니다.</p>
+      <div class="ez-q ez-c"><img data-mood="asst_e19" alt="" aria-hidden="true"><p>아, AdaGrad는 "지금까지 전부", RMSprop은 "요즘만"이네요. 그래서 하나는 줄기만 하고 하나는 다시 커지는 거군요!</p></div></div>
+  </div>
+  <div class="pair">
+    <div><div class="tl">일상으로 치면</div>AdaGrad는 하루 동안 쓴 돈을 모두 더해 남은 예산을 정하는 사람입니다. 오전에 많이 썼으면 저녁에는 아주 아껴 쓰게 되고, 그 기록은 지워지지 않습니다. RMSprop은 최근 며칠만 보고 정하는 사람이라, 한동안 적게 썼으면 다시 여유 있게 씁니다.</div>
+    <div><div class="tr">인공지능에서는</div>AdaGrad는 드물게 나오는 단어처럼 기울기를 가끔만 받는 숫자에 큰 걸음을 내주려고 만들었습니다. 다만 오래 학습하면 걸음이 거의 멈춥니다. RMSprop은 그 점을 고쳐 긴 학습에서도 걸음이 살아 있게 했고, 여기에 방향(모멘텀)을 더한 것이 Adam입니다.</div>
+  </div>
+  <div class="panel">
+    <div class="ptitle">같은 η = 0.05로 출발했을 때, 기울기에 실제로 곱해지는 보폭(가로 방향)이 어떻게 변하나</div>
+    <div class="cwrap"><canvas id="cvx1" aria-label="AdaGrad와 RMSprop의 실제 보폭 변화"></canvas></div>
+    <div class="insight" id="ix1" aria-live="polite"></div>
+  </div>
+  <div class="panel">
+    <div class="ptitle">AdamW의 한 걸음은 두 부분 — 감쇠 세기를 바꿔 보세요 (휘어진 골짜기, η 0.15)</div>
+    <div class="ctrl"><div class="group" id="bxw"></div></div>
+    <div class="insight" id="ixw" aria-live="polite"></div>
+  </div>
+  <div class="panel">
+    <div class="ptitle">여섯 걸음법이 같은 골짜기에서 도착까지 쓴 걸음 수 — 보폭은 저마다 다릅니다</div>
+    <div class="tblwrap" id="tbx6"></div>
+  </div>
+  <details class="fold"><summary>실제 코드로 보면 (몰라도 됩니다)</summary>
+    <p>파이토치(PyTorch)에서는 이 셋도 한 줄입니다. 뜻만 보세요.</p>
+    <pre>torch.optim.Adagrad(params, lr=1.5)                  # 지금까지 전부 더해서 나눈다
+torch.optim.RMSprop(params, lr=0.05, alpha=0.9)      # 요즘 것 위주로 평균 내서 나눈다
+torch.optim.AdamW(params, lr=0.15, weight_decay=0.005)  # Adam + 숫자를 조금 0 쪽으로</pre>
+    <p>alpha가 위 식의 0.9, weight_decay가 λ입니다. 이 페이지의 계산은 같은 규칙을 브라우저에서 직접 계산한 것입니다.</p></details>
+  <div class="assume"><b>이 연습의 가정</b> 지형·출발점·도착 기준은 연습 5와 같습니다. 보폭은 걸음법마다 따로 정했습니다(적응형은 η의 뜻이 달라 같은 값으로 맞출 수 없습니다). 위 그래프만 AdaGrad와 RMSprop에 같은 η 0.05를 주어 "식의 차이"만 드러나게 했습니다. <b>설정에 대한 솔직한 말</b> 이 골짜기에서 AdamW의 감쇠는 숫자를 원점 쪽으로 당기는데, 도착점이 원점이 아니라서 감쇠가 커질수록 손해만 납니다. AdamW가 왜 쓰이는지는 이 지형으로는 보일 수 없습니다 — 아래 한계를 보세요.</div>
+  <p class="lim"><b>이 연습의 한계</b> ① 여기 순위는 이 지형, 이 보폭에서의 결과입니다. 보폭을 걸음법마다 다시 조정하면 순위가 바뀔 수 있습니다(연습 6에서 앞의 세 걸음법으로 직접 해 보세요). ② AdamW의 감쇠는 <b>처음 보는 데이터에서 더 잘 맞히게 하려고</b> 쓰는 장치입니다. 이 페이지처럼 지형이 고정되어 있고 도착점만 맞히면 되는 문제에서는 도움이 될 수 없고, 여기서 보여 준 것은 "한 걸음이 두 부분으로 나뉜다"는 모양뿐입니다. ③ AdaGrad가 느리게 나온 것은 걸음이 줄기만 하기 때문인데, 학습을 짧게 끝내거나 기울기를 가끔만 받는 숫자가 많은 문제에서는 같은 성질이 오히려 장점이 됩니다.</p>
+  <div class="quiz" data-quiz="p5x"></div>
+</div></section>
+
 <!-- 연습 6 실전 연습장 -->
 <section class="sec" id="p6" aria-labelledby="h-p6"><div class="wrap">
   <h2 id="h-p6"><span class="hex">6</span>연습 6 — 실전 연습장: 순위를 뒤집어 보기 <span class="sub">여러분 차례</span></h2>
@@ -415,7 +469,7 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: 보폭 0.15</pre>
 
 <!-- 정리 -->
 <section class="sec" id="sum" aria-labelledby="h-sum"><div class="wrap">
-  <h2 id="h-sum">정리 — 네 가지 뜻과 세 걸음법</h2>
+  <h2 id="h-sum">정리 — 네 가지 뜻과 여섯 걸음법</h2>
   <div class="biz"><b>팀장용 3문장 — 학습 보고를 받을 때</b>① 무엇을 물을까: "걸음법과 학습률은 무엇이고, 다른 설정과 나란히 돌려 봤나요?" ② 위험 신호: 오차가 갑자기 치솟거나 끝없이 줄어드는 곡선, 한 가지 설정의 결과만 있는 보고. ③ 무엇을 요구할까: 걸음 수에 따른 훈련·검증 오차 곡선과, 학습률을 두세 가지로 바꿨을 때의 결과표.</div>
   <div class="tblwrap"><table class="cmp"><thead><tr><th>미분의 뜻</th><th>최적화에서 하는 일</th><th>연습</th></tr></thead><tbody>
     <tr><td>① 기울기 (접선)</td><td>어느 쪽이 내리막인지 알려 준다. 기울기 반대쪽으로 간다.</td><td>1</td></tr>
@@ -427,7 +481,11 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: 보폭 0.15</pre>
     <tr><td style="color:var(--r1)"><b>바닐라 SGD (X1)</b></td><td>기울기 반대로 η만큼</td><td>둥근 그릇처럼 고른 지형, 보폭을 잘 맞췄을 때</td><td>방향마다 가파름이 다르면 보폭 고르기가 어렵다</td></tr>
     <tr><td style="color:var(--r2)"><b>모멘텀 (X2)</b></td><td>앞 걸음 속도의 β배를 이어 받는다</td><td>완만하고 긴 길에서 가속</td><td>β와 η가 둘 다 크면 튕겨 나간다</td></tr>
     <tr><td style="color:var(--r3)"><b>Adam (X3)</b></td><td>방향마다 기울기 크기로 나눠 보폭을 맞춘다</td><td>휘어지고 방향마다 가파름이 다른 지형</td><td>바닥 근처에서 보폭이 줄지 않아 맴돌 수 있다</td></tr>
+    <tr><td style="color:var(--r4)"><b>AdaGrad</b></td><td>받은 기울기의 제곱을 모두 더해 그 뿌리로 나눈다</td><td>기울기를 가끔만 받는 숫자가 많을 때(드문 단어 등), 짧은 학습</td><td>더하기만 하니 걸음이 줄기만 해서 긴 학습에서 거의 멈춘다</td></tr>
+    <tr><td style="color:var(--r5)"><b>RMSprop</b></td><td>기울기 제곱을 요즘 것 위주로 평균 내어 나눈다</td><td>긴 학습 — 걸음이 다시 커질 수 있다</td><td>방향은 손대지 않아 여전히 흔들린다. 보폭을 키우면 바닥 근처에서 맴돌 수 있다</td></tr>
+    <tr><td style="color:var(--r6)"><b>AdamW</b></td><td>숫자를 조금 0 쪽으로 당긴 뒤 Adam 한 걸음</td><td>처음 보는 데이터에서 더 잘 맞히게 할 때. 요즘 큰 모델에서 널리 쓴다</td><td>당기는 세기 λ를 키우면 맞혀야 할 답에서 멀어진다</td></tr>
   </tbody></table></div>
+  <p class="lim" style="margin-top:8px"><b>여섯을 한 줄로</b> 걸음의 <b>방향</b>만 손본 것이 모멘텀, <b>크기</b>만 손본 것이 AdaGrad·RMSprop(더하기냐 평균이냐가 둘의 차이), <b>둘 다</b> 손본 것이 Adam, 거기에 <b>0 쪽으로 당기기</b>를 따로 붙인 것이 AdamW입니다.</p>
   <h3>용어 대응 카드</h3>
   <div class="gloss">
     <div><b>접선</b> = 곡선의 한 점에 살짝 닿는 직선. 그 기울기가 미분.</div>
@@ -436,6 +494,9 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: 보폭 0.15</pre>
     <div><b>학습률(보폭) η</b> = 기울기에 곱해 한 걸음의 크기를 정하는 수.</div>
     <div><b>관성 β</b> = 앞 걸음의 속도를 얼마나 남길지 정하는 수.</div>
     <div><b>Adam</b> = 기울기의 평균(방향)과 제곱 평균(크기)으로 방향마다 보폭을 맞추는 걸음법.</div>
+    <div><b>AdaGrad의 G</b> = 지금까지 받은 기울기의 제곱을 모두 더한 값. 더하기만 하니 줄지 않는다.</div>
+    <div><b>RMSprop의 s</b> = 기울기 제곱을 요즘 것 위주로 평균 낸 값. 요즘 기울기가 작아지면 같이 작아진다.</div>
+    <div><b>가중치 감쇠 λ</b> = 기울기와 상관없이 숫자를 조금 0 쪽으로 당기는 세기. AdamW는 이것을 나누기 밖으로 빼 따로 적용한다.</div>
   </div>
   <h3>비유의 한계</h3>
   <ul>

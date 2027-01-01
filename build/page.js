@@ -4,7 +4,7 @@ var $=U.$,$$=U.$$,fmt=U.fmt,cssv=U.cssv;
 function V(cv,draw,anim){var o={dirty:true};U.reg(cv,function(dt){if(anim&&dt>0)anim(dt);if(o.dirty||dt===0){draw();o.dirty=false;}});return o;}
 function rng(id,vid,fv,cb){var r=$('#'+id);r.oninput=function(){$('#'+vid).textContent=fv(+r.value);cb(+r.value);};return +r.value;}
 function lin(x0,x1,f,n){var o=[];n=n||160;for(var i=0;i<=n;i++){var x=x0+(x1-x0)*i/n;o.push([x,f(x)]);}return o;}
-var f=OM.C.f,d=OM.C.d,RC={x1:'--r1',x2:'--r2',x3:'--r3'},RN={x1:'X1 · 바닐라',x2:'X2 · 모멘텀',x3:'X3 · Adam'},RM={x1:'바닐라 SGD',x2:'모멘텀',x3:'Adam'};
+var f=OM.C.f,d=OM.C.d,RC={x1:'--r1',x2:'--r2',x3:'--r3',x4:'--r4',x5:'--r5',x6:'--r6'},RN={x1:'X1 · 바닐라',x2:'X2 · 모멘텀',x3:'X3 · Adam',x4:'AdaGrad',x5:'RMSprop',x6:'AdamW'},RM={x1:'바닐라 SGD',x2:'모멘텀',x3:'Adam',x4:'AdaGrad',x5:'RMSprop',x6:'AdamW'};
 function rc(k){return cssv(RC[k]);}
 
 /* ── 대사 ── */
@@ -198,6 +198,44 @@ $('#b5s').onclick=function(){play5=false;$('#b5p').textContent='▶ 이어서';s
 $('#b5e').onclick=function(){play5=false;$('#b5p').textContent='▶ 다시 시작';set5(MAXK);};
 $('#b5r').onclick=function(){play5=false;$('#b5p').textContent='▶ 경주 시작';set5(0);};set5(0);
 
+/* ── 연습 5+: 보폭을 스스로 정하는 셋 ── */
+var TVAL=OM.TER.valley,RVX=OM.all6(TVAL),ORDX=OM.rank6(RVX);
+var TRG=OM.trace(TVAL,'adagrad',{eta:0.05},200),TRR=OM.trace(TVAL,'rmsprop',{eta:0.05},200);
+var vx1=V($('#cvx1'),function(){
+  U.plot($('#cvx1'),{xr:[0,200],yr:[0.008,1],logy:true,
+    xt:[0,50,100,150,200],yt:[0.01,0.03,0.1,0.3,1],
+    yf:function(v){return v>=1?'1':(''+v);},xl:'걸음 수',yl:'실제 보폭',
+    series:[{pts:TRG.fx,color:rc('x4'),name:'AdaGrad',width:2.4},
+            {pts:TRR.fx,color:rc('x5'),name:'RMSprop',width:2.4}],
+    stamp:'설명용 예시',aria:'AdaGrad의 실제 보폭은 계속 줄고, RMSprop은 줄었다가 다시 커진다'});});
+U.ins($('#ix1'),[['m','세로축은 기울기에 실제로 곱해지는 수(η ÷ √G, η ÷ √s)입니다. 3걸음째에 AdaGrad는 0.0724, RMSprop은 0.0442로 둘 다 크게 줄었습니다. 그 뒤가 다릅니다.'],
+  ['r','AdaGrad는 계속 줄기만 해서 200걸음째에 0.0136 — 첫 값 0.2500의 5.4%입니다. 제곱을 더하기만 하니 나누는 수가 줄 수 없습니다.'],
+  ['g','RMSprop은 106걸음째에 0.1281까지 다시 커졌습니다(최솟값의 2.9배). 옛 기울기가 흐려지면서 보폭이 되살아난 것입니다.'],
+  ['a','200걸음 뒤 도착점까지 남은 거리: AdaGrad 3.91, RMSprop 0.33. 같은 η를 주면 이만큼 벌어집니다. 다만 AdaGrad도 η를 1.5로 키우면 331걸음에 도착합니다(아래 표).']]);
+
+var WD=[0,0.005,0.02,0.05];
+function upxw(d){var r=OM.race(TVAL,'adamw',{eta:0.15,decay:d}),w0=2,w1=w0-0.15*d*w0;
+  var it=[['m','숫자 하나가 2.0이고 Adam 한 걸음의 크기가 0.15라고 하면: ① 감쇠로 2.0 → '+w1.toFixed(4)+' ② 그다음 Adam 한 걸음으로 '+(w1-0.15).toFixed(4)+'. 감쇠는 기울기와 상관없이 늘 숫자 자신에 비례해 당깁니다.']];
+  if(d===0)it.push(['g','감쇠 0이면 AdamW는 Adam과 똑같습니다. 도착 '+r.steps+'걸음.']);
+  else if(r.steps)it.push([d<=0.005?'g':'a','감쇠 '+d+' → 도착 '+r.steps+'걸음.'+(d>0.005?' 당기는 힘이 커져 도착이 늦어졌습니다.':' Adam과 거의 같습니다.')]);
+  else it.push(['r','감쇠 '+d+' → 800걸음 안에 도착하지 못했습니다. 원점 쪽으로 당기는 힘 때문에 도착점 바로 앞(거리 약 0.16)에 머물고, 도착 기준 0.1 안으로 들어가지 못합니다.']);
+  it.push(['m','이 골짜기의 도착점은 원점이 아닙니다. 그래서 여기서 감쇠는 손해만 납니다 — AdamW를 쓰는 진짜 이유는 아래 한계를 보세요.']);
+  U.ins($('#ixw'),it);}
+U.btns($('#bxw'),WD.map(function(d){return [d,'감쇠 λ = '+d];}),0.005,upxw);upxw(0.005);
+
+(function(){var rows=['x3','x6','x2','x4','x5','x1'].map(function(k){
+    var r=RVX[k],st=r.steps?(r.steps+'걸음'):'800걸음 안에 못 옴',
+        rk=ORDX.indexOf(k)>=0?(ORDX.indexOf(k)+1)+'등':'—',
+        why={x1:'한 걸음의 크기를 사람이 정하고 끝. 완만한 바닥길에서 기어간다.',
+             x2:'방향만 손봤다. 바닥길에서 속도가 붙는다.',
+             x3:'방향과 걸음 크기를 둘 다 손봤다.',
+             x4:'걸음 크기만 손봤는데, 그마저 줄기만 한다.',
+             x5:'걸음 크기만 손봤다. 되살아나지만 방향은 여전히 흔들린다.',
+             x6:'Adam에 감쇠를 붙였다. 이 골짜기에서는 2걸음 늦다.'}[k],
+        eta={x1:'η 0.06',x2:'η 0.06 · β 0.7',x3:'η 0.15',x4:'η 1.5',x5:'η 0.05',x6:'η 0.15 · λ 0.005'}[k];
+    return '<tr><td style="color:var('+RC[k]+')"><b>'+RM[k]+'</b></td><td>'+eta+'</td><td><b>'+st+'</b></td><td>'+rk+'</td><td>'+why+'</td></tr>';}).join('');
+  $('#tbx6').innerHTML='<table class="cmp"><thead><tr><th>걸음법</th><th>설정</th><th>도착</th><th>순위</th><th>왜 그런가</th></tr></thead><tbody>'+rows+'</tbody></table>';})();
+
 /* ── 연습 6: 실전 연습장 ── */
 var TK=['valley','bowl','ravine'],DESC={valley:'휘어진 골짜기 — 가로질러서는 가파르고 바닥길을 따라서는 완만하다. 연습 5와 같은 지형.',bowl:'둥근 그릇 — 어느 방향이든 가파름이 같다. 바닥이 출발점에서 곧장 보인다.',ravine:'곧고 좁은 골짜기 — 위아래로는 아주 가파르고, 가로로는 아주 완만하다(가파름 차이 100배).'};
 var S6={ter:'valley',eta:OM.DEF.eta,beta:OM.DEF.beta,etaA:OM.DEF.etaA},touched=false,PASS={},R6;
@@ -275,6 +313,9 @@ U.Study({quiz:{
  p4:[{q:'η = 0.3에서 x가 바닥(1)을 사이에 두고 1.175 → 0.832 → 1.109처럼 흔들렸다. 가장 알맞은 조치는?',o:['보폭을 조금 줄인다','보폭을 더 키운다','기울기의 부호를 바꾼다'],a:0,why:'바닥을 지나칠 만큼 걸음이 크다는 신호입니다. η = 0.2나 0.1이면 흔들림이 줄어듭니다.',hint:'연습 4 (나)의 표에서 0.2와 0.3을 비교해 보세요.'}],
  p5:[{q:'휘어진 골짜기에서 바닐라 SGD가 느렸던 가장 큰 이유는?',o:['가파른 벽 때문에 보폭을 작게 잡아야 해서 완만한 바닥길에서 기어갔다','기울기를 잘못 계산했다','출발점이 가장 멀었다'],a:0,why:'세 사람의 출발점과 기울기 계산은 같습니다. 차이는 걸음 규칙과 보폭입니다.',hint:'연습 5의 "왜 이 방법을 쓰나" 2번.'},
      {q:'Adam의 첫 걸음 크기는 기울기가 0.01일 때와 100일 때 어떻게 다른가?',o:['거의 같다 (약 η)','100일 때 1만 배 크다','0.01일 때 더 크다'],a:0,why:'첫 걸음에서 m̂ ÷ √v̂ = g ÷ |g| = ±1이라 크기는 η입니다. 기울기 크기를 나눠 없애는 것이 Adam의 핵심입니다.',hint:'조수 수식 상자의 "숫자로 한 번 해 보기".'}],
+ p5x:[{q:'AdaGrad의 실제 보폭이 갈수록 줄기만 하는 이유는?',o:['받은 기울기의 제곱을 계속 더하기만 해서 나누는 수가 줄 수 없다','기울기를 잘못 계산해서','학습률 η를 걸음마다 줄이도록 정해 두어서'],a:0,why:'G ← G + g²는 더하기뿐이라 G는 절대 줄지 않습니다. 그 뿌리로 나누니 실제 보폭은 줄기만 합니다.',hint:'AdaGrad와 RMSprop의 식에서 다른 곳 하나를 보세요.'},
+     {q:'RMSprop의 실제 보폭이 다시 커질 수 있는 이유는?',o:['옛 기울기를 0.9배로 흐리기 때문에, 요즘 기울기가 작아지면 나누는 수도 작아진다','기울기의 부호를 뒤집기 때문에','관성 β를 함께 쓰기 때문에'],a:0,why:'s ← 0.9 s + 0.1 g²는 평균에 가까워서 최근 기울기가 작아지면 s도 작아집니다. 이 페이지에서는 106걸음째에 최솟값의 2.9배까지 되살아났습니다.',hint:'그래프에서 초록 선이 내려갔다가 올라가는 곳을 보세요.'},
+     {q:'이 골짜기에서 AdamW의 감쇠를 키울수록 도착이 늦어졌다. 가장 알맞은 해석은?',o:['감쇠는 숫자를 원점 쪽으로 당기는데 도착점이 원점이 아니라서, 이 문제에서는 도움이 될 수 없다','AdamW가 Adam보다 원래 나쁜 걸음법이다','감쇠 값이 잘못 계산되었다'],a:0,why:'감쇠는 처음 보는 데이터에서 더 잘 맞히게 하려는 장치입니다. 지형이 고정되고 도착점만 맞히면 되는 이 문제는 그 효과를 잴 수 있는 자리가 아닙니다.',hint:'이 연습의 한계 ②를 보세요.'}],
  p6:[{q:'β 0.9, η 0.10에서 X2가 튕겨 나갔다. 가장 알맞은 설명은?',o:['관성과 보폭이 함께 커서 가파른 벽에서 멈추지 못했다','Adam보다 느려서 탈락했다','지형이 둥근 그릇이라서'],a:0,why:'모멘텀의 속도는 최대 1 ÷ (1 − β)배까지 커집니다. β 0.9면 10배, 여기에 보폭까지 크면 벽을 넘어갑니다.',hint:'미션 2의 힌트를 보세요.'}],
  duel:[{q:'대결 결과를 반영해 결론을 가장 잘 고친 것은?',o:['"Adam은 휘어지고 방향마다 가파름이 다른 지형에서 특히 강하다"','"Adam은 언제나 1등이다"','"모멘텀이 언제나 1등이다"'],a:0,why:'둥근 그릇에서는 모멘텀이 1등이었고, 나머지 두 지형에서는 Adam이 1등이었습니다. 결론에 조건을 붙입니다.',hint:'반례가 하나라도 있으면 "언제나"는 쓸 수 없습니다.'}]
 }});
