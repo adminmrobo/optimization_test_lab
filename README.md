@@ -44,6 +44,7 @@
 | 연습 3 (X3) | 기울기 0 — 꼭대기(x = −1)와 바닥(x = 1) · AI 판단 코너 | x 슬라이더 |
 | 연습 4 (셋이 함께) | 작은 증분 근사와 경사하강 x ← x − η f′(x), 보폭 0.4면 절벽으로 · AI 판단 코너 | Δx · η 버튼 |
 | 연습 5 | 휘어진 골짜기 경주 — Adam 60 · 모멘텀 118 · 바닐라 430걸음 | 재생 |
+| 연습 5+ | 보폭을 스스로 정하는 셋 — AdaGrad · RMSprop · AdamW, 실제 보폭 그래프, 여섯 걸음법 표 | 감쇠 λ 버튼 |
 | 연습 6 | 실전 연습장 — 지형 3개, η·β·Adam η, 미션 3개 자동 판정 | 대시보드 (`#valley` `#bowl` `#ravine`) |
 | 대결 | Adam은 언제나 1등일까? (주판봇 vs 초파리) → 둥근 그릇의 반례로 초파리 승 | 결과 보기 |
 
@@ -134,6 +135,7 @@ At 11 p.m., assistant Haru and interns Sia and Moa discover the new recruits **S
 | Exercise 3 (X3) | Slope zero — peak (x = −1) and bottom (x = 1) · AI judgment corner | x slider |
 | Exercise 4 (all together) | Small-increment approximation and gradient descent x ← x − η f′(x); a step size of 0.4 leads to the cliff · AI judgment corner | Δx · η buttons |
 | Exercise 5 | Race in the curved valley — Adam 60 · momentum 118 · vanilla 430 steps | Play |
+| Exercise 5+ | Three that set their own step size — AdaGrad · RMSprop · AdamW, effective step size graph, six-method table | Decay λ buttons |
 | Exercise 6 | Practice ground — 3 terrains, η·β·Adam η, 3 missions auto-judged | Dashboard (`#valley` `#bowl` `#ravine`) |
 | Showdown | Is Adam always first? (AbaBot vs Fruit Fly) → the round-bowl counterexample gives the win to the Fruit Fly | See result |
 
@@ -224,6 +226,7 @@ To rebuild: `python3 build/kg_defs.py && node build/build.js && node code/check_
 | 练习 3（X3） | 斜率为 0——山顶（x = −1）与谷底（x = 1）· AI 判断角 | x 滑块 |
 | 练习 4（三人一起） | 微小增量近似与梯度下降 x ← x − η f′(x)，步幅 0.4 时会掉下悬崖 · AI 判断角 | Δx · η 按钮 |
 | 练习 5 | 弯曲山谷赛跑 — Adam 60 · 动量 118 · 香草 430 步 | 播放 |
+| 练习 5+ | 自己决定步长的三种步法 — AdaGrad · RMSprop · AdamW，实际步长图，六种步法对比表 | 衰减 λ 按钮 |
 | 练习 6 | 实战练习场 — 3 种地形、η·β·Adam η、3 项任务自动判定 | 仪表盘（`#valley` `#bowl` `#ravine`） |
 | 对决 | Adam 真的总是第一吗？（算盘宝 vs 果蝇）→ 圆碗的反例让果蝇研究员获胜 | 看结果 |
 
@@ -314,6 +317,7 @@ To rebuild: `python3 build/kg_defs.py && node build/build.js && node code/check_
 | 演習3（X3） | 傾き0 — 頂上（x = −1）と底（x = 1）· AI判断コーナー | xスライダー |
 | 演習4（3人で一緒に） | 小さな増分の近似と勾配降下 x ← x − η f′(x)、歩幅0.4で崖へ · AI判断コーナー | Δx · η ボタン |
 | 演習5 | 曲がった谷の競争 — Adam 60 · モメンタム 118 · バニラ 430歩 | 再生 |
+| 演習5+ | 歩幅を自分で決める三つ — AdaGrad · RMSprop · AdamW、実際の歩幅のグラフ、六つの比較表 | 減衰 λ ボタン |
 | 演習6 | 実戦演習場 — 地形3つ、η・β・Adam η、ミッション3つを自動判定 | ダッシュボード（`#valley` `#bowl` `#ravine`） |
 | 対決 | Adamは常に1位だろうか？（アバボット vs ショウジョウバエ） → 丸い器の反例でショウジョウバエの勝ち | 結果を見る |
 
@@ -404,6 +408,7 @@ Kechasi soat 11 da niqobini yashirgan yangi **noma’lum X1 (lenta)·X2 (qalpoq)
 | Mashq 3 (X3) | Qiyalik 0 — choʻqqi (x = −1) va tub (x = 1) · AI hukm burchagi | x surgichi |
 | Mashq 4 (uchalasi birga) | Kichik oʻsish yaqinlashishi va gradiyent tushish x ← x − η f′(x), qadam 0.4 boʻlsa jarlikka · AI hukm burchagi | Δx · η tugmalari |
 | Mashq 5 | Egilgan vodiy poygasi — Adam 60 · moment 118 · vanilla 430 qadam | Ijro |
+| Mashq 5+ | Qadam kattaligini oʻzi belgilaydigan uchta usul — AdaGrad · RMSprop · AdamW, amaldagi qadam grafigi, olti usul jadvali | Soʻnish λ tugmalari |
 | Mashq 6 | Amaliy mashqxona — 3 ta relef, η·β·Adam η, 3 ta missiya avtomatik baholanadi | Boshqaruv paneli (`#valley` `#bowl` `#ravine`) |
 | Bahs | Adam doim birinchi boʻladimi? (AbaBot vs pashsha) → dumaloq idish istisnosi bilan pashsha gʻolib | Natijani koʻrish |
 
@@ -494,6 +499,7 @@ Qayta yaratish: `python3 build/kg_defs.py && node build/build.js && node code/ch
 | Задание 3 (X3) | Наклон 0 — вершина (x = −1) и дно (x = 1) · угол суждения ИИ | Ползунок x |
 | Задание 4 (все вместе) | Приближение малым приращением и градиентный спуск x ← x − η f′(x): шаг 0.4 — и вы у обрыва · угол суждения ИИ | Кнопки Δx · η |
 | Задание 5 | Гонка по изогнутой долине — Adam 60 · моментум 118 · ванильный 430 шагов | Воспроизвести |
+| Задание 5+ | Три способа, которые сами выбирают размер шага — AdaGrad · RMSprop · AdamW, график фактического шага, таблица шести способов | Кнопки затухания λ |
 | Задание 6 | Полигон — 3 рельефа, η·β·η Adam, 3 миссии с автопроверкой | Панель (`#valley` `#bowl` `#ravine`) |
 | Поединок | Adam всегда на первом месте? (АбаБот vs Дрозофила) → контрпример в круглой чаше: победила дрозофила | Показать результат |
 
@@ -584,6 +590,7 @@ Loạt bài này có bản tiếng Hàn gốc và 6 bản ngoại ngữ.
 | Bài tập 3 (X3) | Độ dốc 0 — đỉnh (x = −1) và đáy (x = 1) · Góc phán đoán AI | Thanh trượt x |
 | Bài tập 4 (cả ba cùng) | Xấp xỉ gia số nhỏ và hạ gradient x ← x − η f′(x), với bước 0,4 là rơi xuống vách · Góc phán đoán AI | Nút Δx · η |
 | Bài tập 5 | Đua trên thung lũng cong — Adam 60 · đà 118 · vanilla 430 bước | Phát |
+| Bài tập 5+ | Ba cách tự chọn độ lớn bước — AdaGrad · RMSprop · AdamW, đồ thị bước thực tế, bảng sáu cách | Nút suy giảm λ |
 | Bài tập 6 | Sân tập thực chiến — 3 địa hình, η·β·Adam η, tự chấm 3 nhiệm vụ | Bảng điều khiển (`#valley` `#bowl` `#ravine`) |
 | Đối đầu | Adam có luôn đứng nhất không? (Bot Abacus vs Ruồi giấm) → Phản ví dụ bát tròn: Ruồi giấm thắng | Xem kết quả |
 

@@ -279,6 +279,75 @@
    }
   },
   {
+   "id": "lab:method/adagrad",
+   "type": "Method",
+   "label": {
+    "ko": "AdaGrad",
+    "en": "AdaGrad"
+   },
+   "page": "index",
+   "anchor": "#p5x",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "optimization",
+   "domain": [
+    "ai",
+    "math"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "G ← G + g², θ ← θ − η·g/(√G+ε). 기울기 제곱을 모두 더해 실제 보폭이 줄기만 한다."
+   }
+  },
+  {
+   "id": "lab:method/rmsprop",
+   "type": "Method",
+   "label": {
+    "ko": "RMSprop",
+    "en": "RMSprop"
+   },
+   "page": "index",
+   "anchor": "#p5x",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "optimization",
+   "domain": [
+    "ai",
+    "math"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "s ← 0.9s + 0.1g², θ ← θ − η·g/(√s+ε). 요즘 기울기 제곱을 평균 내어 실제 보폭이 다시 커질 수 있다."
+   }
+  },
+  {
+   "id": "lab:method/adamw",
+   "type": "Method",
+   "label": {
+    "ko": "AdamW",
+    "en": "AdamW"
+   },
+   "page": "index",
+   "anchor": "#p5x",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "optimization",
+   "domain": [
+    "ai",
+    "math"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "θ ← θ − ηλθ 뒤에 Adam 한 걸음. 가중치 감쇠를 나누기 밖에서 따로 적용한다."
+   }
+  },
+  {
    "id": "lab:limitation/ranking-depends-on-terrain",
    "type": "Limitation",
    "label": {
@@ -475,6 +544,62 @@
    "p": "lab:demonstratedBy",
    "o": "lab:simulation/optimizer-race",
    "anchor": "#p5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/adagrad",
+   "p": "lab:broader",
+   "o": "lab:topic/momentum-adam",
+   "anchor": "#p5x",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/rmsprop",
+   "p": "lab:broader",
+   "o": "lab:topic/momentum-adam",
+   "anchor": "#p5x",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/adamw",
+   "p": "lab:broader",
+   "o": "lab:topic/momentum-adam",
+   "anchor": "#p5x",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/rmsprop",
+   "p": "lab:contrastsWith",
+   "o": "lab:method/adagrad",
+   "anchor": "#p5x",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/adamw",
+   "p": "lab:contrastsWith",
+   "o": "lab:method/adam",
+   "anchor": "#p5x",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/adagrad",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/ranking-depends-on-terrain",
+   "anchor": "#p5x",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/rmsprop",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/ranking-depends-on-terrain",
+   "anchor": "#p5x",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/adamw",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/ranking-depends-on-terrain",
+   "anchor": "#p5x",
    "confidence": "high"
   },
   {

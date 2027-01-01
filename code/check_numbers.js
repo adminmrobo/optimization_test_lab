@@ -16,6 +16,15 @@ const g4=OM.gd1(2,0.4,8);eq('η 0.4 첫 걸음',g4[1][0],-1.6,1e-9);eq('η 0.4 �
 const g3=OM.gd1(2,0.3,12);eq('η 0.3 첫 걸음',g3[1][0],-0.7,1e-9);
 // 연습 5 경주 기본 설정
 const V=OM.TER.valley,R=OM.all(V);eq('X1 걸음',R.x1.steps,430);eq('X2 걸음',R.x2.steps,118);eq('X3 걸음',R.x3.steps,60);
+// 연습 5+ 여섯 걸음법
+const S6=OM.all6(V);[['x1',430],['x2',118],['x3',60],['x4',331],['x5',338],['x6',62]].forEach(([k,w])=>eq('5+ '+k+' 걸음',S6[k].steps,w));
+const TA=OM.trace(V,'adagrad',{eta:0.05},200),TR=OM.trace(V,'rmsprop',{eta:0.05},200),at=(q,t)=>+q.fx[t-1][1].toFixed(4);
+eq('5+ AdaGrad 1걸음 보폭',at(TA,1),0.25);eq('5+ AdaGrad 3걸음 보폭',at(TA,3),0.0724);eq('5+ AdaGrad 200걸음 보폭',at(TA,200),0.0136);
+eq('5+ RMSprop 3걸음 보폭(최소)',at(TR,3),0.0442);eq('5+ RMSprop 106걸음 보폭',at(TR,106),0.1281);
+eq('5+ AdaGrad 남은 거리',+TA.dist[199][1].toFixed(2),3.91);eq('5+ RMSprop 남은 거리',+TR.dist[199][1].toFixed(2),0.33);
+eq('5+ AdamW λ0.02',OM.race(V,'adamw',{eta:0.15,decay:0.02}).steps,444);eq('5+ AdamW λ0.05 도착 못 함',OM.race(V,'adamw',{eta:0.15,decay:0.05}).steps,null);
+const cross=P=>{let n=0,b=0;for(let i=1;i<P.length;i++){const g=Math.sign(P[i][1]-0.3*P[i][0]*P[i][0]);if(b&&g!==b)n++;b=g;}return n;};
+eq('5+ 바닥선 넘나듦 바닐라',cross(S6.x1.path),1);eq('5+ 바닥선 넘나듦 AdaGrad',cross(S6.x4.path),297);eq('5+ 바닥선 넘나듦 RMSprop',cross(S6.x5.path),244);
 // 연습 6 미션
 const sg=e=>OM.race(V,'sgd',{eta:e});eq('미션1 η0.08',sg(0.08).steps,322);eq('미션1 η0.09',sg(0.09).steps,286);eq('미션1 η0.07 실패',sg(0.07).steps>350,true);eq('미션1 η0.10 도착 못 함',sg(0.10).steps,null);
 eq('미션2 β0.9 η0.10 튕김',OM.race(V,'mom',{eta:0.10,beta:0.9}).out,true);eq('미션2 기본은 안 튕김',R.x2.out,false);
