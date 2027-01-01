@@ -360,6 +360,81 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: 보폭 0.15</pre>
   <div class="quiz" data-quiz="p5"></div>
 </div></section>
 
+<!-- 연습 5+ Adam의 족보 -->
+<section class="sec" id="p5x" aria-labelledby="h-p5x"><div class="wrap">
+  <h2 id="h-p5x"><span class="hex">5⁺</span>Adam의 족보 — 보폭을 스스로 고르는 계열 <span class="sub">AdaGrad · RMSprop · AdamW</span></h2>
+  <span class="tag">방법: 여섯 걸음법</span><span class="tag">걸음법마다 자기 보폭</span>
+  <div data-dlg="p5xa"></div>
+  <div class="easy">
+    <details class="ez-why" open><summary>왜 이 방법을 쓰나</summary><ol>
+      <li>문제: 연습 5에서 Adam이 1등이었는데, Adam은 왜 그런 모양의 식이 되었는지가 설명되지 않았다.</li>
+      <li>그냥 하면 막히는 곳: Adam 식을 통째로 외우면 "m̂은 방향, v̂는 크기"까지는 알아도 둘을 왜 같이 쓰는지는 모른 채 지나간다.</li>
+      <li><b>해법: Adam을 두 갈래가 만난 자리로 본다. ① 방향을 이어 받는 갈래(바닐라 → 모멘텀) ② 보폭을 스스로 고르는 갈래(바닐라 → AdaGrad → RMSprop). Adam은 ①의 방향과 ②의 보폭을 함께 쓴다. AdamW는 Adam에서 가중치를 줄이는 일을 따로 떼어낸 것이다.</b></li></ol>
+      <p class="ez-easy"><b>쉽게 말하면</b> 모멘텀은 "어느 쪽으로"를 물려받았고, AdaGrad·RMSprop은 "얼마나 크게"를 물려받았습니다. Adam은 둘을 모두 물려받은 셈입니다.</p></details>
+  </div>
+  <div class="panel">
+    <div class="ptitle">족보 — 화살표는 "무엇을 보태었나"</div>
+    <svg viewBox="0 0 760 240" role="img" aria-label="바닐라 SGD에서 두 갈래로 나뉘어 모멘텀 갈래와 AdaGrad·RMSprop 갈래가 되고, 두 갈래가 Adam에서 만나 AdamW로 이어지는 그림" style="width:100%;height:auto;display:block">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker></defs>
+      <g font-size="15" font-family="inherit" text-anchor="middle">
+        <rect x="8" y="98" width="128" height="44" rx="9" fill="#f1f5f9" stroke="#94a3b8"/><text x="72" y="118" font-weight="700">바닐라 SGD</text><text x="72" y="134" font-size="12" fill="#475569">θ ← θ − η g</text>
+        <rect x="200" y="20" width="150" height="48" rx="9" fill="#eef2ff" stroke="#6366f1"/><text x="275" y="40" font-weight="700">모멘텀</text><text x="275" y="57" font-size="12" fill="#475569">방향을 이어 받기</text>
+        <rect x="200" y="150" width="150" height="48" rx="9" fill="#ecfeff" stroke="#06b6d4"/><text x="275" y="170" font-weight="700">AdaGrad</text><text x="275" y="187" font-size="12" fill="#475569">보폭을 스스로 줄이기</text>
+        <rect x="392" y="150" width="150" height="48" rx="9" fill="#ecfeff" stroke="#06b6d4"/><text x="467" y="170" font-weight="700">RMSprop</text><text x="467" y="187" font-size="12" fill="#475569">최근 것만 세기</text>
+        <rect x="430" y="86" width="140" height="48" rx="9" fill="#fef9c3" stroke="#ca8a04"/><text x="500" y="106" font-weight="700">Adam</text><text x="500" y="123" font-size="12" fill="#475569">방향 + 보폭</text>
+        <rect x="614" y="86" width="140" height="48" rx="9" fill="#fff7ed" stroke="#ea580c"/><text x="684" y="106" font-weight="700">AdamW</text><text x="684" y="123" font-size="12" fill="#475569">줄이기를 따로</text>
+        <g stroke="#64748b" stroke-width="1.6" fill="none" marker-end="url(#ar)">
+          <path d="M136 112 C168 112 168 46 196 44"/><path d="M136 128 C168 128 168 172 196 174"/>
+          <path d="M350 174 L388 174"/><path d="M350 44 C400 44 410 92 426 102"/><path d="M467 150 C467 143 476 140 487 136"/>
+          <path d="M570 110 L610 110"/></g>
+        <text x="275" y="90" font-size="12" fill="#6366f1">① 방향 갈래</text>
+        <text x="300" y="220" font-size="12" fill="#06b6d4">② 보폭 갈래</text>
+      </g></svg>
+    <div class="insight" id="i5x" aria-live="polite"></div>
+  </div>
+  <div class="easy">
+    <div class="ez-math"><div class="ez-t">수학 수식을 어려워하는 조수가 대신 물어봅니다</div>
+      <div class="ez-q"><img data-mood="asst_e24" alt="" aria-hidden="true"><p>새 이름이 셋이나 늘었어요. 식도 다 다른가요?</p></div>
+      <p><b>학교 수학으로 보면</b> 넷 다 연습 4의 점화식에서 <b>나누는 값</b>만 다릅니다. 기울기를 g라 할 때, 보폭 갈래는 모두 "g를 어떤 크기로 나눈다"는 한 가지 생각을 공유합니다.</p>
+      <table class="ez-tb"><thead><tr><th>걸음법</th><th>쌓는 값</th><th>한 걸음</th></tr></thead><tbody>
+        <tr><td>AdaGrad</td><td>G ← G + g²<span class="muted"> (계속 더하기만)</span></td><td>θ ← θ − η g ÷ (√G + ε)</td></tr>
+        <tr><td>RMSprop</td><td>s ← 0.9 s + 0.1 g²<span class="muted"> (최근 것에 무게)</span></td><td>θ ← θ − η g ÷ (√s + ε)</td></tr>
+        <tr><td>Adam</td><td>m(방향)과 v(크기)를 둘 다</td><td>θ ← θ − η m̂ ÷ (√v̂ + ε)</td></tr>
+        <tr><td>AdamW</td><td>Adam과 같다</td><td>θ ← θ − η m̂ ÷ (√v̂ + ε) <b>− η λ θ</b></td></tr></tbody></table>
+      <p><b>차이는 딱 두 군데</b> ① AdaGrad는 G에 <b>더하기만</b> 해서 G가 커지기만 합니다. 그래서 보폭 η ÷ √G 는 줄어들기만 하고, 오래 돌리면 거의 멈춥니다. RMSprop은 0.9를 곱해 가며 더하므로 옛날 것이 서서히 빠지고, 최근 기울기가 작아지면 <b>보폭이 다시 커질 수 있습니다</b>. ② AdamW의 마지막 −η λ θ는 기울기와 상관없이 θ를 0 쪽으로 조금 당깁니다.</p>
+      <p><b>숫자로 한 번 해 보기</b> 기울기가 계속 2로 들어온다고 합시다. AdaGrad의 G는 4 → 8 → 12 → …로 늘어 √G가 2 → 2.83 → 3.46이 되고, 보폭은 처음의 100%→71%→58%로 줄어듭니다. RMSprop의 s는 0.4 → 0.76 → 1.08 …로 4에 가까워져 멈추므로, √s는 2 언저리에서 더 커지지 않습니다.</p>
+      <div class="ez-q ez-c"><img data-mood="asst_e19" alt="" aria-hidden="true"><p>AdaGrad는 브레이크가 풀리지 않는 거고, RMSprop은 풀릴 수도 있는 거군요!</p></div></div>
+  </div>
+  <div class="pair">
+    <div><div class="tl">일상으로 치면</div>AdaGrad는 걸은 거리를 모두 적어 두고 그만큼 보폭을 줄이는 사람입니다. 오래 걸을수록 종종걸음이 됩니다. RMSprop은 최근 한동안만 보고 보폭을 정하므로, 쉬운 길이 나오면 다시 성큼성큼 걷습니다.</div>
+    <div><div class="tr">인공지능에서는</div>AdaGrad는 어쩌다 한 번만 나오는 입력(예: 글에 드물게 나오는 단어)에 강하다고 알려져 있습니다. 그 가중치는 기울기를 받는 일이 적어 G가 작게 유지되고, 보폭이 큰 채로 남기 때문입니다. 아래에서 직접 숫자로 봅니다.</div>
+  </div>
+  <div class="panel">
+    <div class="ptitle">여섯 걸음법을 지형 세 곳에서 — 숫자는 도착까지 걸린 걸음 수 (적을수록 빠름)</div>
+    <div style="overflow-x:auto"><table class="ez-tb" id="t5x"><thead><tr><th>지형</th><th>바닐라</th><th>모멘텀</th><th>AdaGrad</th><th>RMSprop</th><th>Adam</th><th>AdamW</th><th>1등</th></tr></thead><tbody id="t5xb"></tbody></table></div>
+    <p class="muted" style="font-size:13.5px;margin:6px 0 0">보폭은 걸음법마다 다릅니다 — 바닐라·모멘텀 0.06, AdaGrad 1.5, RMSprop 0.05, Adam·AdamW 0.15. 각자 그 지형에서 쓸 만한 값으로 골랐습니다.</p>
+  </div>
+  <p class="lim"><b>이 표를 달리기 기록으로 읽지 않기</b> 걸음법마다 보폭이 다르므로, 이것은 같은 조건에서 겨룬 달리기 시합이 아닙니다. 보폭을 바꾸면 순위가 바뀝니다. 이 표에서 볼 것은 등수가 아니라 <b>지형이 바뀌면 1등이 바뀐다</b>는 사실 하나입니다. 휘어진 골짜기에서는 Adam이, 곧고 좁은 골짜기에서는 AdaGrad가, 둥근 그릇에서는 모멘텀이 가장 적은 걸음으로 닿습니다.</p>
+  <div data-dlg="p5xt"></div>
+  <details class="fold"><summary>표에서 눈에 띄는 것 하나 (몰라도 됩니다)</summary>
+    <p>곧고 좁은 골짜기와 둥근 그릇에서 AdaGrad·RMSprop·Adam·AdamW의 걸음 수가 서로 같습니다. 우연이 아닙니다. 이 넷은 방향마다 기울기를 그 방향의 크기로 나누므로, 축마다 가파른 정도만 다른 지형에서는 그 차이가 나누기로 지워집니다. 반면 바닐라는 64걸음과 못 닿음, 모멘텀은 11걸음과 236걸음으로 전혀 다릅니다. 보폭을 스스로 고른다는 것이 무슨 뜻인지 가장 잘 보이는 자리입니다.</p></details>
+  <div class="panel">
+    <div class="ptitle">드문 입력 — 가중치 둘 중 하나만 50걸음에 한 번 나온다면</div>
+    <p class="muted" style="font-size:14.5px;margin:0 0 8px">가중치 두 개를 배웁니다. 왼쪽 가중치는 매 걸음 나오고 기울기가 큽니다(10배). 오른쪽 가중치는 50걸음마다 한 번만 나오고 기울기가 작습니다. 둘 다 목표는 1.000이고, 300걸음을 돌립니다.</p>
+    <div style="overflow-x:auto"><table class="ez-tb" id="t5s"><thead><tr><th>걸음법과 보폭</th><th>매 걸음 나오는 가중치</th><th>50걸음마다 나오는 가중치</th><th>결과</th></tr></thead><tbody id="t5sb"></tbody></table></div>
+    <div class="insight" id="i5s" aria-live="polite"></div>
+  </div>
+  <div class="assume"><b>이 연습의 가정</b> 드문 입력 예는 손실이 가중치마다 ½ × c × (w − 1)²인 아주 작은 설명용 모형입니다(자주 나오는 쪽 c = 10, 드문 쪽 c = 1). 실제 언어 모델의 단어 가중치는 이보다 훨씬 복잡합니다. 여기서 보이려는 것은 "가중치마다 보폭이 따로 간다"는 성질 하나입니다. 지형 세 곳의 걸음 수도 이 페이지에서 정한 지형·보폭·도착 기준에서 나온 값입니다.</div>
+  <details class="fold"><summary>실제 코드로 보면 (몰라도 됩니다)</summary>
+    <p>파이토치에서는 이 셋도 한 줄입니다.</p>
+    <pre>torch.optim.Adagrad(params, lr=1.5)                    # 쌓기만 한다
+torch.optim.RMSprop(params, lr=0.05, alpha=0.9)        # 최근 것에 무게 (alpha가 ρ)
+torch.optim.AdamW(params, lr=0.15, weight_decay=0.01)  # 줄이기를 따로 (weight_decay가 λ)</pre>
+    <p>Adam에도 weight_decay가 있지만, Adam의 것은 기울기에 더해져 보폭 나누기의 영향을 같이 받습니다. AdamW는 나누기를 거치지 않고 θ를 직접 줄입니다. 이름의 W가 그 뜻입니다.</p></details>
+  <p class="lim"><b>이 구간의 한계</b> 여기서는 걸음법의 생김새와 성질만 봅니다. 어느 것을 쓸지는 데이터와 모델에 따라 달라지므로, 실제로는 몇 가지를 직접 돌려 보고 고릅니다. 더 새로운 걸음법도 계속 나오고 있습니다.</p>
+  <div class="quiz" data-quiz="p5x"></div>
+</div></section>
+
 <!-- 연습 6 실전 연습장 -->
 <section class="sec" id="p6" aria-labelledby="h-p6"><div class="wrap">
   <h2 id="h-p6"><span class="hex">6</span>연습 6 — 실전 연습장: 순위를 뒤집어 보기 <span class="sub">여러분 차례</span></h2>
@@ -414,7 +489,7 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: 보폭 0.15</pre>
 
 <!-- 정리 -->
 <section class="sec" id="sum" aria-labelledby="h-sum"><div class="wrap">
-  <h2 id="h-sum">정리 — 네 가지 뜻과 세 걸음법</h2>
+  <h2 id="h-sum">정리 — 네 가지 뜻과 여섯 걸음법</h2>
   <div class="biz"><b>팀장용 3문장 — 학습 보고를 받을 때</b>① 무엇을 물을까: "걸음법과 학습률은 무엇이고, 다른 설정과 나란히 돌려 봤나요?" ② 위험 신호: 오차가 갑자기 치솟거나 끝없이 줄어드는 곡선, 한 가지 설정의 결과만 있는 보고. ③ 무엇을 요구할까: 걸음 수에 따른 훈련·검증 오차 곡선과, 학습률을 두세 가지로 바꿨을 때의 결과표.</div>
   <div class="tblwrap"><table class="cmp"><thead><tr><th>미분의 뜻</th><th>최적화에서 하는 일</th><th>연습</th></tr></thead><tbody>
     <tr><td>① 기울기 (접선)</td><td>어느 쪽이 내리막인지 알려 준다. 기울기 반대쪽으로 간다.</td><td>1</td></tr>
@@ -426,7 +501,11 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: 보폭 0.15</pre>
     <tr><td style="color:var(--r1)"><b>바닐라 SGD (X1)</b></td><td>기울기 반대로 η만큼</td><td>둥근 그릇처럼 고른 지형, 보폭을 잘 맞췄을 때</td><td>방향마다 가파름이 다르면 보폭 고르기가 어렵다</td></tr>
     <tr><td style="color:var(--r2)"><b>모멘텀 (X2)</b></td><td>앞 걸음 속도의 β배를 이어 받는다</td><td>완만하고 긴 길에서 가속</td><td>β와 η가 둘 다 크면 튕겨 나간다</td></tr>
     <tr><td style="color:var(--r3)"><b>Adam (X3)</b></td><td>방향마다 기울기 크기로 나눠 보폭을 맞춘다</td><td>휘어지고 방향마다 가파름이 다른 지형</td><td>바닥 근처에서 보폭이 줄지 않아 맴돌 수 있다</td></tr>
+    <tr><td><b>AdaGrad</b></td><td>기울기 제곱을 쌓고 그 제곱근으로 나눈다</td><td>드물게 나오는 입력, 축마다 가파름만 다른 지형</td><td>쌓기만 해서 보폭이 줄기만 한다. 오래 돌리면 거의 멈춘다</td></tr>
+    <tr><td><b>RMSprop</b></td><td>최근 기울기 제곱의 평균으로 나눈다</td><td>기울기 크기가 도중에 바뀌는 문제</td><td>ρ와 η를 같이 키우면 바닥 주변에서 오락가락한다</td></tr>
+    <tr><td><b>AdamW</b></td><td>Adam에 −η λ θ를 따로 붙인다</td><td>가중치를 작게 눌러 두고 싶을 때</td><td>λ가 크면 목표가 0이 아닌 문제에서 덜 닿는다</td></tr>
   </tbody></table></div>
+  <p class="muted" style="font-size:13.5px;margin:6px 0 0">아래 셋은 <a href="#p5x">Adam의 족보</a> 구간에서 다룹니다. 바닐라에서 방향 갈래(모멘텀)와 보폭 갈래(AdaGrad → RMSprop)가 갈라져 Adam에서 만나고, AdamW가 거기서 한 걸음 더 나갑니다.</p>
   <h3>용어 대응 카드</h3>
   <div class="gloss">
     <div><b>접선</b> = 곡선의 한 점에 살짝 닿는 직선. 그 기울기가 미분.</div>
@@ -435,6 +514,9 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: 보폭 0.15</pre>
     <div><b>학습률(보폭) η</b> = 기울기에 곱해 한 걸음의 크기를 정하는 수.</div>
     <div><b>관성 β</b> = 앞 걸음의 속도를 얼마나 남길지 정하는 수.</div>
     <div><b>Adam</b> = 기울기의 평균(방향)과 제곱 평균(크기)으로 방향마다 보폭을 맞추는 걸음법.</div>
+    <div><b>AdaGrad</b> = 기울기 제곱을 계속 더해 쌓고, 그 제곱근으로 나눠 가중치마다 보폭을 정하는 걸음법. 쌓기만 하므로 보폭이 줄기만 한다.</div>
+    <div><b>RMSprop</b> = 쌓을 때 옛날 것을 조금씩 덜어 내는 AdaGrad. 최근 기울기가 작아지면 보폭이 다시 커질 수 있다.</div>
+    <div><b>가중치 감쇠 λ</b> = 가중치를 0 쪽으로 조금씩 줄이는 힘의 세기. AdamW는 이 줄이기를 보폭 나누기와 따로 한다.</div>
   </div>
   <h3>비유의 한계</h3>
   <ul>

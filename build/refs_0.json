@@ -112,6 +112,133 @@
   }
  },
  {
+  "id": "duchi2011adagrad",
+  "type": "article-journal",
+  "title": "Adaptive Subgradient Methods for Online Learning and Stochastic Optimization",
+  "author": [
+   {
+    "family": "Duchi",
+    "given": "John"
+   },
+   {
+    "family": "Hazan",
+    "given": "Elad"
+   },
+   {
+    "family": "Singer",
+    "given": "Yoram"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2011
+    ]
+   ]
+  },
+  "container-title": "Journal of Machine Learning Research",
+  "volume": "12",
+  "page": "2121-2159",
+  "URL": "https://www.jmlr.org/papers/v12/duchi11a.html",
+  "lab": {
+   "work": "lab:work/duchi2011adagrad",
+   "role": "source",
+   "supports": [
+    "lab:method/adagrad",
+    "lab:concept/rare-feature-advantage"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "url": true
+   },
+   "checkedBy": "JMLR 서지 확인 (2027-01-01)",
+   "note": "논문 자체가 '예측에 유용하지만 드물게 나타나는 입력'을 적응형 보폭의 동기로 든다"
+  }
+ },
+ {
+  "id": "tieleman2012rmsprop",
+  "type": "speech",
+  "title": "Lecture 6.5 — rmsprop: Divide the gradient by a running average of its recent magnitude",
+  "author": [
+   {
+    "family": "Tieleman",
+    "given": "Tijmen"
+   },
+   {
+    "family": "Hinton",
+    "given": "Geoffrey"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2012
+    ]
+   ]
+  },
+  "container-title": "Neural Networks for Machine Learning (Coursera)",
+  "lab": {
+   "work": "lab:work/tieleman2012rmsprop",
+   "role": "source",
+   "supports": [
+    "lab:method/rmsprop"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "url": false
+   },
+   "checkedBy": "강의 자료로만 공개되어 심사를 거친 논문이 아님",
+   "note": "RMSprop은 강의 슬라이드로 처음 소개되었고 별도 논문이 없다"
+  }
+ },
+ {
+  "id": "loshchilov2019adamw",
+  "type": "paper-conference",
+  "title": "Decoupled Weight Decay Regularization",
+  "author": [
+   {
+    "family": "Loshchilov",
+    "given": "Ilya"
+   },
+   {
+    "family": "Hutter",
+    "given": "Frank"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "container-title": "International Conference on Learning Representations (ICLR)",
+  "URL": "https://arxiv.org/abs/1711.05101",
+  "lab": {
+   "work": "lab:work/loshchilov2019adamw",
+   "role": "source",
+   "supports": [
+    "lab:method/adamw",
+    "lab:concept/decoupled-weight-decay"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "url": true
+   },
+   "checkedBy": "arXiv 1711.05101 확인 (2027-01-01). 2017년 공개, ICLR 2019 발표",
+   "note": "가중치 감쇠와 L2 규제가 SGD에서는 같지만 Adam처럼 보폭을 나누는 걸음법에서는 같지 않다는 것이 논문의 요지"
+  }
+ },
+ {
   "id": "polyak1964",
   "type": "article-journal",
   "title": "Some methods of speeding up the convergence of iteration methods",

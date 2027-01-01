@@ -59,6 +59,13 @@ var DLG={
  p5z:[["moa","moa_e24","X3가 60걸음, X2가 118걸음… X1은 430걸음이에요. 셋 다 같은 기울기를 보는데 이렇게 달라요?"],
    ["fly","fly_e12","셋 다 잘했어. 바닐라도 튕기지 않고 끝까지 갔잖아. 느린 이유는 실력이 아니라, 이 지형에서는 작은 보폭밖에 못 쓰기 때문이야."],
    ["doc","doc_e16","해석 문장으로 바꾸면 \"방향마다 가파름이 크게 다른 문제에서는 보폭을 방향마다 맞추는 걸음법이 유리하다\"입니다. 이 지형에서는 그렇다는 뜻이에요."]],
+ p5xa:[["sia","sia_e19","그런데 Adam은 왜 저렇게 생긴 식이에요? 누가 처음부터 저걸 생각해 낸 건가요?"],
+   ["doc","doc_e07","아니에요. Adam은 두 갈래가 만난 자리예요. 한 갈래는 방향을 이어 받는 쪽, 다른 갈래는 보폭을 스스로 고르는 쪽. 보폭 갈래를 아직 안 봤으니 지금 봅시다."],
+   ["x1","x1_e01","제 바닐라가 두 갈래 모두의 출발점이라는 거죠? 그건 좀 뿌듯한데요."]],
+ p5xt:[["moa","moa_e24","어? 지형마다 1등이 달라요. 휘어진 골짜기는 Adam, 좁은 골짜기는 AdaGrad, 둥근 그릇은 모멘텀이에요."],
+   ["robo","robo_e16","삐빅. 그럼 제일 센 걸음법은 없다는 거야?"],
+   ["fly","fly_e12","적어도 이 표만으로는 못 정해. 보폭도 걸음법마다 다르게 줬으니 달리기 기록으로 읽으면 안 돼. 지형이 바뀌면 순위가 바뀐다는 것만 가져가자."],
+   ["doc","doc_e16","실무에서도 그렇습니다. 몇 가지를 직접 돌려 보고 고르는 편이에요."]],
  p6a:[["doc","doc_e07","이제 여러분 차례예요. 지형은 데이터가 정하고, 보폭은 여러분이 정합니다. 미션 세 개를 풀어 보세요."],
    ["x2","x2_e01","힌트를 하나 줄게요. 순위는 생각보다 쉽게 뒤집혀요."]],
  duel0:[["robo","robo_e16","연습 5 봤지? Adam 60걸음, 바닐라 430걸음. Adam이 언제나 1등이야."],
@@ -198,6 +205,39 @@ $('#b5s').onclick=function(){play5=false;$('#b5p').textContent='▶ 이어서';s
 $('#b5e').onclick=function(){play5=false;$('#b5p').textContent='▶ 다시 시작';set5(MAXK);};
 $('#b5r').onclick=function(){play5=false;$('#b5p').textContent='▶ 경주 시작';set5(0);};set5(0);
 
+/* ── 연습 5+: Adam의 족보 ── 표는 optmath에서 바로 계산해 채운다(본문 숫자와 어긋날 수 없게) */
+(function(){
+  var SIXK=OM.SIX.map(function(s){return s.k;}),NAME={};OM.SIX.forEach(function(s){NAME[s.k]=s.name;});
+  function stx(r){return r.steps?r.steps+'걸음':(r.out?'튕김':'못 닿음');}
+  var TERK=['valley','ravine','bowl'],rows=TERK.map(function(k){var R=OM.six(OM.TER[k]);return {k:k,R:R,first:OM.rank6(R)[0]};});
+  var tb=$('#t5xb');
+  if(tb)tb.innerHTML=rows.map(function(r){
+    var best=r.R[r.first]?r.R[r.first].steps:null;
+    return '<tr><td><b>'+OM.TER[r.k].name+'</b></td>'+SIXK.map(function(q){
+      var on=(r.R[q].steps&&r.R[q].steps===best);
+      return '<td'+(on?' style="font-weight:700;color:var(--ok,#15803d)"':'')+'>'+stx(r.R[q])+'</td>';
+    }).join('')+'<td>'+NAME[r.first]+'</td></tr>';}).join('');
+  /* 받침이 있으면 '은', 없으면 '는' */
+  function eun(w){var c=w.charCodeAt(w.length-1);
+    return w+(c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28!==0?'은':'는');}
+  var flips=rows.map(function(r){return r.first;}).filter(function(v,i,a){return a.indexOf(v)===i;}).length;
+  U.ins($('#i5x'),[['m','지형 '+rows.length+'곳에서 1등이 '+flips+'가지로 갈렸습니다 — '+rows.map(function(r){return eun(OM.TER[r.k].name)+' '+NAME[r.first];}).join(', ')+'.']]);
+
+  /* 드문 입력 표 */
+  var SPR=[['sgd',0.19,'바닐라 SGD · η 0.19'],['sgd',0.25,'바닐라 SGD · η 0.25'],['adagrad',1.0,'AdaGrad · η 1.0']];
+  var sb=$('#t5sb');
+  if(sb)sb.innerHTML=SPR.map(function(p){
+    var r=OM.sparse(p[0],p[1]);
+    if(r.blown)return '<tr><td>'+p[2]+'</td><td colspan="2">숫자가 끝없이 커졌습니다</td><td>튕김</td></tr>';
+    var far=r.w[1],ok=far>0.95;
+    return '<tr><td>'+p[2]+'</td><td>'+r.w[0].toFixed(3)+'</td><td'+(ok?' style="font-weight:700;color:var(--ok,#15803d)"':'')+'>'+far.toFixed(3)+'</td><td>'+(ok?'드문 쪽도 목표에 닿음':'드문 쪽이 덜 배움')+'</td></tr>';}).join('');
+  var s3=OM.sparse('adagrad',0.3).snap,L=s3[s3.length-1],ratio=L.step[1]/L.step[0];
+  U.ins($('#i5s'),[
+    ['r','바닐라는 보폭을 0.19보다 키우면 자주 나오는 가중치 쪽에서 숫자가 튕깁니다. 그래서 드문 가중치는 300걸음을 돌려도 0.718에 머뭅니다.'],
+    ['g','AdaGrad는 가중치마다 보폭을 따로 쓰므로 η를 1.0까지 키워도 튕기지 않고, 드문 가중치까지 1.000에 닿습니다.'],
+    ['m','η 0.3으로 300걸음을 돌리면 드문 가중치의 보폭이 자주 나오는 쪽보다 '+ratio.toFixed(1)+'배 큽니다(쌓인 값 G가 '+L.G[0].toFixed(1)+' 대 '+L.G[1].toFixed(2)+'이기 때문). 이것이 "드물게 나오는 단어에 강하다"는 말의 뜻입니다.']]);
+})();
+
 /* ── 연습 6: 실전 연습장 ── */
 var TK=['valley','bowl','ravine'],DESC={valley:'휘어진 골짜기 — 가로질러서는 가파르고 바닥길을 따라서는 완만하다. 연습 5와 같은 지형.',bowl:'둥근 그릇 — 어느 방향이든 가파름이 같다. 바닥이 출발점에서 곧장 보인다.',ravine:'곧고 좁은 골짜기 — 위아래로는 아주 가파르고, 가로로는 아주 완만하다(가파름 차이 100배).'};
 var S6={ter:'valley',eta:OM.DEF.eta,beta:OM.DEF.beta,etaA:OM.DEF.etaA},touched=false,PASS={},R6;
@@ -275,6 +315,9 @@ U.Study({quiz:{
  p4:[{q:'η = 0.3에서 x가 바닥(1)을 사이에 두고 1.175 → 0.832 → 1.109처럼 흔들렸다. 가장 알맞은 조치는?',o:['보폭을 조금 줄인다','보폭을 더 키운다','기울기의 부호를 바꾼다'],a:0,why:'바닥을 지나칠 만큼 걸음이 크다는 신호입니다. η = 0.2나 0.1이면 흔들림이 줄어듭니다.',hint:'연습 4 (나)의 표에서 0.2와 0.3을 비교해 보세요.'}],
  p5:[{q:'휘어진 골짜기에서 바닐라 SGD가 느렸던 가장 큰 이유는?',o:['가파른 벽 때문에 보폭을 작게 잡아야 해서 완만한 바닥길에서 기어갔다','기울기를 잘못 계산했다','출발점이 가장 멀었다'],a:0,why:'세 사람의 출발점과 기울기 계산은 같습니다. 차이는 걸음 규칙과 보폭입니다.',hint:'연습 5의 "왜 이 방법을 쓰나" 2번.'},
      {q:'Adam의 첫 걸음 크기는 기울기가 0.01일 때와 100일 때 어떻게 다른가?',o:['거의 같다 (약 η)','100일 때 1만 배 크다','0.01일 때 더 크다'],a:0,why:'첫 걸음에서 m̂ ÷ √v̂ = g ÷ |g| = ±1이라 크기는 η입니다. 기울기 크기를 나눠 없애는 것이 Adam의 핵심입니다.',hint:'조수 수식 상자의 "숫자로 한 번 해 보기".'}],
+ p5x:[{q:'AdaGrad와 RMSprop의 차이는 무엇인가?',o:['AdaGrad는 기울기 제곱을 더하기만 하고, RMSprop은 최근 것에 무게를 둔 평균을 쓴다','AdaGrad는 방향을 이어 받고, RMSprop은 안 받는다','둘은 이름만 다르고 식이 같다'],a:0,why:'AdaGrad의 G는 줄어들지 않아 보폭이 줄기만 합니다. RMSprop은 옛날 것이 서서히 빠지므로 보폭이 다시 커질 수도 있습니다.',hint:'수식 상자의 "쌓는 값"을 비교해 보세요.'},
+     {q:'AdamW가 Adam과 다른 점은?',o:['가중치를 0 쪽으로 줄이는 일을 보폭 나누기와 따로 한다','방향을 쓰지 않는다','보폭을 고정한다'],a:0,why:'AdamW의 −η λ θ는 기울기를 거치지 않고 θ를 직접 줄입니다. 이름의 W는 가중치(weight)를 줄이는 일을 따로 뗀다는 뜻입니다.',hint:'식의 마지막 조각 하나만 다릅니다.'},
+     {q:'지형 세 곳의 표에서 읽어야 할 것은?',o:['지형이 바뀌면 가장 빠른 걸음법도 바뀐다','Adam이 모든 지형에서 1등이다','걸음 수가 적을수록 좋은 걸음법이다'],a:0,why:'휘어진 골짜기는 Adam, 곧고 좁은 골짜기는 AdaGrad, 둥근 그릇은 모멘텀이 1등이었습니다. 게다가 보폭이 걸음법마다 달라서 등수 자체를 성적으로 볼 수는 없습니다.',hint:'표 아래의 빨간 글상자를 다시 보세요.'}],
  p6:[{q:'β 0.9, η 0.10에서 X2가 튕겨 나갔다. 가장 알맞은 설명은?',o:['관성과 보폭이 함께 커서 가파른 벽에서 멈추지 못했다','Adam보다 느려서 탈락했다','지형이 둥근 그릇이라서'],a:0,why:'모멘텀의 속도는 최대 1 ÷ (1 − β)배까지 커집니다. β 0.9면 10배, 여기에 보폭까지 크면 벽을 넘어갑니다.',hint:'미션 2의 힌트를 보세요.'}],
  duel:[{q:'대결 결과를 반영해 결론을 가장 잘 고친 것은?',o:['"Adam은 휘어지고 방향마다 가파름이 다른 지형에서 특히 강하다"','"Adam은 언제나 1등이다"','"모멘텀이 언제나 1등이다"'],a:0,why:'둥근 그릇에서는 모멘텀이 1등이었고, 나머지 두 지형에서는 Adam이 1등이었습니다. 결론에 조건을 붙입니다.',hint:'반례가 하나라도 있으면 "언제나"는 쓸 수 없습니다.'}]
 }});

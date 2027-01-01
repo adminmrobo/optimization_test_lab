@@ -25,4 +25,23 @@ eq('β 0.9 · η 0.06 모멘텀',OM.race(V,'mom',{eta:0.06,beta:0.9}).steps,68);
 const rk=k=>OM.rank(OM.all(OM.TER[k]))[0];eq('대결 골짜기 1등',rk('valley'),'x3');eq('대결 그릇 1등',rk('bowl'),'x2');eq('대결 곧은 골짜기 1등',rk('ravine'),'x3');
 const Bo=OM.all(Bw);eq('그릇 X1',Bo.x1.steps,64);eq('그릇 X2',Bo.x2.steps,11);
 const Ra=OM.all(OM.TER.ravine);eq('곧은 골짜기 X2',Ra.x2.steps,236);eq('곧은 골짜기 X3',Ra.x3.steps,44);eq('곧은 골짜기 X1 (800걸음 안 못 감)',Ra.x1.steps,null);
+// 연습 5+ 족보: 여섯 걸음법을 지형 세 곳에서
+const S6=k=>OM.six(OM.TER[k]);
+const Vx=S6('valley'),Rx=S6('ravine'),Bx=S6('bowl');
+eq('족보 골짜기 AdaGrad',Vx.adagrad.steps,331);eq('족보 골짜기 RMSprop',Vx.rmsprop.steps,338);eq('족보 골짜기 AdamW',Vx.adamw.steps,65);
+eq('족보 골짜기 1등',OM.rank6(Vx)[0],'adam');
+eq('족보 곧은 골짜기 AdaGrad',Rx.adagrad.steps,17);eq('족보 곧은 골짜기 RMSprop',Rx.rmsprop.steps,117);eq('족보 곧은 골짜기 1등',OM.rank6(Rx)[0],'adagrad');
+eq('족보 그릇 AdaGrad',Bx.adagrad.steps,17);eq('족보 그릇 RMSprop',Bx.rmsprop.steps,117);eq('족보 그릇 1등',OM.rank6(Bx)[0],'mom');
+// 보폭 갈래는 축의 크기 차이를 지운다: 그릇과 곧은 골짜기에서 걸음 수가 같아야 한다
+['adagrad','rmsprop','adam','adamw'].forEach(k=>eq('축 크기 차이 지워짐 ('+k+')',Bx[k].steps===Rx[k].steps,true));
+eq('바닐라는 그렇지 않다',Bx.sgd.steps!==Rx.sgd.steps,true);eq('모멘텀도 그렇지 않다',Bx.mom.steps!==Rx.mom.steps,true);
+// 드문 입력 연습
+const sp=(o,e)=>OM.sparse(o,e);
+eq('드문 입력 바닐라 η0.19 자주',+sp('sgd',0.19).w[0].toFixed(3),1);
+eq('드문 입력 바닐라 η0.19 드물게',+sp('sgd',0.19).w[1].toFixed(3),0.718);
+eq('드문 입력 바닐라 η0.25 튕김',sp('sgd',0.25).blown,true);
+eq('드문 입력 AdaGrad η1.0 드물게',+sp('adagrad',1.0).w[1].toFixed(3),1);
+const sn=sp('adagrad',0.3).snap,L=sn[sn.length-1];
+eq('AdaGrad 보폭 비 (드문 ÷ 자주) 10배 넘음',L.step[1]/L.step[0]>10,true);
+eq('자주 나오는 쪽 G',+L.G[0].toFixed(1),221.3);
 console.log(bad?'\n틀린 값 '+bad+'개':'\n모두 맞음');process.exit(bad?1:0);

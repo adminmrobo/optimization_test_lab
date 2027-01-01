@@ -233,6 +233,190 @@
    }
   },
   {
+   "id": "lab:method/adagrad",
+   "type": "Method",
+   "label": {
+    "ko": "AdaGrad",
+    "en": "AdaGrad"
+   },
+   "page": "index",
+   "anchor": "#p5x",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "optimization",
+   "domain": [
+    "ai",
+    "math"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "G ← G + g², θ ← θ − η·g/(√G+ε). 기울기 제곱을 쌓기만 하므로 가중치마다 보폭이 줄어들기만 한다."
+   }
+  },
+  {
+   "id": "lab:method/rmsprop",
+   "type": "Method",
+   "label": {
+    "ko": "RMSprop",
+    "en": "RMSprop"
+   },
+   "page": "index",
+   "anchor": "#p5x",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "optimization",
+   "domain": [
+    "ai",
+    "math"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "s ← ρs + (1−ρ)g², θ ← θ − η·g/(√s+ε). 최근 기울기에 무게를 둔 평균이라 보폭이 다시 커질 수도 있다."
+   }
+  },
+  {
+   "id": "lab:method/adamw",
+   "type": "Method",
+   "label": {
+    "ko": "AdamW",
+    "en": "AdamW"
+   },
+   "page": "index",
+   "anchor": "#p5x",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "optimization",
+   "domain": [
+    "ai",
+    "math"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "Adam의 갱신에 −η·λ·θ를 따로 붙인 걸음법. 가중치를 줄이는 일을 보폭 나누기와 분리한다."
+   }
+  },
+  {
+   "id": "lab:concept/decoupled-weight-decay",
+   "type": "Concept",
+   "label": {
+    "ko": "가중치 감쇠 분리",
+    "en": "Decoupled weight decay"
+   },
+   "page": "index",
+   "anchor": "#p5x",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "optimization",
+   "domain": [
+    "ai",
+    "math"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "가중치를 0 쪽으로 줄이는 일을 기울기에 더하지 않고 갱신 뒤에 따로 적용하는 방식. Adam처럼 보폭을 나누는 걸음법에서는 둘이 같지 않다."
+   }
+  },
+  {
+   "id": "lab:concept/optimizer-lineage",
+   "type": "Concept",
+   "label": {
+    "ko": "Adam의 족보 (두 갈래)",
+    "en": "Optimizer lineage: two branches"
+   },
+   "page": "index",
+   "anchor": "#p5x",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "optimization",
+   "domain": [
+    "ai",
+    "math"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "바닐라에서 방향을 이어 받는 갈래(모멘텀)와 보폭을 스스로 고르는 갈래(AdaGrad→RMSprop)가 갈라지고, Adam에서 둘이 만난다."
+   }
+  },
+  {
+   "id": "lab:concept/rare-feature-advantage",
+   "type": "Concept",
+   "label": {
+    "ko": "드문 입력에 큰 보폭이 남는다",
+    "en": "Larger steps survive for rare features"
+   },
+   "page": "index",
+   "anchor": "#p5x",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "optimization",
+   "domain": [
+    "ai",
+    "math"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "기울기를 드물게 받는 가중치는 쌓인 값 G가 작게 유지되어 보폭 η/√G가 큰 채로 남는다. 드물게 나오는 단어의 가중치가 덜 뒤처진다."
+   }
+  },
+  {
+   "id": "lab:observation/scale-invariance",
+   "type": "Observation",
+   "label": {
+    "ko": "보폭 갈래는 축의 크기 차이를 지운다",
+    "en": "Adaptive methods are invariant to per-axis scaling"
+   },
+   "page": "index",
+   "anchor": "#p5x",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "optimization",
+   "domain": [
+    "ai",
+    "math"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "AdaGrad·RMSprop·Adam·AdamW는 둥근 그릇과 곧고 좁은 골짜기에서 걸음 수가 같다. 방향마다 기울기를 그 방향의 크기로 나누기 때문."
+   }
+  },
+  {
+   "id": "lab:limitation/not-a-fair-race",
+   "type": "Limitation",
+   "label": {
+    "ko": "보폭이 서로 달라 공정한 시합이 아니다",
+    "en": "Per-optimizer step sizes make it an unfair race"
+   },
+   "page": "index",
+   "anchor": "#p5x",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "optimization",
+   "domain": [
+    "ai",
+    "math"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "족보 표의 여섯 걸음법은 저마다 다른 보폭을 쓴다. 등수를 성능 점수로 읽을 수 없고, 지형에 따라 1등이 바뀐다는 것만 읽는다."
+   }
+  },
+  {
    "id": "lab:limitation/stationary-not-minimum",
    "type": "Limitation",
    "label": {
@@ -322,6 +506,52 @@
    "match": [],
    "definition": {
     "ko": "같은 출발·도착점에서 세 걸음법을 동시에 달리게 한 연습. 기본 설정 Adam 60 · 모멘텀 118 · 바닐라 430걸음."
+   }
+  },
+  {
+   "id": "lab:simulation/six-optimizer-table",
+   "type": "Simulation",
+   "label": {
+    "ko": "여섯 걸음법 · 지형 세 곳",
+    "en": "Six optimizers across three landscapes"
+   },
+   "page": "index",
+   "anchor": "#p5x",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "optimization",
+   "domain": [
+    "ai",
+    "math"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "바닐라·모멘텀·AdaGrad·RMSprop·Adam·AdamW를 지형 3곳에서 돌린 표. 1등이 Adam·AdaGrad·모멘텀으로 갈린다."
+   }
+  },
+  {
+   "id": "lab:simulation/rare-feature-demo",
+   "type": "Simulation",
+   "label": {
+    "ko": "드문 입력 연습",
+    "en": "Rare-feature demonstration"
+   },
+   "page": "index",
+   "anchor": "#p5x",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "optimization",
+   "domain": [
+    "ai",
+    "math"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "가중치 둘 중 하나만 50걸음에 한 번 나오는 작은 모형. 바닐라는 보폭을 키우면 튕기고, AdaGrad는 η 1.0에서도 드문 쪽까지 목표에 닿는다."
    }
   },
   {
@@ -496,6 +726,118 @@
    "p": "lab:hasLimitation",
    "o": "lab:limitation/ranking-depends-on-terrain",
    "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/adagrad",
+   "p": "lab:broader",
+   "o": "lab:method/gradient-descent",
+   "anchor": "#p5x",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/adagrad",
+   "p": "lab:contrastsWith",
+   "o": "lab:method/vanilla-sgd",
+   "anchor": "#p5x",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/rmsprop",
+   "p": "lab:broader",
+   "o": "lab:method/adagrad",
+   "anchor": "#p5x",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/rmsprop",
+   "p": "lab:contrastsWith",
+   "o": "lab:method/adagrad",
+   "anchor": "#p5x",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/adam",
+   "p": "lab:broader",
+   "o": "lab:concept/optimizer-lineage",
+   "anchor": "#p5x",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/momentum-sgd",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/adam",
+   "anchor": "#p5x",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/rmsprop",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/adam",
+   "anchor": "#p5x",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/adamw",
+   "p": "lab:broader",
+   "o": "lab:method/adam",
+   "anchor": "#p5x",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/adamw",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/decoupled-weight-decay",
+   "anchor": "#p5x",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/adagrad",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rare-feature-demo",
+   "anchor": "#p5x",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/rare-feature-advantage",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/rare-feature-demo",
+   "anchor": "#p5x",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/adagrad",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/rare-feature-advantage",
+   "anchor": "#p5x",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/optimizer-lineage",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/six-optimizer-table",
+   "anchor": "#p5x",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:observation/scale-invariance",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/six-optimizer-table",
+   "anchor": "#p5x",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:simulation/six-optimizer-table",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/not-a-fair-race",
+   "anchor": "#p5x",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:simulation/six-optimizer-table",
+   "p": "lab:raises",
+   "o": "lab:question/adam-always-best",
+   "anchor": "#p5x",
    "confidence": "high"
   }
  ]
