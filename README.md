@@ -191,7 +191,7 @@ To rebuild: `python3 build/kg_defs.py && node build/build.js && node code/check_
 用一条曲线确认导数的四种含义（① 斜率 ② 变化率 ③ 斜率为 0 ④ 微小增量），再让三种按此规则移动的步伐法（香草 SGD · 动量 · Adam）在弯曲山谷里赛跑，然后改变地形与步幅、看排名如何翻转的**实操篇**研究室讲解。遵循研究室技能 ai-lab-explainer-plain v1.3（非专业读者版，白底）。
 
 - 网站：https://adminmrobo.github.io/optimization_test_lab/index.zh.html
-- 作者 · Ahn Sangsun（(株)M-Robo 代表）· [作者简介](https://adminmrobo.github.io/who_am_i/who_am_i.html)
+- 作者 · 安相善（(株)M-Robo 代表）· [作者简介](https://adminmrobo.github.io/who_am_i/who_am_i.html)
 - 一同参看：[圆碗与坐标轴 — 用 3D 地图看模型优化](https://adminmrobo.github.io/optimization_3d_map/)
 
 ## 语言
@@ -236,7 +236,7 @@ To rebuild: `python3 build/kg_defs.py && node build/build.js && node code/check_
 - 视频 2 中的 70 · 119 · 281 步与本页数字不同：因无法得知视频中的地形、步幅与到达标准，所以重新设定。仅排名走势相同。
 - 论文：Kingma·Ba (2015) Adam，Polyak (1964) 动量，Choi 等 (2019) 步伐法比较中的设定敏感性。
 - 截至 2026-11-23，两段视频的原帖也未能通过网络搜索找到。若获得链接，将修正出处 [1]·[2] 及 build/kg_defs.py。
-- 角色名称、设定与插画未经版权所有者 Ahn Sangsun 许可不得使用。插画取自 [fruitfly-lab-expressions](https://github.com/adminmrobo/fruitfly-lab-expressions) 角色包。
+- 角色名称、设定与插画未经版权所有者安相善许可不得使用。插画取自 [fruitfly-lab-expressions](https://github.com/adminmrobo/fruitfly-lab-expressions) 角色包。
 
 ## 文件夹
 
@@ -282,7 +282,7 @@ To rebuild: `python3 build/kg_defs.py && node build/build.js && node code/check_
 微分の4つの意味（①傾き ②変化率 ③傾き0 ④小さな増分）を曲線一本で確かめ、そのルールで動く3つの歩き方（バニラSGD・モメンタム・Adam）を曲がった谷で競争させたあと、地形と歩幅を変えて順位をひっくり返してみる**実習編**の研究室解説です。研究室スキル ai-lab-explainer-plain v1.3（一般読者版、白背景）に従っています。
 
 - サイト：https://adminmrobo.github.io/optimization_test_lab/index.ja.html
-- 文 · Ahn Sangsun（(株)M-Robo 代表） · [著者紹介](https://adminmrobo.github.io/who_am_i/who_am_i.html)
+- 文 · 安尚宣（(株)M-Robo 代表） · [著者紹介](https://adminmrobo.github.io/who_am_i/who_am_i.html)
 - 一緒に見る： [器の上の座標軸 — 3D地図で見るモデル最適化](https://adminmrobo.github.io/optimization_3d_map/)
 
 ## 言語
@@ -327,7 +327,7 @@ To rebuild: `python3 build/kg_defs.py && node build/build.js && node code/check_
 - 動画2の70・119・281歩とこのページの数字が違う理由：動画の地形・歩幅・到着基準は分からないため、新しく定めました。順位の形だけが同じです。
 - 論文：Kingma・Ba (2015) Adam、Polyak (1964) モメンタム、Choi ほか (2019) 歩き方比較の設定感度。
 - 2つの動画の元投稿は2026-11-23のWeb検索でも見つかりませんでした。リンクが分かったら出典 [1]・[2] と build/kg_defs.py を直します。
-- キャラクター名・設定・絵は著作権者の Ahn Sangsun の許諾なしには使えません。絵は [fruitfly-lab-expressions](https://github.com/adminmrobo/fruitfly-lab-expressions) のキャラクターパックから取りました。
+- キャラクター名・設定・絵は著作権者の安尚宣の許諾なしには使えません。絵は [fruitfly-lab-expressions](https://github.com/adminmrobo/fruitfly-lab-expressions) のキャラクターパックから取りました。
 
 ## フォルダ
 
@@ -464,7 +464,7 @@ Qayta yaratish: `python3 build/kg_defs.py && node build/build.js && node code/ch
 Это лабораторное объяснение-**практикум**: на одной кривой проверяем четыре значения производной (① наклон ② скорость изменения ③ наклон 0 ④ малое приращение), затем устраиваем гонку трёх способов шага (ванильный SGD · моментум · Adam) по изогнутой долине и меняем рельеф и шаг, чтобы перевернуть порядок. Оформлено по навыку ai-lab-explainer-plain v1.3 (версия для неспециалистов, белый фон).
 
 - Сайт: https://adminmrobo.github.io/optimization_test_lab/index.ru.html
-- Автор: Ahn Sangsun (генеральный директор M-Robo) · [О авторе](https://adminmrobo.github.io/who_am_i/who_am_i.html)
+- Автор: Ан Сансун (генеральный директор M-Robo) · [О авторе](https://adminmrobo.github.io/who_am_i/who_am_i.html)
 - Смотрите также: [Чаши на осях координат — модель оптимизации на 3D-карте](https://adminmrobo.github.io/optimization_3d_map/)
 
 ## Язык
@@ -509,7 +509,7 @@ Qayta yaratish: `python3 build/kg_defs.py && node build/build.js && node code/ch
 - Почему 70 · 119 · 281 шагов в видео 2 не совпадают с числами на этой странице: форма рельефа, шаг и критерий достижения в видео неизвестны, поэтому заданы заново. Совпадает только порядок.
 - Статьи: Kingma·Ba (2015) Adam, Polyak (1964) моментум, Choi и др. (2019) чувствительность сравнения методов шага к настройкам.
 - Исходные публикации обоих видео не найдены даже веб-поиском по состоянию на 2026-11-23. Когда появится ссылка, исправим источники [1]·[2] и build/kg_defs.py.
-- Имена, сеттинг и изображения персонажей не могут использоваться без разрешения правообладателя Ahn Sangsun. Иллюстрации взяты из набора персонажей [fruitfly-lab-expressions](https://github.com/adminmrobo/fruitfly-lab-expressions).
+- Имена, сеттинг и изображения персонажей не могут использоваться без разрешения правообладателя Ан Сансуна. Иллюстрации взяты из набора персонажей [fruitfly-lab-expressions](https://github.com/adminmrobo/fruitfly-lab-expressions).
 
 ## Папка
 
