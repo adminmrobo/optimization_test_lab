@@ -313,7 +313,7 @@ details.abbr summary{cursor:pointer;font-weight:700;color:var(--muted)}
 .ez-c p{font-weight:600}
 .ez-tb{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
 .ez-tb th,.ez-tb td{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
-.ez-tb td:first-child{white-space:nowrap;font-weight:600}.ez-tb td[colspan]{white-space:normal;font-weight:400}
+.ez-tb td:first-child{white-space:nowrap;font-weight:600}.ez-tb td[colspan]{white-space:normal;font-weight:400}#tbx6{overflow-x:auto}#tbx6 table{min-width:620px}#tbx6 td:nth-child(-n+3),#tbx6 th{white-space:nowrap}nav.top .links a{flex:0 0 auto}
 .dialog.lvtalk{display:flex;flex-direction:column;gap:14px;padding:18px 20px;border-radius:12px;border:1px dashed var(--rule);margin:16px 0}
 .pair{gap:20px}.pair>div{padding:18px 20px}
 .panel{padding:22px}
@@ -723,7 +723,7 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam：步长 0.15</pre>
   <span class="tag">方法：再加三种步法</span><span class="tag">设置：AdaGrad η 1.5 · RMSprop η 0.05 · AdamW η 0.15 · 衰减 0.005</span>
   <div class="easy">
     <details class="ez-why" open><summary>为什么用这个方法？</summary><ol>
-      <li>问题：练习 5 中 Adam 得了第一，但 Adam 同时做了两件事，看不出是哪一件起了作用。</li>
+      <li>问题：练习 5 中 Adam 得了第一，但 Adam 同时做了两件事，看不出是哪一件起了作用。所以这里把只调整大小的方法单独拿出来看。</li>
       <li>上一方法的局限：动量只调整了<b>前进方向</b>，而每一步的大小在所有方向上都用同一个 η。</li>
       <li><b>三种解法：① AdaGrad —— 把到目前为止收到的斜率全部平方后相加，再除以平方根。② RMSprop —— 主要看近期的斜率，让旧的淡去。③ AdamW —— 在 Adam 之前另外加上"把数字往 0 拉一点"。</b></li></ol>
       <p class="ez-easy"><b>简单来说</b>就是把 Adam 拆开来看。只调整方向的是动量，只调整一步大小的是 AdaGrad 和 RMSprop，两者都做的是 Adam。</p></details>
@@ -736,7 +736,7 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam：步长 0.15</pre>
         <tr><td>θ ← θ − η g ÷ (√G + ε)</td><td>两者形式相同（RMSprop 把 G 换成 s）。斜率除以自身的大小后，一步的大小就几乎与斜率大小无关了。</td></tr>
         <tr><td colspan="2" style="padding:0"><details class="eqx" style="margin:4px 0"><summary>再看一行 AdamW 的公式片段（跳过也没关系）</summary><table class="ez-tb"><tbody><tr><td>θ ← θ − η λ θ</td><td>AdamW 的前半部分。与斜率无关，按数字自身的比例把它往 0 拉一点。λ（兰姆达）是拉的强度（衰减）。</td></tr>
         <tr><td>然后走一步 Adam</td><td>拉完之后照常走一步 Adam。所以一步分成两部分。</td></tr></tbody></table></details></td></tr></tbody></table>
-      <p><b>用数字试算一遍</b>假设连续十次收到同样的斜率 1。AdaGrad 的 G 为 1 → 2 → … → 10，所以除数增大到 √10 ≈ 3.16。RMSprop 的 s 为 0.1 → 0.19 → …，逐渐接近 1，所以除数停留在 1 附近。当斜率变小时，AdaGrad 的 G 保持不变，而 RMSprop 的 s 会跟着变小。</p>
+      <p><b>用数字试算一遍</b>连续十次收到同样的斜率 1，AdaGrad 的 G 变为 10，除数为 √10 ≈ 3.16；RMSprop 的 s 约为 0.65，除数约为 0.81。接着再收到十次小得多的斜率 0.1，会怎样呢？AdaGrad 的除数仍会略增到 3.18，而 RMSprop 的除数会降到 0.48。除数变小，步长就变大。</p>
       <div class="ez-q ez-c"><img data-mood="asst_e19" alt="" aria-hidden="true"><p>啊，AdaGrad 是"到目前为止的全部"，RMSprop 是"只看近期"。所以一个只会变小，另一个还能重新变大！</p></div></div>
   </div>
   <div class="pair">
@@ -749,6 +749,10 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam：步长 0.15</pre>
     <div class="insight" id="ix1" aria-live="polite"></div>
   </div>
   <div class="panel">
+    <div class="ptitle">AdaGrad（紫色）和 RMSprop（绿色）到达终点所走的路 —— 它们左右来回越过谷底线（白色虚线）</div>
+    <div class="twin"><div class="cwrap sq"><canvas id="cvx4" aria-label="AdaGrad 的路径"></canvas></div><div class="cwrap sq"><canvas id="cvx5" aria-label="RMSprop 的路径"></canvas></div></div>
+  </div>
+  <div class="panel">
     <div class="ptitle">AdamW 的一步分两部分 —— 试着改变衰减强度（弯曲的山谷，η 0.15）</div>
     <div class="ctrl"><div class="group" id="bxw"></div></div>
     <div class="insight" id="ixw" aria-live="polite"></div>
@@ -756,13 +760,15 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam：步长 0.15</pre>
   <div class="panel">
     <div class="ptitle">六种步法在同一山谷中到达终点所用的步数 —— 各自的步长不同</div>
     <div class="tblwrap" id="tbx6"></div>
+    <p class="lim" style="margin-top:8px">请不要当作排名来读。设置一变，顺序就会变 —— 最后一行是同一个动量，只改了步长和惯性。</p>
   </div>
   <details class="fold"><summary>看看实际代码（不懂也没关系）</summary>
     <p>在 PyTorch 中，这三种也各只需一行。看个意思就行。</p>
     <pre>torch.optim.Adagrad(params, lr=1.5)                  # 把到目前为止的全部相加后再除
 torch.optim.RMSprop(params, lr=0.05, alpha=0.9)      # 以近期为主取平均后再除
 torch.optim.AdamW(params, lr=0.15, weight_decay=0.005)  # Adam + 把数字往 0 拉一点</pre>
-    <p>alpha 就是上面公式中的 0.9，weight_decay 就是 λ。本页的计算是用同样的规则在浏览器中直接算出来的。</p></details>
+    <p>alpha 就是上面公式中的 0.9，weight_decay 就是 λ。本页的计算是用同样的规则在浏览器中直接算出来的。</p>
+    <p><b>请不要直接照抄。</b>上面的 lr 是为这个小山谷调的，用于实际训练通常太大。实际中请从 PyTorch 默认值（Adagrad、RMSprop 为 0.01，AdamW 为 0.001）开始调整。</p></details>
   <div class="assume"><b>本练习的假设</b> 地形、出发点和到达标准与练习 5 相同。步长按步法分别设定（自适应方法的 η 含义不同，无法统一成同一个值）。普通 SGD、动量和 Adam 沿用练习 5 的数值，AdaGrad 和 RMSprop 则是试过多个数值后最快的那个。只有上面的图给 AdaGrad 和 RMSprop 设了相同的 η 0.05，以便只显示"公式的差别"。<b>关于设置的坦白</b> 在这个山谷里，AdamW 的衰减会把数字往原点拉，但终点不是原点，所以衰减越大只会越吃亏。为什么要用 AdamW，用这个地形是看不出来的 —— 请看下面的局限。</div>
   <p class="lim"><b>本练习的局限</b> ① 这里的排名只是在这个地形、这些步长下的结果，不能证明哪种方法更好。例如把动量改为 η 0.08 · β 0.9，它只需 17 步就成为第一（请在练习 6 中亲自试试）。② AdamW 的衰减是<b>为了在从未见过的数据上预测得更好</b>而使用的手段。像本页这样地形固定、只需到达终点的问题，它帮不上忙；这里展示的只是"一步分成两部分"这个样子。③ 数一数各条路径左右越过谷底线的次数：普通 SGD 为 1 次，AdaGrad 在 331 步中有 297 次，RMSprop 在 338 步中有 244 次。斜率除以自身大小后，即使靠近谷底线，一步也不会变得足够小，所以容易冲过头。另一方面，AdaGrad 只会变小的步长并不全是缺点：在训练很短，或有许多数字偶尔才收到斜率的问题中，它反而是优点。</p>
   <div class="quiz" data-quiz="p5x"></div>
@@ -892,6 +898,9 @@ torch.optim.AdamW(params, lr=0.15, weight_decay=0.005)  # Adam + 把数字往 0 
     <tr><td>[4]</td><td>Polyak, B. T. (1964). Some methods of speeding up the convergence of iteration methods. USSR Computational Mathematics and Mathematical Physics, 4(5), 1–17</td><td>动量（惯性）方法</td></tr>
     <tr><td>[6]</td><td>Choi, D., Shallue, C. J., Nado, Z., Lee, J., Maddison, C. J., &amp; Dahl, G. E. (2019). On Empirical Comparisons of Optimizers for Deep Learning. arXiv:1910.05446</td><td>总结“比喻的局限”一节 — 下山方法比较对调参方式敏感这一点</td></tr>
     <tr><td>[5]</td><td>安商善，《坐标轴上的碗 — 用 3D 地图看模型优化》·《优化入门》(optimization_3d_map, 2026)</td><td>前后篇连接，共用设计与模块</td></tr>
+    <tr><td>[7]</td><td>Duchi, J., Hazan, E., &amp; Singer, Y. (2011). Adaptive Subgradient Methods for Online Learning and Stochastic Optimization. JMLR, 12, 2121–2159</td><td>AdaGrad 的公式与设计目的（很少出现的特征）</td></tr>
+    <tr><td>[8]</td><td>Tieleman, T., &amp; Hinton, G. (2012). Lecture 6.5 — RMSProp. COURSERA: Neural Networks for Machine Learning</td><td>RMSprop 的公式（首次见于讲义）</td></tr>
+    <tr><td>[9]</td><td>Loshchilov, I., &amp; Hutter, F. (2019). Decoupled Weight Decay Regularization. ICLR 2019. arXiv:1711.05101</td><td>AdamW —— 单独应用权重衰减的方法</td></tr>
   </tbody></table>
   <h3>示例值·说明用模型</h3>
   <ul><li>练习曲线 f(x) = x³ − 3x + 3，起点 x = 2，步长 0.1~0.4</li><li>三种地形（弯曲山谷·圆碗·直窄山谷）的公式、起终点、到达标准（距离 0.1）、最多 800 步及结果步数</li></ul>
@@ -1364,7 +1373,7 @@ $('#b5e').onclick=function(){play5=false;$('#b5p').textContent='▶ 重新开始
 $('#b5r').onclick=function(){play5=false;$('#b5p').textContent='▶ 开始赛跑';set5(0);};set5(0);
 
 /* ── 연습 5+: 보폭을 스스로 정하는 셋 ── */
-var TVAL=OM.TER.valley,RVX=OM.all6(TVAL),ORDX=OM.rank6(RVX);
+var TVAL=OM.TER.valley,RVX=OM.all6(TVAL),MOM2=OM.race(TVAL,'mom',{eta:0.08,beta:0.9});
 var TRG=OM.trace(TVAL,'adagrad',{eta:0.05},200),TRR=OM.trace(TVAL,'rmsprop',{eta:0.05},200);
 var vx1=V($('#cvx1'),function(){
   U.plot($('#cvx1'),{xr:[0,200],yr:[0.008,1],logy:true,
@@ -1378,6 +1387,8 @@ U.ins($('#ix1'),[['m','纵轴是实际与斜率相乘的数（η ÷ √G、η ÷
   ['g','RMSprop 在第 106 步又回升到 0.1281（最小值的 2.9 倍）。旧的斜率淡去，步长就恢复了。'],
   ['a','200 步后离终点的剩余距离：AdaGrad 3.91，RMSprop 0.33。给同样的 η，差距就有这么大。不过把 AdaGrad 的 η 提高到 1.5，它也能在 331 步到达（见下表）。']]);
 
+[['#cvx4','x4'],['#cvx5','x5']].forEach(function(q){var one={};one[q[1]]=RVX[q[1]];V($(q[0]),function(){terrain($(q[0]),'valley',one,null,{lw:1.6});});});
+
 var WD=[0,0.005,0.02,0.05];
 function upxw(d){var r=OM.race(TVAL,'adamw',{eta:0.15,decay:d}),w0=2,w1=w0-0.15*d*w0;
   var it=[['m','假设某个数字是 2.0，Adam 一步的大小是 0.15：① 衰减使 2.0 → '+w1.toFixed(4)+' ② 再走一步 Adam 变为 '+(w1-0.15).toFixed(4)+'。衰减与斜率无关，始终按数字自身的比例来拉。']];
@@ -1390,7 +1401,6 @@ U.btns($('#bxw'),WD.map(function(d){return [d,'衰减 λ = '+d];}),0.005,upxw);u
 
 (function(){var rows=['x3','x6','x2','x4','x5','x1'].map(function(k){
     var r=RVX[k],st=r.steps?(r.steps+' 步'):'800 步内未到达',
-        rk=ORDX.indexOf(k)>=0?(ORDX.indexOf(k)+1)+'':'—',
         why={x1:'一步的大小由人设定，仅此而已。在平缓的谷底慢慢爬。',
              x2:'只调整方向。沿谷底越走越快。',
              x3:'方向和一步的大小都调整。',
@@ -1398,8 +1408,8 @@ U.btns($('#bxw'),WD.map(function(d){return [d,'衰减 λ = '+d];}),0.005,upxw);u
              x5:'只调整一步的大小。能恢复，但方向仍会摇摆。',
              x6:'Adam 加上衰减。在这个山谷里慢 2 步。'}[k],
         eta={x1:'η 0.06',x2:'η 0.06 · β 0.7',x3:'η 0.15',x4:'η 1.5',x5:'η 0.05',x6:'η 0.15 · λ 0.005'}[k];
-    return '<tr><td style="color:var('+RC[k]+')"><b>'+RM[k]+'</b></td><td>'+eta+'</td><td><b>'+st+'</b></td><td>'+rk+'</td><td>'+why+'</td></tr>';}).join('');
-  $('#tbx6').innerHTML='<table class="cmp"><thead><tr><th>步法</th><th>设置</th><th>到达</th><th>排名</th><th>原因</th></tr></thead><tbody>'+rows+'</tbody></table>';})();
+    return '<tr><td style="color:var('+RC[k]+')"><b>'+RM[k]+'</b></td><td>'+eta+'</td><td><b>'+st+'</b></td><td>'+why+'</td></tr>';}).join('')+'<tr style="background:var(--panel2)"><td style="color:var('+RC.x2+')"><b>'+RM.x2+'</b></td><td><b>η 0.08 · β 0.9</b></td><td><b>'+MOM2.steps+' 步'+'</b></td><td>只改了设置，就比这六种都快。</td></tr>';
+  $('#tbx6').innerHTML='<table class="cmp"><thead><tr><th>步法</th><th>设置</th><th>到达</th><th>原因</th></tr></thead><tbody>'+rows+'</tbody></table>';})();
 
 /* ── 연습 6: 실전 연습장 ── */
 var TK=['valley','bowl','ravine'],DESC={valley:'弯曲山谷 — 横向很陡，沿谷底方向却很平缓。与练习 5 相同的地形。',bowl:'圆碗 — 任何方向的陡度都一样。谷底从起点直接可见。',ravine:'直窄山谷 — 上下非常陡，横向非常平缓（陡度差 100 倍）。'};

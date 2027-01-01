@@ -313,7 +313,7 @@ details.abbr summary{cursor:pointer;font-weight:700;color:var(--muted)}
 .ez-c p{font-weight:600}
 .ez-tb{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
 .ez-tb th,.ez-tb td{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
-.ez-tb td:first-child{white-space:nowrap;font-weight:600}.ez-tb td[colspan]{white-space:normal;font-weight:400}
+.ez-tb td:first-child{white-space:nowrap;font-weight:600}.ez-tb td[colspan]{white-space:normal;font-weight:400}#tbx6{overflow-x:auto}#tbx6 table{min-width:620px}#tbx6 td:nth-child(-n+3),#tbx6 th{white-space:nowrap}nav.top .links a{flex:0 0 auto}
 .dialog.lvtalk{display:flex;flex-direction:column;gap:14px;padding:18px 20px;border-radius:12px;border:1px dashed var(--rule);margin:16px 0}
 .pair{gap:20px}.pair>div{padding:18px 20px}
 .panel{padding:22px}
@@ -723,7 +723,7 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: шаг 0.15</pre>
   <span class="tag">Метод: ещё три способа шага</span><span class="tag">Настройки: AdaGrad η 1.5 · RMSprop η 0.05 · AdamW η 0.15 · затухание 0.005</span>
   <div class="easy">
     <details class="ez-why" open><summary>Зачем нужен этот метод</summary><ol>
-      <li>Задача: в тренировке 5 первым был Adam, но он делает сразу две вещи, поэтому непонятно, какая из них сработала.</li>
+      <li>Задача: в тренировке 5 первым был Adam, но он делает сразу две вещи, поэтому непонятно, какая из них сработала. Поэтому здесь мы отдельно рассмотрим способы, которые меняют только размер.</li>
       <li>Ограничение прошлого метода: моментум менял только <b>направление движения</b>, а размер шага во всех направлениях задавался одним и тем же η.</li>
       <li><b>Три решения: ① AdaGrad — возводим все полученные наклоны в квадрат, складываем и делим на корень. ② RMSprop — смотрим в основном на недавние наклоны, а старые постепенно забываем. ③ AdamW — перед Adam отдельно добавляем «лёгкое подтягивание чисел к 0».</b></li></ol>
       <p class="ez-easy"><b>Проще говоря</b> мы разобрали Adam на части. Моментум меняет только направление, AdaGrad и RMSprop — только размер шага, а Adam — и то и другое.</p></details>
@@ -736,7 +736,7 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: шаг 0.15</pre>
         <tr><td>θ ← θ − η g ÷ (√G + ε)</td><td>Вид у обоих одинаковый (у RMSprop вместо G стоит s). Наклон делится на собственную величину, поэтому размер шага почти не зависит от величины наклона.</td></tr>
         <tr><td colspan="2" style="padding:0"><details class="eqx" style="margin:4px 0"><summary>Посмотреть ещё одну строку формулы AdamW (можно пропустить)</summary><table class="ez-tb"><tbody><tr><td>θ ← θ − η λ θ</td><td>Первая часть AdamW. Независимо от наклона число немного подтягивается к 0 пропорционально самому себе. λ (лямбда) — сила подтягивания (затухание).</td></tr>
         <tr><td>Затем один шаг Adam</td><td>После подтягивания делаем обычный шаг Adam. Поэтому один шаг состоит из двух частей.</td></tr></tbody></table></details></td></tr></tbody></table>
-      <p><b>Попробуйте на числах</b> Пусть десять раз подряд приходит один и тот же наклон 1. У AdaGrad G идёт 1 → 2 → … → 10, и делитель вырастает до √10 ≈ 3.16. У RMSprop s идёт 0.1 → 0.19 → … и приближается к 1, так что делитель остаётся около 1. Когда наклоны уменьшаются, G у AdaGrad остаётся прежним, а s у RMSprop уменьшается вместе с ними.</p>
+      <p><b>Попробуйте на числах</b> Если десять раз приходит один и тот же наклон 1, у AdaGrad G становится равным 10, и делитель равен √10 ≈ 3.16. У RMSprop s примерно 0.65, и делитель примерно 0.81. А что, если затем десять раз придёт гораздо меньший наклон 0.1? Делитель AdaGrad всё равно немного вырастет, до 3.18, а делитель RMSprop упадёт до 0.48. Чем меньше делитель, тем больше размер шага.</p>
       <div class="ez-q ez-c"><img data-mood="asst_e19" alt="" aria-hidden="true"><p>А, AdaGrad — это «всё, что было до сих пор», а RMSprop — «только недавнее». Поэтому один шаг только уменьшается, а другой может снова вырасти!</p></div></div>
   </div>
   <div class="pair">
@@ -749,6 +749,10 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: шаг 0.15</pre>
     <div class="insight" id="ix1" aria-live="polite"></div>
   </div>
   <div class="panel">
+    <div class="ptitle">Путь AdaGrad (фиолетовый) и RMSprop (зелёный) до финиша — они раз за разом пересекают линию дна (белый пунктир)</div>
+    <div class="twin"><div class="cwrap sq"><canvas id="cvx4" aria-label="AdaGrad: путь"></canvas></div><div class="cwrap sq"><canvas id="cvx5" aria-label="RMSprop: путь"></canvas></div></div>
+  </div>
+  <div class="panel">
     <div class="ptitle">Один шаг AdamW состоит из двух частей — измените силу затухания (изогнутая долина, η 0.15)</div>
     <div class="ctrl"><div class="group" id="bxw"></div></div>
     <div class="insight" id="ixw" aria-live="polite"></div>
@@ -756,13 +760,15 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: шаг 0.15</pre>
   <div class="panel">
     <div class="ptitle">Сколько шагов понадобилось шести способам, чтобы дойти до финиша в одной и той же долине — размер шага у каждого свой</div>
     <div class="tblwrap" id="tbx6"></div>
+    <p class="lim" style="margin-top:8px">Не читайте это как рейтинг. При других настройках порядок меняется: последняя строка — тот же моментум, у которого изменены только шаг и инерция.</p>
   </div>
   <details class="fold"><summary>Как это выглядит в настоящем коде (знать не обязательно)</summary>
     <p>В PyTorch каждый из этих трёх тоже записывается одной строкой. Смотрите только на смысл.</p>
     <pre>torch.optim.Adagrad(params, lr=1.5)                  # складываем всё, что было, и делим
 torch.optim.RMSprop(params, lr=0.05, alpha=0.9)      # усредняем в основном недавнее и делим
 torch.optim.AdamW(params, lr=0.15, weight_decay=0.005)  # Adam + немного подтянуть числа к 0</pre>
-    <p>alpha — это 0.9 из формулы выше, weight_decay — это λ. Числа на этой странице вычисляются по тем же правилам прямо в браузере.</p></details>
+    <p>alpha — это 0.9 из формулы выше, weight_decay — это λ. Числа на этой странице вычисляются по тем же правилам прямо в браузере.</p>
+    <p><b>Не копируйте эти числа как есть.</b> Значения lr выше подобраны для этой маленькой долины и для реального обучения обычно слишком велики. На практике начинайте со значений PyTorch по умолчанию (0.01 у Adagrad и RMSprop, 0.001 у AdamW) и подбирайте дальше.</p></details>
   <div class="assume"><b>Допущения этого упражнения</b> Рельеф, точка старта и условие финиша те же, что в тренировке 5. Размер шага для каждого способа задан отдельно (у адаптивных методов η имеет другой смысл, поэтому одним значением их не уравнять). У обычного SGD, моментума и Adam значения те же, что в тренировке 5, а для AdaGrad и RMSprop взяты самые быстрые из нескольких проверенных. Только на графике выше AdaGrad и RMSprop получили одинаковое η 0.05, чтобы была видна лишь «разница формул». <b>Честно о настройках</b> В этой долине затухание AdamW тянет числа к началу координат, а финиш находится не там, поэтому чем сильнее затухание, тем хуже. Зачем нужен AdamW, на этом рельефе показать нельзя — см. ограничения ниже.</div>
   <p class="lim"><b>Ограничение этого упражнения</b> ① Порядок здесь получен только на этом рельефе и при этих шагах, поэтому он не доказывает, что какой-то способ лучше. Например, при η 0.08 · β 0.9 моментум доходит за 17 шагов и становится первым (попробуйте в тренировке 6). ② Затухание в AdamW нужно, <b>чтобы модель лучше работала на данных, которых она ещё не видела</b>. В задаче, где рельеф неизменен и нужно лишь дойти до финиша, оно помочь не может; здесь мы показали только то, что «один шаг делится на две части». ③ Если посчитать, сколько раз путь пересёк линию дна долины, получится: обычный SGD — 1 раз, AdaGrad — 297 раз за 331 шаг, RMSprop — 244 раза за 338 шагов. Когда наклон делят на его собственную величину, шаг даже рядом с линией дна не становится достаточно маленьким, и её легко проскочить. При этом постоянно уменьшающийся шаг AdaGrad — не только недостаток: при коротком обучении или когда многие числа получают наклон лишь изредка, он становится преимуществом.</p>
   <div class="quiz" data-quiz="p5x"></div>
@@ -892,6 +898,9 @@ torch.optim.AdamW(params, lr=0.15, weight_decay=0.005)  # Adam + немного 
     <tr><td>[4]</td><td>Polyak, B. T. (1964). Some methods of speeding up the convergence of iteration methods. USSR Computational Mathematics and Mathematical Physics, 4(5), 1–17</td><td>Метод момента (инерции)</td></tr>
     <tr><td>[6]</td><td>Choi, D., Shallue, C. J., Nado, Z., Lee, J., Maddison, C. J., &amp; Dahl, G. E. (2019). On Empirical Comparisons of Optimizers for Deep Learning. arXiv:1910.05446</td><td>Раздел «Ограничение аналогии» — что сравнение способов шагов чувствительно к методу настройки</td></tr>
     <tr><td>[5]</td><td>Ahn Sangsun, «Чаша на осях координат — оптимизация модели по 3D-карте» и «Первый шаг в оптимизации» (optimization_3d_map, 2026)</td><td>Связь с предыдущими и следующими частями, общий дизайн и модули</td></tr>
+    <tr><td>[7]</td><td>Duchi, J., Hazan, E., &amp; Singer, Y. (2011). Adaptive Subgradient Methods for Online Learning and Stochastic Optimization. JMLR, 12, 2121–2159</td><td>Формула AdaGrad и его назначение (редко встречающиеся признаки)</td></tr>
+    <tr><td>[8]</td><td>Tieleman, T., &amp; Hinton, G. (2012). Lecture 6.5 — RMSProp. COURSERA: Neural Networks for Machine Learning</td><td>Формула RMSprop (впервые представлена в слайдах лекции)</td></tr>
+    <tr><td>[9]</td><td>Loshchilov, I., &amp; Hutter, F. (2019). Decoupled Weight Decay Regularization. ICLR 2019. arXiv:1711.05101</td><td>AdamW — отдельное применение затухания весов</td></tr>
   </tbody></table>
   <h3>Примерные значения и учебные модели</h3>
   <ul><li>Учебная кривая f(x) = x³ − 3x + 3, старт x = 2, шаг 0.1–0.4</li><li>Формулы трёх рельефов (изогнутая долина·круглая чаша·узкая прямая долина), старт и финиш, критерий финиша (расстояние 0.1), максимум 800 шагов и полученное число шагов</li></ul>
@@ -1364,7 +1373,7 @@ $('#b5e').onclick=function(){play5=false;$('#b5p').textContent='▶ начать
 $('#b5r').onclick=function(){play5=false;$('#b5p').textContent='▶ старт гонки';set5(0);};set5(0);
 
 /* ── 연습 5+: 보폭을 스스로 정하는 셋 ── */
-var TVAL=OM.TER.valley,RVX=OM.all6(TVAL),ORDX=OM.rank6(RVX);
+var TVAL=OM.TER.valley,RVX=OM.all6(TVAL),MOM2=OM.race(TVAL,'mom',{eta:0.08,beta:0.9});
 var TRG=OM.trace(TVAL,'adagrad',{eta:0.05},200),TRR=OM.trace(TVAL,'rmsprop',{eta:0.05},200);
 var vx1=V($('#cvx1'),function(){
   U.plot($('#cvx1'),{xr:[0,200],yr:[0.008,1],logy:true,
@@ -1378,6 +1387,8 @@ U.ins($('#ix1'),[['m','По вертикали — число, на которо
   ['g','RMSprop к 106-му шагу снова вырос до 0.1281 (в 2.9 раза больше минимума). Старые наклоны ослабли, и размер шага восстановился.'],
   ['a','Расстояние до финиша после 200 шагов: AdaGrad 3.91, RMSprop 0.33. При одинаковом η разрыв именно такой. Но если поднять η у AdaGrad до 1.5, он доходит за 331 шаг (таблица ниже).']]);
 
+[['#cvx4','x4'],['#cvx5','x5']].forEach(function(q){var one={};one[q[1]]=RVX[q[1]];V($(q[0]),function(){terrain($(q[0]),'valley',one,null,{lw:1.6});});});
+
 var WD=[0,0.005,0.02,0.05];
 function upxw(d){var r=OM.race(TVAL,'adamw',{eta:0.15,decay:d}),w0=2,w1=w0-0.15*d*w0;
   var it=[['m','Пусть число равно 2.0, а размер шага Adam — 0.15: ① затухание: 2.0 → '+w1.toFixed(4)+' ② затем шаг Adam: '+(w1-0.15).toFixed(4)+'. Затухание не зависит от наклона и всегда тянет пропорционально самому числу.']];
@@ -1390,7 +1401,6 @@ U.btns($('#bxw'),WD.map(function(d){return [d,'Затухание λ = '+d];}),0
 
 (function(){var rows=['x3','x6','x2','x4','x5','x1'].map(function(k){
     var r=RVX[k],st=r.steps?(r.steps+''):'Не дошёл за 800',
-        rk=ORDX.indexOf(k)>=0?(ORDX.indexOf(k)+1)+'':'—',
         why={x1:'Размер шага задаёт человек, и всё. По пологому дну почти ползёт.',
              x2:'Меняет только направление. На дне набирает скорость.',
              x3:'Меняет и направление, и размер шага.',
@@ -1398,8 +1408,8 @@ U.btns($('#bxw'),WD.map(function(d){return [d,'Затухание λ = '+d];}),0
              x5:'Меняет только размер шага. Он восстанавливается, но направление всё ещё качается.',
              x6:'Adam с затуханием. В этой долине на 2 шага медленнее.'}[k],
         eta={x1:'η 0.06',x2:'η 0.06 · β 0.7',x3:'η 0.15',x4:'η 1.5',x5:'η 0.05',x6:'η 0.15 · λ 0.005'}[k];
-    return '<tr><td style="color:var('+RC[k]+')"><b>'+RM[k]+'</b></td><td>'+eta+'</td><td><b>'+st+'</b></td><td>'+rk+'</td><td>'+why+'</td></tr>';}).join('');
-  $('#tbx6').innerHTML='<table class="cmp"><thead><tr><th>Способ шага</th><th>Настройки</th><th>Шагов до финиша</th><th>Место</th><th>Почему так</th></tr></thead><tbody>'+rows+'</tbody></table>';})();
+    return '<tr><td style="color:var('+RC[k]+')"><b>'+RM[k]+'</b></td><td>'+eta+'</td><td><b>'+st+'</b></td><td>'+why+'</td></tr>';}).join('')+'<tr style="background:var(--panel2)"><td style="color:var('+RC.x2+')"><b>'+RM.x2+'</b></td><td><b>η 0.08 · β 0.9</b></td><td><b>'+MOM2.steps+''+'</b></td><td>Изменились только настройки, а он быстрее всех шести.</td></tr>';
+  $('#tbx6').innerHTML='<table class="cmp"><thead><tr><th>Способ шага</th><th>Настройки</th><th>Шагов до финиша</th><th>Почему так</th></tr></thead><tbody>'+rows+'</tbody></table>';})();
 
 /* ── 연습 6: 실전 연습장 ── */
 var TK=['valley','bowl','ravine'],DESC={valley:'Изогнутая долина — поперёк крутая, вдоль дна пологая. Тот же рельеф, что в упражнении 5.',bowl:'Круглая чаша — крутизна одинакова во всех направлениях. Дно видно сразу от старта.',ravine:'Узкая прямая долина — вверх и вниз очень круто, по горизонтали очень пологo (разница крутизны 100 раз).'};

@@ -199,7 +199,7 @@ $('#b5e').onclick=function(){play5=false;$('#b5p').textContent='▶ 다시 시�
 $('#b5r').onclick=function(){play5=false;$('#b5p').textContent='▶ 경주 시작';set5(0);};set5(0);
 
 /* ── 연습 5+: 보폭을 스스로 정하는 셋 ── */
-var TVAL=OM.TER.valley,RVX=OM.all6(TVAL),ORDX=OM.rank6(RVX);
+var TVAL=OM.TER.valley,RVX=OM.all6(TVAL),MOM2=OM.race(TVAL,'mom',{eta:0.08,beta:0.9});
 var TRG=OM.trace(TVAL,'adagrad',{eta:0.05},200),TRR=OM.trace(TVAL,'rmsprop',{eta:0.05},200);
 var vx1=V($('#cvx1'),function(){
   U.plot($('#cvx1'),{xr:[0,200],yr:[0.008,1],logy:true,
@@ -213,6 +213,8 @@ U.ins($('#ix1'),[['m','세로축은 기울기에 실제로 곱해지는 수(η �
   ['g','RMSprop은 106걸음째에 0.1281까지 다시 커졌습니다(최솟값의 2.9배). 옛 기울기가 흐려지면서 보폭이 되살아난 것입니다.'],
   ['a','200걸음 뒤 도착점까지 남은 거리: AdaGrad 3.91, RMSprop 0.33. 같은 η를 주면 이만큼 벌어집니다. 다만 AdaGrad도 η를 1.5로 키우면 331걸음에 도착합니다(아래 표).']]);
 
+[['#cvx4','x4'],['#cvx5','x5']].forEach(function(q){var one={};one[q[1]]=RVX[q[1]];V($(q[0]),function(){terrain($(q[0]),'valley',one,null,{lw:1.6});});});
+
 var WD=[0,0.005,0.02,0.05];
 function upxw(d){var r=OM.race(TVAL,'adamw',{eta:0.15,decay:d}),w0=2,w1=w0-0.15*d*w0;
   var it=[['m','숫자 하나가 2.0이고 Adam 한 걸음의 크기가 0.15라고 하면: ① 감쇠로 2.0 → '+w1.toFixed(4)+' ② 그다음 Adam 한 걸음으로 '+(w1-0.15).toFixed(4)+'. 감쇠는 기울기와 상관없이 늘 숫자 자신에 비례해 당깁니다.']];
@@ -225,7 +227,6 @@ U.btns($('#bxw'),WD.map(function(d){return [d,'감쇠 λ = '+d];}),0.005,upxw);u
 
 (function(){var rows=['x3','x6','x2','x4','x5','x1'].map(function(k){
     var r=RVX[k],st=r.steps?(r.steps+'걸음'):'800걸음 안에 못 옴',
-        rk=ORDX.indexOf(k)>=0?(ORDX.indexOf(k)+1)+'등':'—',
         why={x1:'한 걸음의 크기를 사람이 정하고 끝. 완만한 바닥길에서 기어간다.',
              x2:'방향만 손봤다. 바닥길에서 속도가 붙는다.',
              x3:'방향과 걸음 크기를 둘 다 손봤다.',
@@ -233,8 +234,8 @@ U.btns($('#bxw'),WD.map(function(d){return [d,'감쇠 λ = '+d];}),0.005,upxw);u
              x5:'걸음 크기만 손봤다. 되살아나지만 방향은 여전히 흔들린다.',
              x6:'Adam에 감쇠를 붙였다. 이 골짜기에서는 2걸음 늦다.'}[k],
         eta={x1:'η 0.06',x2:'η 0.06 · β 0.7',x3:'η 0.15',x4:'η 1.5',x5:'η 0.05',x6:'η 0.15 · λ 0.005'}[k];
-    return '<tr><td style="color:var('+RC[k]+')"><b>'+RM[k]+'</b></td><td>'+eta+'</td><td><b>'+st+'</b></td><td>'+rk+'</td><td>'+why+'</td></tr>';}).join('');
-  $('#tbx6').innerHTML='<table class="cmp"><thead><tr><th>걸음법</th><th>설정</th><th>도착</th><th>순위</th><th>왜 그런가</th></tr></thead><tbody>'+rows+'</tbody></table>';})();
+    return '<tr><td style="color:var('+RC[k]+')"><b>'+RM[k]+'</b></td><td>'+eta+'</td><td><b>'+st+'</b></td><td>'+why+'</td></tr>';}).join('')+'<tr style="background:var(--panel2)"><td style="color:var('+RC.x2+')"><b>'+RM.x2+'</b></td><td><b>η 0.08 · β 0.9</b></td><td><b>'+MOM2.steps+'걸음'+'</b></td><td>설정만 바꿨는데 여섯보다 모두 빠르다.</td></tr>';
+  $('#tbx6').innerHTML='<table class="cmp"><thead><tr><th>걸음법</th><th>설정</th><th>도착</th><th>왜 그런가</th></tr></thead><tbody>'+rows+'</tbody></table>';})();
 
 /* ── 연습 6: 실전 연습장 ── */
 var TK=['valley','bowl','ravine'],DESC={valley:'휘어진 골짜기 — 가로질러서는 가파르고 바닥길을 따라서는 완만하다. 연습 5와 같은 지형.',bowl:'둥근 그릇 — 어느 방향이든 가파름이 같다. 바닥이 출발점에서 곧장 보인다.',ravine:'곧고 좁은 골짜기 — 위아래로는 아주 가파르고, 가로로는 아주 완만하다(가파름 차이 100배).'};

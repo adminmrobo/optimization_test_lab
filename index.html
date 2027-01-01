@@ -313,7 +313,7 @@ details.abbr summary{cursor:pointer;font-weight:700;color:var(--muted)}
 .ez-c p{font-weight:600}
 .ez-tb{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
 .ez-tb th,.ez-tb td{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
-.ez-tb td:first-child{white-space:nowrap;font-weight:600}.ez-tb td[colspan]{white-space:normal;font-weight:400}
+.ez-tb td:first-child{white-space:nowrap;font-weight:600}.ez-tb td[colspan]{white-space:normal;font-weight:400}#tbx6{overflow-x:auto}#tbx6 table{min-width:620px}#tbx6 td:nth-child(-n+3),#tbx6 th{white-space:nowrap}nav.top .links a{flex:0 0 auto}
 .dialog.lvtalk{display:flex;flex-direction:column;gap:14px;padding:18px 20px;border-radius:12px;border:1px dashed var(--rule);margin:16px 0}
 .pair{gap:20px}.pair>div{padding:18px 20px}
 .panel{padding:22px}
@@ -723,7 +723,7 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: 보폭 0.15</pre>
   <span class="tag">방법: 걸음법 셋 더</span><span class="tag">설정: AdaGrad η 1.5 · RMSprop η 0.05 · AdamW η 0.15 · 감쇠 0.005</span>
   <div class="easy">
     <details class="ez-why" open><summary>왜 이 방법을 쓰나</summary><ol>
-      <li>문제: 연습 5에서 Adam이 1등이었지만, Adam은 두 가지를 한꺼번에 하는 방법이라 어느 쪽이 효과를 냈는지 알 수 없다.</li>
+      <li>문제: 연습 5에서 Adam이 1등이었지만, Adam은 두 가지를 한꺼번에 하는 방법이라 어느 쪽이 효과를 냈는지 알 수 없다. 그래서 여기서는 크기만 손보는 방법을 따로 떼어 본다.</li>
       <li>앞 방법의 한계: 모멘텀은 <b>가는 방향</b>만 손봤고, 한 걸음의 크기는 모든 방향에 같은 η를 그대로 썼다.</li>
       <li><b>해법 셋: ① AdaGrad — 지금까지 받은 기울기를 모두 제곱해 더하고, 그 뿌리로 나눈다. ② RMSprop — 최근 기울기 위주로 보고 옛것은 흐린다. ③ AdamW — Adam 앞에 "숫자를 조금 0 쪽으로 당기는 일"을 따로 붙인다.</b></li></ol>
       <p class="ez-easy"><b>쉽게 말하면</b> Adam을 둘로 뜯어 본 것입니다. 방향만 손본 것이 모멘텀, 한 걸음의 크기만 손본 것이 AdaGrad와 RMSprop, 둘 다 한 것이 Adam입니다.</p></details>
@@ -736,7 +736,7 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: 보폭 0.15</pre>
         <tr><td>θ ← θ − η g ÷ (√G + ε)</td><td>둘 다 같은 꼴(RMSprop은 G 자리에 s). 기울기를 그 크기로 나누니, 한 걸음의 크기가 기울기 크기와 거의 상관없어진다.</td></tr>
         <tr><td colspan="2" style="padding:0"><details class="eqx" style="margin:4px 0"><summary>AdamW 식 조각 한 줄 더 보기 (넘어가도 괜찮아요)</summary><table class="ez-tb"><tbody><tr><td>θ ← θ − η λ θ</td><td>AdamW의 앞부분. 기울기와 상관없이, 숫자 자신에 비례해 조금 0 쪽으로 당긴다. λ(람다)가 당기는 세기(감쇠).</td></tr>
         <tr><td>그다음 Adam 한 걸음</td><td>당긴 뒤에 Adam을 그대로 한 번. 그래서 한 걸음이 두 부분이다.</td></tr></tbody></table></details></td></tr></tbody></table>
-      <p><b>숫자로 한 번 해 보기</b> 같은 기울기 1을 열 번 받았다고 합시다. AdaGrad의 G는 1 → 2 → … → 10이라 나누는 수가 √10 ≈ 3.16으로 커집니다. RMSprop의 s는 0.1 → 0.19 → … → 1에 가까워져 나누는 수가 1 근처에 머뭅니다. 기울기가 줄어들면 AdaGrad의 G는 그대로지만 RMSprop의 s는 같이 줄어듭니다.</p>
+      <p><b>숫자로 한 번 해 보기</b> 같은 기울기 1을 열 번 받으면 AdaGrad의 G는 10이 되어 나누는 수가 √10 ≈ 3.16이고, RMSprop의 s는 약 0.65가 되어 나누는 수가 약 0.81입니다. 이어서 훨씬 작은 기울기 0.1을 열 번 더 받으면 어떻게 될까요? AdaGrad가 나누는 수는 3.18로 조금 더 커지지만, RMSprop이 나누는 수는 0.48로 줄어듭니다. 나누는 수가 줄면 보폭은 커집니다.</p>
       <div class="ez-q ez-c"><img data-mood="asst_e19" alt="" aria-hidden="true"><p>아, AdaGrad는 "지금까지 전부", RMSprop은 "요즘만"이네요. 그래서 하나는 줄기만 하고 하나는 다시 커지는 거군요!</p></div></div>
   </div>
   <div class="pair">
@@ -749,6 +749,10 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: 보폭 0.15</pre>
     <div class="insight" id="ix1" aria-live="polite"></div>
   </div>
   <div class="panel">
+    <div class="ptitle">AdaGrad(보라)와 RMSprop(초록)이 도착까지 지나간 길 — 바닥선(흰 점선)을 좌우로 넘나듭니다</div>
+    <div class="twin"><div class="cwrap sq"><canvas id="cvx4" aria-label="AdaGrad의 경로"></canvas></div><div class="cwrap sq"><canvas id="cvx5" aria-label="RMSprop의 경로"></canvas></div></div>
+  </div>
+  <div class="panel">
     <div class="ptitle">AdamW의 한 걸음은 두 부분 — 감쇠 세기를 바꿔 보세요 (휘어진 골짜기, η 0.15)</div>
     <div class="ctrl"><div class="group" id="bxw"></div></div>
     <div class="insight" id="ixw" aria-live="polite"></div>
@@ -756,13 +760,15 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: 보폭 0.15</pre>
   <div class="panel">
     <div class="ptitle">여섯 걸음법이 같은 골짜기에서 도착까지 쓴 걸음 수 — 보폭은 저마다 다릅니다</div>
     <div class="tblwrap" id="tbx6"></div>
+    <p class="lim" style="margin-top:8px">순위표로 읽지 마세요. 설정을 바꾸면 순서가 달라집니다 — 마지막 줄은 같은 모멘텀의 보폭과 관성만 바꾼 것입니다.</p>
   </div>
   <details class="fold"><summary>실제 코드로 보면 (몰라도 됩니다)</summary>
     <p>파이토치(PyTorch)에서는 이 셋도 한 줄입니다. 뜻만 보세요.</p>
     <pre>torch.optim.Adagrad(params, lr=1.5)                  # 지금까지 전부 더해서 나눈다
 torch.optim.RMSprop(params, lr=0.05, alpha=0.9)      # 요즘 것 위주로 평균 내서 나눈다
 torch.optim.AdamW(params, lr=0.15, weight_decay=0.005)  # Adam + 숫자를 조금 0 쪽으로</pre>
-    <p>alpha가 위 식의 0.9, weight_decay가 λ입니다. 이 페이지의 계산은 같은 규칙을 브라우저에서 직접 계산한 것입니다.</p></details>
+    <p>alpha가 위 식의 0.9, weight_decay가 λ입니다. 이 페이지의 계산은 같은 규칙을 브라우저에서 직접 계산한 것입니다.</p>
+    <p><b>그대로 복사하지 마세요.</b> 위 lr은 이 작은 골짜기에 맞춘 값이라 실제 학습에는 대개 너무 큽니다. 실제로는 파이토치 기본값(Adagrad·RMSprop 0.01, AdamW 0.001)에서 시작해 조정합니다.</p></details>
   <div class="assume"><b>이 연습의 가정</b> 지형·출발점·도착 기준은 연습 5와 같습니다. 보폭은 걸음법마다 따로 정했습니다(적응형은 η의 뜻이 달라 같은 값으로 맞출 수 없습니다). 바닐라·모멘텀·Adam은 연습 5의 값 그대로이고, AdaGrad와 RMSprop은 여러 값을 돌려 가장 빨랐던 값입니다. 위 그래프만 AdaGrad와 RMSprop에 같은 η 0.05를 주어 "식의 차이"만 드러나게 했습니다. <b>설정에 대한 솔직한 말</b> 이 골짜기에서 AdamW의 감쇠는 숫자를 원점 쪽으로 당기는데, 도착점이 원점이 아니라서 감쇠가 커질수록 손해만 납니다. AdamW가 왜 쓰이는지는 이 지형으로는 보일 수 없습니다 — 아래 한계를 보세요.</div>
   <p class="lim"><b>이 연습의 한계</b> ① 여기 순위는 이 지형, 이 보폭에서의 결과라 어느 방법이 더 낫다는 증거가 아닙니다. 예를 들어 모멘텀을 η 0.08 · β 0.9로 바꾸면 17걸음으로 1등이 됩니다(연습 6에서 직접 해 보세요). ② AdamW의 감쇠는 <b>처음 보는 데이터에서 더 잘 맞히게 하려고</b> 쓰는 장치입니다. 이 페이지처럼 지형이 고정되어 있고 도착점만 맞히면 되는 문제에서는 도움이 될 수 없고, 여기서 보여 준 것은 "한 걸음이 두 부분으로 나뉜다"는 모양뿐입니다. ③ 골짜기 바닥선을 좌우로 넘나든 횟수를 세어 보면 바닐라는 1번, AdaGrad는 331걸음 중 297번, RMSprop은 338걸음 중 244번입니다. 기울기를 그 크기로 나누면 바닥선 가까이에서도 한 걸음이 충분히 작아지지 않아 지나치기 쉽습니다. 한편 AdaGrad의 줄기만 하는 보폭은 단점만은 아닙니다. 학습을 짧게 끝내거나 기울기를 가끔만 받는 숫자가 많은 문제에서는 오히려 장점이 됩니다.</p>
   <div class="quiz" data-quiz="p5x"></div>
@@ -892,6 +898,9 @@ torch.optim.AdamW(params, lr=0.15, weight_decay=0.005)  # Adam + 숫자를 조�
     <tr><td>[4]</td><td>Polyak, B. T. (1964). Some methods of speeding up the convergence of iteration methods. USSR Computational Mathematics and Mathematical Physics, 4(5), 1–17</td><td>모멘텀(관성) 방법</td></tr>
     <tr><td>[6]</td><td>Choi, D., Shallue, C. J., Nado, Z., Lee, J., Maddison, C. J., &amp; Dahl, G. E. (2019). On Empirical Comparisons of Optimizers for Deep Learning. arXiv:1910.05446</td><td>정리 "비유의 한계" — 걸음법 비교가 설정 조정 방식에 민감하다는 점</td></tr>
     <tr><td>[5]</td><td>안상선, 「좌표축 위의 그릇 — 3D 지도로 본 모델 최적화」·「최적화 첫걸음」 (optimization_3d_map, 2026)</td><td>앞뒤 편 연결, 공용 디자인·모듈</td></tr>
+    <tr><td>[7]</td><td>Duchi, J., Hazan, E., &amp; Singer, Y. (2011). Adaptive Subgradient Methods for Online Learning and Stochastic Optimization. JMLR, 12, 2121–2159</td><td>AdaGrad의 식과 만든 목적(드물게 나오는 특징)</td></tr>
+    <tr><td>[8]</td><td>Tieleman, T., &amp; Hinton, G. (2012). Lecture 6.5 — RMSProp. COURSERA: Neural Networks for Machine Learning</td><td>RMSprop의 식(강의 자료로 처음 소개)</td></tr>
+    <tr><td>[9]</td><td>Loshchilov, I., &amp; Hutter, F. (2019). Decoupled Weight Decay Regularization. ICLR 2019. arXiv:1711.05101</td><td>AdamW — 가중치 감쇠를 따로 적용하는 방법</td></tr>
   </tbody></table>
   <h3>예시값·설명용 모형인 것</h3>
   <ul><li>연습 곡선 f(x) = x³ − 3x + 3, 출발점 x = 2, 보폭 0.1~0.4</li><li>세 지형(휘어진 골짜기·둥근 그릇·곧고 좁은 골짜기)의 식, 출발·도착점, 도착 기준(거리 0.1), 최대 800걸음과 그 결과 걸음 수</li></ul>
@@ -1364,7 +1373,7 @@ $('#b5e').onclick=function(){play5=false;$('#b5p').textContent='▶ 다시 시�
 $('#b5r').onclick=function(){play5=false;$('#b5p').textContent='▶ 경주 시작';set5(0);};set5(0);
 
 /* ── 연습 5+: 보폭을 스스로 정하는 셋 ── */
-var TVAL=OM.TER.valley,RVX=OM.all6(TVAL),ORDX=OM.rank6(RVX);
+var TVAL=OM.TER.valley,RVX=OM.all6(TVAL),MOM2=OM.race(TVAL,'mom',{eta:0.08,beta:0.9});
 var TRG=OM.trace(TVAL,'adagrad',{eta:0.05},200),TRR=OM.trace(TVAL,'rmsprop',{eta:0.05},200);
 var vx1=V($('#cvx1'),function(){
   U.plot($('#cvx1'),{xr:[0,200],yr:[0.008,1],logy:true,
@@ -1378,6 +1387,8 @@ U.ins($('#ix1'),[['m','세로축은 기울기에 실제로 곱해지는 수(η �
   ['g','RMSprop은 106걸음째에 0.1281까지 다시 커졌습니다(최솟값의 2.9배). 옛 기울기가 흐려지면서 보폭이 되살아난 것입니다.'],
   ['a','200걸음 뒤 도착점까지 남은 거리: AdaGrad 3.91, RMSprop 0.33. 같은 η를 주면 이만큼 벌어집니다. 다만 AdaGrad도 η를 1.5로 키우면 331걸음에 도착합니다(아래 표).']]);
 
+[['#cvx4','x4'],['#cvx5','x5']].forEach(function(q){var one={};one[q[1]]=RVX[q[1]];V($(q[0]),function(){terrain($(q[0]),'valley',one,null,{lw:1.6});});});
+
 var WD=[0,0.005,0.02,0.05];
 function upxw(d){var r=OM.race(TVAL,'adamw',{eta:0.15,decay:d}),w0=2,w1=w0-0.15*d*w0;
   var it=[['m','숫자 하나가 2.0이고 Adam 한 걸음의 크기가 0.15라고 하면: ① 감쇠로 2.0 → '+w1.toFixed(4)+' ② 그다음 Adam 한 걸음으로 '+(w1-0.15).toFixed(4)+'. 감쇠는 기울기와 상관없이 늘 숫자 자신에 비례해 당깁니다.']];
@@ -1390,7 +1401,6 @@ U.btns($('#bxw'),WD.map(function(d){return [d,'감쇠 λ = '+d];}),0.005,upxw);u
 
 (function(){var rows=['x3','x6','x2','x4','x5','x1'].map(function(k){
     var r=RVX[k],st=r.steps?(r.steps+'걸음'):'800걸음 안에 못 옴',
-        rk=ORDX.indexOf(k)>=0?(ORDX.indexOf(k)+1)+'등':'—',
         why={x1:'한 걸음의 크기를 사람이 정하고 끝. 완만한 바닥길에서 기어간다.',
              x2:'방향만 손봤다. 바닥길에서 속도가 붙는다.',
              x3:'방향과 걸음 크기를 둘 다 손봤다.',
@@ -1398,8 +1408,8 @@ U.btns($('#bxw'),WD.map(function(d){return [d,'감쇠 λ = '+d];}),0.005,upxw);u
              x5:'걸음 크기만 손봤다. 되살아나지만 방향은 여전히 흔들린다.',
              x6:'Adam에 감쇠를 붙였다. 이 골짜기에서는 2걸음 늦다.'}[k],
         eta={x1:'η 0.06',x2:'η 0.06 · β 0.7',x3:'η 0.15',x4:'η 1.5',x5:'η 0.05',x6:'η 0.15 · λ 0.005'}[k];
-    return '<tr><td style="color:var('+RC[k]+')"><b>'+RM[k]+'</b></td><td>'+eta+'</td><td><b>'+st+'</b></td><td>'+rk+'</td><td>'+why+'</td></tr>';}).join('');
-  $('#tbx6').innerHTML='<table class="cmp"><thead><tr><th>걸음법</th><th>설정</th><th>도착</th><th>순위</th><th>왜 그런가</th></tr></thead><tbody>'+rows+'</tbody></table>';})();
+    return '<tr><td style="color:var('+RC[k]+')"><b>'+RM[k]+'</b></td><td>'+eta+'</td><td><b>'+st+'</b></td><td>'+why+'</td></tr>';}).join('')+'<tr style="background:var(--panel2)"><td style="color:var('+RC.x2+')"><b>'+RM.x2+'</b></td><td><b>η 0.08 · β 0.9</b></td><td><b>'+MOM2.steps+'걸음'+'</b></td><td>설정만 바꿨는데 여섯보다 모두 빠르다.</td></tr>';
+  $('#tbx6').innerHTML='<table class="cmp"><thead><tr><th>걸음법</th><th>설정</th><th>도착</th><th>왜 그런가</th></tr></thead><tbody>'+rows+'</tbody></table>';})();
 
 /* ── 연습 6: 실전 연습장 ── */
 var TK=['valley','bowl','ravine'],DESC={valley:'휘어진 골짜기 — 가로질러서는 가파르고 바닥길을 따라서는 완만하다. 연습 5와 같은 지형.',bowl:'둥근 그릇 — 어느 방향이든 가파름이 같다. 바닥이 출발점에서 곧장 보인다.',ravine:'곧고 좁은 골짜기 — 위아래로는 아주 가파르고, 가로로는 아주 완만하다(가파름 차이 100배).'};

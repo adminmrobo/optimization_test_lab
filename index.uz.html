@@ -313,7 +313,7 @@ details.abbr summary{cursor:pointer;font-weight:700;color:var(--muted)}
 .ez-c p{font-weight:600}
 .ez-tb{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
 .ez-tb th,.ez-tb td{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
-.ez-tb td:first-child{white-space:nowrap;font-weight:600}.ez-tb td[colspan]{white-space:normal;font-weight:400}
+.ez-tb td:first-child{white-space:nowrap;font-weight:600}.ez-tb td[colspan]{white-space:normal;font-weight:400}#tbx6{overflow-x:auto}#tbx6 table{min-width:620px}#tbx6 td:nth-child(-n+3),#tbx6 th{white-space:nowrap}nav.top .links a{flex:0 0 auto}
 .dialog.lvtalk{display:flex;flex-direction:column;gap:14px;padding:18px 20px;border-radius:12px;border:1px dashed var(--rule);margin:16px 0}
 .pair{gap:20px}.pair>div{padding:18px 20px}
 .panel{padding:22px}
@@ -723,7 +723,7 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: qadam 0.15</pre>
   <span class="tag">Usul: yana uchta qadam usuli</span><span class="tag">Sozlama: AdaGrad η 1.5 · RMSprop η 0.05 · AdamW η 0.15 · soʻnish 0.005</span>
   <div class="easy">
     <details class="ez-why" open><summary>Bu usul nega kerak</summary><ol>
-      <li>Muammo: 5-mashqda Adam birinchi boʻldi, lekin u ikki ishni bir vaqtda bajaradi, shuning uchun qaysi biri yordam berganini bilib boʻlmaydi.</li>
+      <li>Muammo: 5-mashqda Adam birinchi boʻldi, lekin u ikki ishni bir vaqtda bajaradi, shuning uchun qaysi biri yordam berganini bilib boʻlmaydi. Shuning uchun bu yerda faqat kattalikni oʻzgartiradigan usullarni alohida koʻramiz.</li>
       <li>Oldingi usulning chegarasi: momentum faqat <b>harakat yoʻnalishini</b> oʻzgartirdi, qadam kattaligi uchun esa hamma yoʻnalishda bir xil η ishlatildi.</li>
       <li><b>Uch yechim: ① AdaGrad — shu paytgacha olingan barcha qiyaliklarni kvadratga oshirib qoʻshadi va ildiziga boʻladi. ② RMSprop — asosan yaqindagi qiyaliklarga qaraydi, eskilarini xiralashtiradi. ③ AdamW — Adamdan oldin “sonlarni 0 tomonga biroz tortish”ni alohida qoʻshadi.</b></li></ol>
       <p class="ez-easy"><b>Oddiy qilib aytganda</b> biz Adamni qismlarga ajratdik. Momentum faqat yoʻnalishni, AdaGrad va RMSprop faqat qadam kattaligini, Adam esa ikkalasini ham oʻzgartiradi.</p></details>
@@ -736,7 +736,7 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: qadam 0.15</pre>
         <tr><td>θ ← θ − η g ÷ (√G + ε)</td><td>Ikkalasining koʻrinishi bir xil (RMSpropda G oʻrnida s). Qiyalik oʻz kattaligiga boʻlingani uchun qadam kattaligi qiyalik kattaligiga deyarli bogʻliq boʻlmaydi.</td></tr>
         <tr><td colspan="2" style="padding:0"><details class="eqx" style="margin:4px 0"><summary>AdamW formulasidan yana bir qator koʻrish (oʻtkazib yuborsangiz ham boʻladi)</summary><table class="ez-tb"><tbody><tr><td>θ ← θ − η λ θ</td><td>AdamWning birinchi qismi. Qiyalikdan qatʼi nazar, sonni oʻziga mutanosib ravishda 0 tomonga biroz tortadi. λ (lambda) — tortish kuchi (soʻnish).</td></tr>
         <tr><td>Soʻng bitta Adam qadami</td><td>Tortgandan keyin odatdagi Adam qadami bajariladi. Shuning uchun bitta qadam ikki qismdan iborat.</td></tr></tbody></table></details></td></tr></tbody></table>
-      <p><b>Raqamlar bilan bir marta hisoblang</b> Bir xil qiyalik 1 oʻn marta keldi, deylik. AdaGradda G 1 → 2 → … → 10 boʻladi, boʻluvchi √10 ≈ 3.16 gacha kattalashadi. RMSpropda s 0.1 → 0.19 → … boʻlib 1 ga yaqinlashadi, boʻluvchi 1 atrofida qoladi. Qiyaliklar kichraysa, AdaGradning G si oʻzgarmaydi, RMSpropning s si esa birga kichrayadi.</p>
+      <p><b>Raqamlar bilan bir marta hisoblang</b> Bir xil qiyalik 1 oʻn marta kelsa, AdaGradda G 10 ga teng boʻladi, boʻluvchi √10 ≈ 3.16. RMSpropda s taxminan 0.65, boʻluvchi taxminan 0.81. Endi ancha kichik qiyalik 0.1 yana oʻn marta kelsa-chi? AdaGradning boʻluvchisi baribir 3.18 gacha biroz oshadi, RMSpropning boʻluvchisi esa 0.48 gacha tushadi. Boʻluvchi kichraysa, qadam kattalashadi.</p>
       <div class="ez-q ez-c"><img data-mood="asst_e19" alt="" aria-hidden="true"><p>Ha, AdaGrad “shu paytgacha hammasi”, RMSprop esa “faqat yaqindagisi” ekan. Shuning uchun biri faqat kichrayadi, ikkinchisi yana kattalasha oladi!</p></div></div>
   </div>
   <div class="pair">
@@ -749,6 +749,10 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: qadam 0.15</pre>
     <div class="insight" id="ix1" aria-live="polite"></div>
   </div>
   <div class="panel">
+    <div class="ptitle">AdaGrad (binafsha) va RMSprop (yashil) marragacha bosib oʻtgan yoʻl — ular tub chizigʻini (oq punktir) qayta-qayta kesib oʻtadi</div>
+    <div class="twin"><div class="cwrap sq"><canvas id="cvx4" aria-label="AdaGrad yoʻli"></canvas></div><div class="cwrap sq"><canvas id="cvx5" aria-label="RMSprop yoʻli"></canvas></div></div>
+  </div>
+  <div class="panel">
     <div class="ptitle">AdamWning bitta qadami ikki qismdan iborat — soʻnish kuchini oʻzgartirib koʻring (egilgan vodiy, η 0.15)</div>
     <div class="ctrl"><div class="group" id="bxw"></div></div>
     <div class="insight" id="ixw" aria-live="polite"></div>
@@ -756,13 +760,15 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: qadam 0.15</pre>
   <div class="panel">
     <div class="ptitle">Olti usul bir xil vodiyda marraga yetguncha bosgan qadamlar soni — har birining qadam kattaligi oʻziga xos</div>
     <div class="tblwrap" id="tbx6"></div>
+    <p class="lim" style="margin-top:8px">Buni reyting deb oʻqimang. Sozlama oʻzgarsa, tartib ham oʻzgaradi — oxirgi qator oʻsha momentum, faqat qadami va inersiyasi oʻzgartirilgan.</p>
   </div>
   <details class="fold"><summary>Haqiqiy kodda qanday koʻrinadi (bilmasangiz ham boʻladi)</summary>
     <p>PyTorch'da bu uchtasi ham bir qatordan yoziladi. Faqat maʼnosiga qarang.</p>
     <pre>torch.optim.Adagrad(params, lr=1.5)                  # shu paytgacha hammasini qoʻshib boʻladi
 torch.optim.RMSprop(params, lr=0.05, alpha=0.9)      # asosan yaqindagilarini oʻrtachalab boʻladi
 torch.optim.AdamW(params, lr=0.15, weight_decay=0.005)  # Adam + sonlarni 0 tomonga biroz tortish</pre>
-    <p>alpha — yuqoridagi formuladagi 0.9, weight_decay — λ. Bu sahifadagi sonlar xuddi shu qoidalar bilan brauzerning oʻzida hisoblanadi.</p></details>
+    <p>alpha — yuqoridagi formuladagi 0.9, weight_decay — λ. Bu sahifadagi sonlar xuddi shu qoidalar bilan brauzerning oʻzida hisoblanadi.</p>
+    <p><b>Bu sonlarni aynan koʻchirmang.</b> Yuqoridagi lr qiymatlari shu kichik vodiyga moslangan va haqiqiy oʻqitish uchun odatda juda katta. Amalda PyTorch standart qiymatlaridan (Adagrad va RMSprop uchun 0.01, AdamW uchun 0.001) boshlab moslang.</p></details>
   <div class="assume"><b>Bu mashqning farazlari</b> Relyef, boshlanish nuqtasi va yetib kelish mezoni 5-mashqdagidek. Qadam kattaligi har bir usul uchun alohida belgilangan (moslashuvchan usullarda η ning maʼnosi boshqacha, shuning uchun bitta qiymatga tenglab boʻlmaydi). Vanilla, momentum va Adam uchun 5-mashqdagi qiymatlar qoldirildi, AdaGrad va RMSprop uchun esa sinab koʻrilgan bir nechta qiymatning eng tezi olindi. Faqat yuqoridagi grafikda AdaGrad va RMSpropga bir xil η 0.05 berildi, toki faqat “formulalar farqi” koʻrinsin. <b>Sozlama haqida rostini aytsak</b> bu vodiyda AdamWning soʻnishi sonlarni koordinata boshiga tortadi, marra esa u yerda emas, shuning uchun soʻnish kuchaygan sari faqat zarar boʻladi. AdamW nega ishlatilishini bu relyefda koʻrsatib boʻlmaydi — quyidagi chegaralarga qarang.</div>
   <p class="lim"><b>Bu mashqning chegarasi</b> ① Bu tartib faqat shu relyef va shu qadamlardagi natija, shuning uchun u biror usul yaxshiroq ekanini isbotlamaydi. Masalan, momentum η 0.08 · β 0.9 bilan 17 qadamda yetib, birinchi boʻladi (6-mashqda sinab koʻring). ② AdamWning soʻnishi <b>model hali koʻrmagan maʼlumotlarda yaxshiroq ishlashi uchun</b> qoʻllanadi. Relyef oʻzgarmas va faqat marraga yetish kerak boʻlgan bunday masalada u yordam bera olmaydi; bu yerda faqat “bitta qadam ikki qismga boʻlinishi” koʻrsatildi. ③ Yoʻl vodiy tubi chizigʻini necha marta kesib oʻtganini sanasak: vanilla 1 marta, AdaGrad 331 qadamda 297 marta, RMSprop 338 qadamda 244 marta. Qiyalik oʻz kattaligiga boʻlinsa, tub chizigʻi yaqinida ham qadam yetarlicha kichraymaydi va undan oʻtib ketish oson boʻladi. Shu bilan birga, AdaGradning faqat kichrayadigan qadami faqat kamchilik emas: oʻqitish qisqa boʻlsa yoki koʻp sonlar qiyalikni onda-sonda olsa, u afzallikka aylanadi.</p>
   <div class="quiz" data-quiz="p5x"></div>
@@ -892,6 +898,9 @@ torch.optim.AdamW(params, lr=0.15, weight_decay=0.005)  # Adam + sonlarni 0 tomo
     <tr><td>[4]</td><td>Polyak, B. T. (1964). Some methods of speeding up the convergence of iteration methods. USSR Computational Mathematics and Mathematical Physics, 4(5), 1–17</td><td>Momentum (inersiya) usuli</td></tr>
     <tr><td>[6]</td><td>Choi, D., Shallue, C. J., Nado, Z., Lee, J., Maddison, C. J., &amp; Dahl, G. E. (2019). On Empirical Comparisons of Optimizers for Deep Learning. arXiv:1910.05446</td><td>Xulosaning «Taqqoslashning chegarasi» bandi — qadam usullarini solishtirish sozlash usuliga sezgir ekanligi</td></tr>
     <tr><td>[5]</td><td>Ahn Sangsun, «Idish o‘qlar ustida — 3D xarita orqali model optimallashtirishi» va «Optimallashtirish birinchi qadam» (optimization_3d_map, 2026)</td><td>Oldingi-keyingi qismlar bilan bog‘lanish, umumiy dizayn va modullar</td></tr>
+    <tr><td>[7]</td><td>Duchi, J., Hazan, E., &amp; Singer, Y. (2011). Adaptive Subgradient Methods for Online Learning and Stochastic Optimization. JMLR, 12, 2121–2159</td><td>AdaGrad formulasi va maqsadi (kam uchraydigan belgilar)</td></tr>
+    <tr><td>[8]</td><td>Tieleman, T., &amp; Hinton, G. (2012). Lecture 6.5 — RMSProp. COURSERA: Neural Networks for Machine Learning</td><td>RMSprop formulasi (ilk bor maʼruza slaydlarida berilgan)</td></tr>
+    <tr><td>[9]</td><td>Loshchilov, I., &amp; Hutter, F. (2019). Decoupled Weight Decay Regularization. ICLR 2019. arXiv:1711.05101</td><td>AdamW — vazn soʻnishini alohida qoʻllash</td></tr>
   </tbody></table>
   <h3>Misol qiymat va tushuntirish modeli boʻlganlar</h3>
   <ul><li>Mashq egri chizig‘i f(x) = x³ − 3x + 3, boshlanish x = 2, qadam 0.1–0.4</li><li>Uch relyef (egilgan vodiy, dumaloq idish, tor to‘g‘ri vodiy) formulalari, boshlanish va tugash nuqtalari, tugash mezoni (masofa 0.1), maksimal 800 qadam va natijadagi qadam soni</li></ul>
@@ -1364,7 +1373,7 @@ $('#b5e').onclick=function(){play5=false;$('#b5p').textContent='▶ Qayta boshla
 $('#b5r').onclick=function(){play5=false;$('#b5p').textContent='▶ Poygani boshlash';set5(0);};set5(0);
 
 /* ── 연습 5+: 보폭을 스스로 정하는 셋 ── */
-var TVAL=OM.TER.valley,RVX=OM.all6(TVAL),ORDX=OM.rank6(RVX);
+var TVAL=OM.TER.valley,RVX=OM.all6(TVAL),MOM2=OM.race(TVAL,'mom',{eta:0.08,beta:0.9});
 var TRG=OM.trace(TVAL,'adagrad',{eta:0.05},200),TRR=OM.trace(TVAL,'rmsprop',{eta:0.05},200);
 var vx1=V($('#cvx1'),function(){
   U.plot($('#cvx1'),{xr:[0,200],yr:[0.008,1],logy:true,
@@ -1378,6 +1387,8 @@ U.ins($('#ix1'),[['m','Vertikal oʻq — qiyalikka amalda koʻpaytiriladigan son
   ['g','RMSprop 106-qadamda yana 0.1281 gacha kattalashdi (eng kichik qiymatidan 2.9 barobar). Eski qiyaliklar xiralashib, qadam kattaligi tiklandi.'],
   ['a','200 qadamdan keyin marragacha qolgan masofa: AdaGrad 3.91, RMSprop 0.33. Bir xil η berilsa, farq shuncha. Ammo AdaGradning η si 1.5 ga oshirilsa, u ham 331 qadamda yetib keladi (quyidagi jadval).']]);
 
+[['#cvx4','x4'],['#cvx5','x5']].forEach(function(q){var one={};one[q[1]]=RVX[q[1]];V($(q[0]),function(){terrain($(q[0]),'valley',one,null,{lw:1.6});});});
+
 var WD=[0,0.005,0.02,0.05];
 function upxw(d){var r=OM.race(TVAL,'adamw',{eta:0.15,decay:d}),w0=2,w1=w0-0.15*d*w0;
   var it=[['m','Bir son 2.0, Adam qadamining kattaligi 0.15 boʻlsin: ① soʻnish bilan 2.0 → '+w1.toFixed(4)+' ② soʻng bitta Adam qadami bilan '+(w1-0.15).toFixed(4)+'. Soʻnish qiyalikka bogʻliq emas, doim sonning oʻziga mutanosib tortadi.']];
@@ -1390,7 +1401,6 @@ U.btns($('#bxw'),WD.map(function(d){return [d,'Soʻnish λ = '+d];}),0.005,upxw)
 
 (function(){var rows=['x3','x6','x2','x4','x5','x1'].map(function(k){
     var r=RVX[k],st=r.steps?(r.steps+' qadam'):'800 qadamda yetmadi',
-        rk=ORDX.indexOf(k)>=0?(ORDX.indexOf(k)+1)+'':'—',
         why={x1:'Qadam kattaligini odam belgilaydi, xolos. Yotiq tub yoʻlida emaklab boradi.',
              x2:'Faqat yoʻnalishni oʻzgartiradi. Tub yoʻlida tezlashadi.',
              x3:'Yoʻnalishni ham, qadam kattaligini ham oʻzgartiradi.',
@@ -1398,8 +1408,8 @@ U.btns($('#bxw'),WD.map(function(d){return [d,'Soʻnish λ = '+d];}),0.005,upxw)
              x5:'Faqat qadam kattaligini oʻzgartiradi. Qadam tiklanadi, lekin yoʻnalish hali ham tebranadi.',
              x6:'Adamga soʻnish qoʻshilgan. Bu vodiyda 2 qadam sekinroq.'}[k],
         eta={x1:'η 0.06',x2:'η 0.06 · β 0.7',x3:'η 0.15',x4:'η 1.5',x5:'η 0.05',x6:'η 0.15 · λ 0.005'}[k];
-    return '<tr><td style="color:var('+RC[k]+')"><b>'+RM[k]+'</b></td><td>'+eta+'</td><td><b>'+st+'</b></td><td>'+rk+'</td><td>'+why+'</td></tr>';}).join('');
-  $('#tbx6').innerHTML='<table class="cmp"><thead><tr><th>Qadam usuli</th><th>Sozlama</th><th>Yetib kelish</th><th>Oʻrin</th><th>Sababi</th></tr></thead><tbody>'+rows+'</tbody></table>';})();
+    return '<tr><td style="color:var('+RC[k]+')"><b>'+RM[k]+'</b></td><td>'+eta+'</td><td><b>'+st+'</b></td><td>'+why+'</td></tr>';}).join('')+'<tr style="background:var(--panel2)"><td style="color:var('+RC.x2+')"><b>'+RM.x2+'</b></td><td><b>η 0.08 · β 0.9</b></td><td><b>'+MOM2.steps+' qadam'+'</b></td><td>Faqat sozlama oʻzgardi, lekin oltitasining hammasidan tez.</td></tr>';
+  $('#tbx6').innerHTML='<table class="cmp"><thead><tr><th>Qadam usuli</th><th>Sozlama</th><th>Yetib kelish</th><th>Sababi</th></tr></thead><tbody>'+rows+'</tbody></table>';})();
 
 /* ── 연습 6: 실전 연습장 ── */
 var TK=['valley','bowl','ravine'],DESC={valley:'Egilgan vodiy — ko‘ndalang tik, tag yo‘lak bo‘ylab silliq. 5-mashqdagi relyef bilan bir xil.',bowl:'Dumaloq idish — har yo‘nalishda tiklik bir xil. Tag boshlanish nuqtasidan to‘g‘ridan-to‘g‘ri ko‘rinadi.',ravine:'Tor to‘g‘ri vodiy — yuqoriga-pastga juda tik, ko‘ndalangga juda silliq (tiklik farqi 100 marta).'};

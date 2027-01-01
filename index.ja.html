@@ -313,7 +313,7 @@ details.abbr summary{cursor:pointer;font-weight:700;color:var(--muted)}
 .ez-c p{font-weight:600}
 .ez-tb{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
 .ez-tb th,.ez-tb td{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
-.ez-tb td:first-child{white-space:nowrap;font-weight:600}.ez-tb td[colspan]{white-space:normal;font-weight:400}
+.ez-tb td:first-child{white-space:nowrap;font-weight:600}.ez-tb td[colspan]{white-space:normal;font-weight:400}#tbx6{overflow-x:auto}#tbx6 table{min-width:620px}#tbx6 td:nth-child(-n+3),#tbx6 th{white-space:nowrap}nav.top .links a{flex:0 0 auto}
 .dialog.lvtalk{display:flex;flex-direction:column;gap:14px;padding:18px 20px;border-radius:12px;border:1px dashed var(--rule);margin:16px 0}
 .pair{gap:20px}.pair>div{padding:18px 20px}
 .panel{padding:22px}
@@ -723,7 +723,7 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: 歩幅 0.15</pre>
   <span class="tag">方法: 歩き方をさらに三つ</span><span class="tag">設定: AdaGrad η 1.5 · RMSprop η 0.05 · AdamW η 0.15 · 減衰 0.005</span>
   <div class="easy">
     <details class="ez-why" open><summary>なぜこの方法を使うのか</summary><ol>
-      <li>問題: 練習5では Adam が1位でしたが、Adam は二つのことを同時に行うので、どちらが効いたのかわかりません。</li>
+      <li>問題: 練習5では Adam が1位でしたが、Adam は二つのことを同時に行うので、どちらが効いたのかわかりません。そこでここでは、大きさだけを調整する方法を別に取り出して見ます。</li>
       <li>前の方法の限界: モメンタムは<b>進む方向</b>だけを調整し、一歩の大きさはどの方向にも同じ η をそのまま使いました。</li>
       <li><b>解決の三つ: ① AdaGrad — これまでに受け取った傾きをすべて二乗して足し、その平方根で割る。② RMSprop — 最近の傾きを中心に見て、古いものは薄める。③ AdamW — Adam の前に「数字を少し 0 の方へ引く作業」を別に付ける。</b></li></ol>
       <p class="ez-easy"><b>やさしく言えば</b> Adam を分解してみたものです。方向だけを調整したのがモメンタム、一歩の大きさだけを調整したのが AdaGrad と RMSprop、両方を行うのが Adam です。</p></details>
@@ -736,7 +736,7 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: 歩幅 0.15</pre>
         <tr><td>θ ← θ − η g ÷ (√G + ε)</td><td>どちらも同じ形(RMSprop は G の場所に s)。傾きをその大きさで割るので、一歩の大きさは傾きの大きさとほとんど関係なくなります。</td></tr>
         <tr><td colspan="2" style="padding:0"><details class="eqx" style="margin:4px 0"><summary>AdamW の式のかけらをもう一行見る(飛ばしても大丈夫です)</summary><table class="ez-tb"><tbody><tr><td>θ ← θ − η λ θ</td><td>AdamW の前半。傾きとは関係なく、数字自身に比例して少し 0 の方へ引きます。λ(ラムダ)が引く強さ(減衰)です。</td></tr>
         <tr><td>そのあと Adam の一歩</td><td>引いたあとに Adam をそのまま一回。だから一歩が二つの部分に分かれます。</td></tr></tbody></table></details></td></tr></tbody></table>
-      <p><b>数字で一度やってみる</b> 同じ傾き1を十回受け取ったとします。AdaGrad の G は 1 → 2 → … → 10 となり、割る数は √10 ≈ 3.16 まで大きくなります。RMSprop の s は 0.1 → 0.19 → … と1に近づき、割る数は1の近くにとどまります。傾きが小さくなると、AdaGrad の G はそのままですが、RMSprop の s は一緒に小さくなります。</p>
+      <p><b>数字で一度やってみる</b> 同じ傾き1を十回受け取ると、AdaGrad の G は10になり、割る数は √10 ≈ 3.16 です。RMSprop の s は約0.65になり、割る数は約0.81です。続けて、ずっと小さい傾き0.1をもう十回受け取るとどうなるでしょうか。AdaGrad の割る数は3.18へ少し大きくなりますが、RMSprop の割る数は0.48に減ります。割る数が減ると、歩幅は大きくなります。</p>
       <div class="ez-q ez-c"><img data-mood="asst_e19" alt="" aria-hidden="true"><p>あ、AdaGrad は「これまで全部」、RMSprop は「最近だけ」なんですね。だから一方は小さくなる一方で、もう一方はまた大きくなれるんですね!</p></div></div>
   </div>
   <div class="pair">
@@ -749,6 +749,10 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: 歩幅 0.15</pre>
     <div class="insight" id="ix1" aria-live="polite"></div>
   </div>
   <div class="panel">
+    <div class="ptitle">AdaGrad(紫)と RMSprop(緑)が到着までに通った道 — 谷底の線(白い点線)を左右にまたぎます</div>
+    <div class="twin"><div class="cwrap sq"><canvas id="cvx4" aria-label="AdaGradの経路"></canvas></div><div class="cwrap sq"><canvas id="cvx5" aria-label="RMSpropの経路"></canvas></div></div>
+  </div>
+  <div class="panel">
     <div class="ptitle">AdamW の一歩は二つの部分 — 減衰の強さを変えてみてください(曲がった谷、η 0.15)</div>
     <div class="ctrl"><div class="group" id="bxw"></div></div>
     <div class="insight" id="ixw" aria-live="polite"></div>
@@ -756,13 +760,15 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: 歩幅 0.15</pre>
   <div class="panel">
     <div class="ptitle">六つの歩き方が同じ谷で到着までに使った歩数 — 歩幅はそれぞれ違います</div>
     <div class="tblwrap" id="tbx6"></div>
+    <p class="lim" style="margin-top:8px">順位表として読まないでください。設定を変えると順番が変わります — 最後の行は、同じモメンタムの歩幅と慣性だけを変えたものです。</p>
   </div>
   <details class="fold"><summary>実際のコードで見ると(知らなくても大丈夫です)</summary>
     <p>PyTorch では、この三つもそれぞれ一行です。意味だけ見てください。</p>
     <pre>torch.optim.Adagrad(params, lr=1.5)                  # これまで全部を足して割る
 torch.optim.RMSprop(params, lr=0.05, alpha=0.9)      # 最近のもの中心に平均して割る
 torch.optim.AdamW(params, lr=0.15, weight_decay=0.005)  # Adam + 数字を少し 0 の方へ</pre>
-    <p>alpha が上の式の0.9、weight_decay が λ です。このページの計算は、同じ規則をブラウザで直接計算したものです。</p></details>
+    <p>alpha が上の式の0.9、weight_decay が λ です。このページの計算は、同じ規則をブラウザで直接計算したものです。</p>
+    <p><b>このままコピーしないでください。</b>上の lr はこの小さな谷に合わせた値で、実際の学習にはたいてい大きすぎます。実際には PyTorch の既定値(Adagrad・RMSprop は0.01、AdamW は0.001)から始めて調整します。</p></details>
   <div class="assume"><b>この練習の前提</b> 地形・出発点・到着の基準は練習5と同じです。歩幅は歩き方ごとに別々に決めました(適応型は η の意味が違うため、同じ値にそろえられません)。素のSGD・モメンタム・Adam は練習5の値のままで、AdaGrad と RMSprop はいくつかの値を試して最も速かった値です。上のグラフだけは AdaGrad と RMSprop に同じ η 0.05 を与え、「式の違い」だけが見えるようにしました。<b>設定についての正直な話</b> この谷では、AdamW の減衰は数字を原点の方へ引きますが、到着点は原点ではないので、減衰が大きいほど損をするだけです。AdamW がなぜ使われるのかは、この地形では示せません — 下の限界を見てください。</div>
   <p class="lim"><b>この練習の限界</b> ① ここでの順位は、この地形・この歩幅での結果なので、どの方法が優れているかの証拠にはなりません。たとえばモメンタムを η 0.08 · β 0.9 に変えると、17歩で1位になります(練習6で試してみてください)。② AdamW の減衰は<b>初めて見るデータでよりよく当てるため</b>の仕組みです。このページのように地形が固定され、到着点に着けばよい問題では役に立てず、ここで示したのは「一歩が二つの部分に分かれる」という形だけです。③ 谷底の線を左右にまたいだ回数を数えると、素のSGDは1回、AdaGrad は331歩のうち297回、RMSprop は338歩のうち244回です。傾きをその大きさで割ると、谷底の線の近くでも一歩が十分に小さくならず、行き過ぎやすくなります。一方、AdaGrad の小さくなり続ける歩幅は短所だけではありません。学習を短く終える場合や、傾きをたまにしか受け取らない数字が多い問題では、かえって長所になります。</p>
   <div class="quiz" data-quiz="p5x"></div>
@@ -892,6 +898,9 @@ torch.optim.AdamW(params, lr=0.15, weight_decay=0.005)  # Adam + 数字を少し
     <tr><td>[4]</td><td>Polyak, B. T. (1964). Some methods of speeding up the convergence of iteration methods. USSR Computational Mathematics and Mathematical Physics, 4(5), 1–17</td><td>モメンタム(慣性)法</td></tr>
     <tr><td>[6]</td><td>Choi, D., Shallue, C. J., Nado, Z., Lee, J., Maddison, C. J., &amp; Dahl, G. E. (2019). On Empirical Comparisons of Optimizers for Deep Learning. arXiv:1910.05446</td><td>まとめ「比喩の限界」 — 歩き方の比較が設定の調整方法に敏感だという点</td></tr>
     <tr><td>[5]</td><td>安相善、「座標軸の上の器 — 3D 地図で見たモデル最適化」・「最適化の第一歩」(optimization_3d_map、2026)</td><td>前後の編をつなぐ、共通のデザイン・モジュール</td></tr>
+    <tr><td>[7]</td><td>Duchi, J., Hazan, E., &amp; Singer, Y. (2011). Adaptive Subgradient Methods for Online Learning and Stochastic Optimization. JMLR, 12, 2121–2159</td><td>AdaGrad の式と作られた目的(まれにしか出ない特徴)</td></tr>
+    <tr><td>[8]</td><td>Tieleman, T., &amp; Hinton, G. (2012). Lecture 6.5 — RMSProp. COURSERA: Neural Networks for Machine Learning</td><td>RMSprop の式(講義資料で初めて紹介)</td></tr>
+    <tr><td>[9]</td><td>Loshchilov, I., &amp; Hutter, F. (2019). Decoupled Weight Decay Regularization. ICLR 2019. arXiv:1711.05101</td><td>AdamW — 重み減衰を別に適用する方法</td></tr>
   </tbody></table>
   <h3>例示値・説明用モデルであること</h3>
   <ul><li>練習の曲線 f(x) = x³ − 3x + 3、出発点 x = 2、歩幅 0.1〜0.4</li><li>三つの地形(曲がった谷・丸いお椀・まっすぐで狭い谷)の式、出発・到着点、到着基準(距離 0.1)、最大 800 歩とその結果の歩数</li></ul>
@@ -1364,7 +1373,7 @@ $('#b5e').onclick=function(){play5=false;$('#b5p').textContent='▶ 最初から
 $('#b5r').onclick=function(){play5=false;$('#b5p').textContent='▶ 競争スタート';set5(0);};set5(0);
 
 /* ── 연습 5+: 보폭을 스스로 정하는 셋 ── */
-var TVAL=OM.TER.valley,RVX=OM.all6(TVAL),ORDX=OM.rank6(RVX);
+var TVAL=OM.TER.valley,RVX=OM.all6(TVAL),MOM2=OM.race(TVAL,'mom',{eta:0.08,beta:0.9});
 var TRG=OM.trace(TVAL,'adagrad',{eta:0.05},200),TRR=OM.trace(TVAL,'rmsprop',{eta:0.05},200);
 var vx1=V($('#cvx1'),function(){
   U.plot($('#cvx1'),{xr:[0,200],yr:[0.008,1],logy:true,
@@ -1378,6 +1387,8 @@ U.ins($('#ix1'),[['m','縦軸は傾きに実際に掛かる数(η ÷ √G、η �
   ['g','RMSprop は106歩目に 0.1281 まで再び大きくなりました(最小値の2.9倍)。古い傾きが薄れて、歩幅がよみがえったのです。'],
   ['a','200歩のあと到着点までの残りの距離: AdaGrad 3.91、RMSprop 0.33。同じ η を与えるとこれだけ開きます。ただし AdaGrad も η を1.5に上げれば331歩で到着します(下の表)。']]);
 
+[['#cvx4','x4'],['#cvx5','x5']].forEach(function(q){var one={};one[q[1]]=RVX[q[1]];V($(q[0]),function(){terrain($(q[0]),'valley',one,null,{lw:1.6});});});
+
 var WD=[0,0.005,0.02,0.05];
 function upxw(d){var r=OM.race(TVAL,'adamw',{eta:0.15,decay:d}),w0=2,w1=w0-0.15*d*w0;
   var it=[['m','ある数字が 2.0 で、Adam の一歩の大きさが 0.15 だとすると: ① 減衰で 2.0 → '+w1.toFixed(4)+' ② そのあと Adam の一歩で '+(w1-0.15).toFixed(4)+'。減衰は傾きとは関係なく、いつも数字自身に比例して引きます。']];
@@ -1390,7 +1401,6 @@ U.btns($('#bxw'),WD.map(function(d){return [d,'減衰 λ = '+d];}),0.005,upxw);u
 
 (function(){var rows=['x3','x6','x2','x4','x5','x1'].map(function(k){
     var r=RVX[k],st=r.steps?(r.steps+'歩'):'800歩以内に着けず',
-        rk=ORDX.indexOf(k)>=0?(ORDX.indexOf(k)+1)+'位':'—',
         why={x1:'一歩の大きさを人が決めて終わり。緩やかな谷底の道を這うように進む。',
              x2:'方向だけを調整。谷底の道で速度がつく。',
              x3:'方向と一歩の大きさの両方を調整。',
@@ -1398,8 +1408,8 @@ U.btns($('#bxw'),WD.map(function(d){return [d,'減衰 λ = '+d];}),0.005,upxw);u
              x5:'一歩の大きさだけを調整。よみがえるが、方向はまだ揺れる。',
              x6:'Adam に減衰を付けた。この谷では2歩遅い。'}[k],
         eta={x1:'η 0.06',x2:'η 0.06 · β 0.7',x3:'η 0.15',x4:'η 1.5',x5:'η 0.05',x6:'η 0.15 · λ 0.005'}[k];
-    return '<tr><td style="color:var('+RC[k]+')"><b>'+RM[k]+'</b></td><td>'+eta+'</td><td><b>'+st+'</b></td><td>'+rk+'</td><td>'+why+'</td></tr>';}).join('');
-  $('#tbx6').innerHTML='<table class="cmp"><thead><tr><th>歩き方</th><th>設定</th><th>到着</th><th>順位</th><th>その理由</th></tr></thead><tbody>'+rows+'</tbody></table>';})();
+    return '<tr><td style="color:var('+RC[k]+')"><b>'+RM[k]+'</b></td><td>'+eta+'</td><td><b>'+st+'</b></td><td>'+why+'</td></tr>';}).join('')+'<tr style="background:var(--panel2)"><td style="color:var('+RC.x2+')"><b>'+RM.x2+'</b></td><td><b>η 0.08 · β 0.9</b></td><td><b>'+MOM2.steps+'歩'+'</b></td><td>設定を変えただけで、六つのどれよりも速い。</td></tr>';
+  $('#tbx6').innerHTML='<table class="cmp"><thead><tr><th>歩き方</th><th>設定</th><th>到着</th><th>その理由</th></tr></thead><tbody>'+rows+'</tbody></table>';})();
 
 /* ── 연습 6: 실전 연습장 ── */
 var TK=['valley','bowl','ravine'],DESC={valley:'曲がった谷 — 横切る方向は急で、谷底の道に沿う方向は緩やか。練習 5 と同じ地形。',bowl:'丸いお椀 — どの方向も急さが同じ。谷底が出発点から直接見えます。',ravine:'まっすぐで狭い谷 — 上下はとても急で、横方向はとても緩やか(急さの差 100 倍)。'};

@@ -25,6 +25,8 @@ eq('5+ AdaGrad 남은 거리',+TA.dist[199][1].toFixed(2),3.91);eq('5+ RMSprop �
 eq('5+ AdamW λ0.02',OM.race(V,'adamw',{eta:0.15,decay:0.02}).steps,444);eq('5+ AdamW λ0.05 도착 못 함',OM.race(V,'adamw',{eta:0.15,decay:0.05}).steps,null);
 const cross=P=>{let n=0,b=0;for(let i=1;i<P.length;i++){const g=Math.sign(P[i][1]-0.3*P[i][0]*P[i][0]);if(b&&g!==b)n++;b=g;}return n;};
 eq('5+ 바닥선 넘나듦 바닐라',cross(S6.x1.path),1);eq('5+ 바닥선 넘나듦 AdaGrad',cross(S6.x4.path),297);eq('5+ 바닥선 넘나듦 RMSprop',cross(S6.x5.path),244);
+let g5=0,s5=0;for(let i=0;i<10;i++){g5+=1;s5=0.9*s5+0.1;}eq('5+ 기울기 1 열 번: 나누는 수 AdaGrad',+Math.sqrt(g5).toFixed(2),3.16);eq('5+ 기울기 1 열 번: 나누는 수 RMSprop',+Math.sqrt(s5).toFixed(2),0.81);
+for(let i=0;i<10;i++){g5+=0.01;s5=0.9*s5+0.001;}eq('5+ 이어서 0.1 열 번 AdaGrad',+Math.sqrt(g5).toFixed(2),3.18);eq('5+ 이어서 0.1 열 번 RMSprop',+Math.sqrt(s5).toFixed(2),0.48);
 // 연습 6 미션
 const sg=e=>OM.race(V,'sgd',{eta:e});eq('미션1 η0.08',sg(0.08).steps,322);eq('미션1 η0.09',sg(0.09).steps,286);eq('미션1 η0.07 실패',sg(0.07).steps>350,true);eq('미션1 η0.10 도착 못 함',sg(0.10).steps,null);
 eq('미션2 β0.9 η0.10 튕김',OM.race(V,'mom',{eta:0.10,beta:0.9}).out,true);eq('미션2 기본은 안 튕김',R.x2.out,false);

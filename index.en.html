@@ -313,7 +313,7 @@ details.abbr summary{cursor:pointer;font-weight:700;color:var(--muted)}
 .ez-c p{font-weight:600}
 .ez-tb{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
 .ez-tb th,.ez-tb td{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
-.ez-tb td:first-child{white-space:nowrap;font-weight:600}.ez-tb td[colspan]{white-space:normal;font-weight:400}
+.ez-tb td:first-child{white-space:nowrap;font-weight:600}.ez-tb td[colspan]{white-space:normal;font-weight:400}#tbx6{overflow-x:auto}#tbx6 table{min-width:620px}#tbx6 td:nth-child(-n+3),#tbx6 th{white-space:nowrap}nav.top .links a{flex:0 0 auto}
 .dialog.lvtalk{display:flex;flex-direction:column;gap:14px;padding:18px 20px;border-radius:12px;border:1px dashed var(--rule);margin:16px 0}
 .pair{gap:20px}.pair>div{padding:18px 20px}
 .panel{padding:22px}
@@ -723,7 +723,7 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: step size 0.15</pre>
   <span class="tag">Method: three more step methods</span><span class="tag">Settings: AdaGrad η 1.5 · RMSprop η 0.05 · AdamW η 0.15 · decay 0.005</span>
   <div class="easy">
     <details class="ez-why" open><summary>Why use this method</summary><ol>
-      <li>Problem: Adam came first in Exercise 5, but Adam does two things at once, so we can't tell which one made the difference.</li>
+      <li>Problem: Adam came first in Exercise 5, but Adam does two things at once, so we can't tell which one made the difference. So here we take methods that adjust only the size and look at them separately.</li>
       <li>Limit of the previous method: momentum only adjusted <b>the direction of travel</b>; for the size of a step it used the same η in every direction.</li>
       <li><b>Three fixes: ① AdaGrad — square every slope received so far, add them up, and divide by the square root. ② RMSprop — look mostly at recent slopes and let old ones fade. ③ AdamW — before Adam, add a separate move that "pulls the numbers slightly toward 0".</b></li></ol>
       <p class="ez-easy"><b>Put simply</b> we are taking Adam apart. Momentum adjusts only the direction, AdaGrad and RMSprop adjust only the size of a step, and Adam does both.</p></details>
@@ -736,7 +736,7 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: step size 0.15</pre>
         <tr><td>θ ← θ − η g ÷ (√G + ε)</td><td>Both have the same form (RMSprop has s in place of G). Dividing the slope by its own size makes the size of a step almost independent of the size of the slope.</td></tr>
         <tr><td colspan="2" style="padding:0"><details class="eqx" style="margin:4px 0"><summary>See one more formula piece for AdamW (fine to skip)</summary><table class="ez-tb"><tbody><tr><td>θ ← θ − η λ θ</td><td>The first part of AdamW. Regardless of the slope, it pulls the number slightly toward 0, in proportion to the number itself. λ (lambda) is the strength of the pull (the decay).</td></tr>
         <tr><td>Then one Adam step</td><td>After the pull, do one ordinary Adam step. That is why a single step has two parts.</td></tr></tbody></table></details></td></tr></tbody></table>
-      <p><b>Try once with a number</b> Suppose you receive the same slope, 1, ten times. AdaGrad's G goes 1 → 2 → … → 10, so the divisor grows to √10 ≈ 3.16. RMSprop's s goes 0.1 → 0.19 → … and approaches 1, so the divisor stays near 1. When the slopes get smaller, AdaGrad's G stays put, but RMSprop's s gets smaller with them.</p>
+      <p><b>Try once with a number</b> Receive the same slope, 1, ten times: AdaGrad's G becomes 10, so it divides by √10 ≈ 3.16, while RMSprop's s becomes about 0.65, so it divides by about 0.81. What if ten much smaller slopes of 0.1 follow? AdaGrad's divisor still creeps up to 3.18, but RMSprop's divisor drops to 0.48. A smaller divisor means a larger step size.</p>
       <div class="ez-q ez-c"><img data-mood="asst_e19" alt="" aria-hidden="true"><p>Ah, AdaGrad means "everything so far" and RMSprop means "only lately". So that's why one only shrinks and the other can grow again!</p></div></div>
   </div>
   <div class="pair">
@@ -749,6 +749,10 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: step size 0.15</pre>
     <div class="insight" id="ix1" aria-live="polite"></div>
   </div>
   <div class="panel">
+    <div class="ptitle">The paths AdaGrad (purple) and RMSprop (green) took to the goal — they cross the floor line (white dots) from side to side</div>
+    <div class="twin"><div class="cwrap sq"><canvas id="cvx4" aria-label="AdaGrad path"></canvas></div><div class="cwrap sq"><canvas id="cvx5" aria-label="RMSprop path"></canvas></div></div>
+  </div>
+  <div class="panel">
     <div class="ptitle">One AdamW step has two parts — try changing the decay strength (curved valley, η 0.15)</div>
     <div class="ctrl"><div class="group" id="bxw"></div></div>
     <div class="insight" id="ixw" aria-live="polite"></div>
@@ -756,13 +760,15 @@ torch.optim.Adam(params, lr=0.15)                # X3 Adam: step size 0.15</pre>
   <div class="panel">
     <div class="ptitle">Steps each of the six methods took to reach the goal in the same valley — each has its own step size</div>
     <div class="tblwrap" id="tbx6"></div>
+    <p class="lim" style="margin-top:8px">Don't read this as a ranking. The order changes with the settings — the last row is the same momentum with only its step size and inertia changed.</p>
   </div>
   <details class="fold"><summary>In real code (you don't need to know it)</summary>
     <p>In PyTorch these three are one line each as well. Just read the meaning.</p>
     <pre>torch.optim.Adagrad(params, lr=1.5)                  # add up everything so far, then divide
 torch.optim.RMSprop(params, lr=0.05, alpha=0.9)      # average mostly recent ones, then divide
 torch.optim.AdamW(params, lr=0.15, weight_decay=0.005)  # Adam + pull the numbers slightly toward 0</pre>
-    <p>alpha is the 0.9 in the formula above, and weight_decay is λ. The numbers on this page are computed directly in your browser with the same rules.</p></details>
+    <p>alpha is the 0.9 in the formula above, and weight_decay is λ. The numbers on this page are computed directly in your browser with the same rules.</p>
+    <p><b>Don't copy these numbers as they are.</b> The lr values above were fitted to this tiny valley and are usually far too large for real training. In practice, start from the PyTorch defaults (0.01 for Adagrad and RMSprop, 0.001 for AdamW) and tune from there.</p></details>
   <div class="assume"><b>Assumptions of this exercise</b> The terrain, start, and arrival rule are the same as in Exercise 5. Each step method has its own step size (for adaptive methods η means something different, so they can't be matched with one value). Vanilla, momentum, and Adam keep their Exercise 5 values, while AdaGrad and RMSprop use the fastest of several values we tried. Only the graph above gives AdaGrad and RMSprop the same η 0.05, so that only the difference between the formulas shows. <b>An honest note on the settings</b> In this valley, AdamW's decay pulls the numbers toward the origin, but the goal is not the origin, so more decay only hurts. This terrain cannot show why AdamW is used — see the limits below.</div>
   <p class="lim"><b>Limits of this exercise</b> ① The ranking holds only for this terrain and these step sizes, so it is not evidence that one method is better. For example, with η 0.08 · β 0.9 momentum takes 17 steps and comes first (try it in Exercise 6). ② AdamW's decay is a device for <b>doing better on data the model has never seen</b>. It cannot help in a problem like this one, where the terrain is fixed and you only need to hit the goal; all we showed here is that "one step splits into two parts". ③ Counting how often each path crossed the valley floor line from side to side gives once for vanilla, 297 times in 331 steps for AdaGrad, and 244 times in 338 steps for RMSprop. When the slope is divided by its own size, a step does not get small enough even near the floor line, so it easily overshoots. AdaGrad's ever-shrinking step size is not only a weakness, though: it becomes an advantage when training is short or when many numbers receive a slope only now and then.</p>
   <div class="quiz" data-quiz="p5x"></div>
@@ -892,6 +898,9 @@ torch.optim.AdamW(params, lr=0.15, weight_decay=0.005)  # Adam + pull the number
     <tr><td>[4]</td><td>Polyak, B. T. (1964). Some methods of speeding up the convergence of iteration methods. USSR Computational Mathematics and Mathematical Physics, 4(5), 1–17</td><td>The momentum (inertia) method</td></tr>
     <tr><td>[6]</td><td>Choi, D., Shallue, C. J., Nado, Z., Lee, J., Maddison, C. J., &amp; Dahl, G. E. (2019). On Empirical Comparisons of Optimizers for Deep Learning. arXiv:1910.05446</td><td>Summary "Limits of the analogy" — that comparison of optimizers is sensitive to how settings are tuned</td></tr>
     <tr><td>[5]</td><td>Ahn Sangsun, "A bowl on the coordinate axes — model optimization seen through a 3D map" and "First steps in optimization" (optimization_3d_map, 2026)</td><td>Linking the front and back parts, shared design and modules</td></tr>
+    <tr><td>[7]</td><td>Duchi, J., Hazan, E., &amp; Singer, Y. (2011). Adaptive Subgradient Methods for Online Learning and Stochastic Optimization. JMLR, 12, 2121–2159</td><td>AdaGrad's formula and its purpose (rarely seen features)</td></tr>
+    <tr><td>[8]</td><td>Tieleman, T., &amp; Hinton, G. (2012). Lecture 6.5 — RMSProp. COURSERA: Neural Networks for Machine Learning</td><td>RMSprop's formula (first introduced in lecture slides)</td></tr>
+    <tr><td>[9]</td><td>Loshchilov, I., &amp; Hutter, F. (2019). Decoupled Weight Decay Regularization. ICLR 2019. arXiv:1711.05101</td><td>AdamW — applying weight decay separately</td></tr>
   </tbody></table>
   <h3>Illustrative example values / illustrative model</h3>
   <ul><li>Practice curve f(x) = x³ − 3x + 3, start x = 2, step sizes 0.1–0.4</li><li>Formulas for the three terrains (curved valley, round bowl, narrow straight valley), start and goal points, goal criterion (distance 0.1), up to 800 steps and the resulting step counts</li></ul>
@@ -1364,7 +1373,7 @@ $('#b5e').onclick=function(){play5=false;$('#b5p').textContent='▶ Start over';
 $('#b5r').onclick=function(){play5=false;$('#b5p').textContent='▶ Start the race';set5(0);};set5(0);
 
 /* ── 연습 5+: 보폭을 스스로 정하는 셋 ── */
-var TVAL=OM.TER.valley,RVX=OM.all6(TVAL),ORDX=OM.rank6(RVX);
+var TVAL=OM.TER.valley,RVX=OM.all6(TVAL),MOM2=OM.race(TVAL,'mom',{eta:0.08,beta:0.9});
 var TRG=OM.trace(TVAL,'adagrad',{eta:0.05},200),TRR=OM.trace(TVAL,'rmsprop',{eta:0.05},200);
 var vx1=V($('#cvx1'),function(){
   U.plot($('#cvx1'),{xr:[0,200],yr:[0.008,1],logy:true,
@@ -1378,6 +1387,8 @@ U.ins($('#ix1'),[['m','The vertical axis is the number actually multiplied by th
   ['g','RMSprop grew back to 0.1281 at step 106 (2.9 times its minimum). As old slopes faded, the step size recovered.'],
   ['a','Distance left to the goal after 200 steps: AdaGrad 3.91, RMSprop 0.33. With the same η, the gap is this wide. But if you raise AdaGrad\'s η to 1.5, it arrives in 331 steps (table below).']]);
 
+[['#cvx4','x4'],['#cvx5','x5']].forEach(function(q){var one={};one[q[1]]=RVX[q[1]];V($(q[0]),function(){terrain($(q[0]),'valley',one,null,{lw:1.6});});});
+
 var WD=[0,0.005,0.02,0.05];
 function upxw(d){var r=OM.race(TVAL,'adamw',{eta:0.15,decay:d}),w0=2,w1=w0-0.15*d*w0;
   var it=[['m','Say a number is 2.0 and one Adam step has size 0.15: ① decay takes 2.0 → '+w1.toFixed(4)+' ② then one Adam step takes it to '+(w1-0.15).toFixed(4)+'. Decay always pulls in proportion to the number itself, regardless of the slope.']];
@@ -1390,7 +1401,6 @@ U.btns($('#bxw'),WD.map(function(d){return [d,'Decay λ = '+d];}),0.005,upxw);up
 
 (function(){var rows=['x3','x6','x2','x4','x5','x1'].map(function(k){
     var r=RVX[k],st=r.steps?(r.steps+' steps'):'Not within 800 steps',
-        rk=ORDX.indexOf(k)>=0?(ORDX.indexOf(k)+1)+'':'—',
         why={x1:'A person sets the size of a step, and that\'s it. It crawls along the gentle floor.',
              x2:'Adjusts only the direction. It picks up speed along the floor.',
              x3:'Adjusts both the direction and the size of a step.',
@@ -1398,8 +1408,8 @@ U.btns($('#bxw'),WD.map(function(d){return [d,'Decay λ = '+d];}),0.005,upxw);up
              x5:'Adjusts only the size of a step. It recovers, but the direction still wobbles.',
              x6:'Adam plus decay. In this valley it is 2 steps slower.'}[k],
         eta={x1:'η 0.06',x2:'η 0.06 · β 0.7',x3:'η 0.15',x4:'η 1.5',x5:'η 0.05',x6:'η 0.15 · λ 0.005'}[k];
-    return '<tr><td style="color:var('+RC[k]+')"><b>'+RM[k]+'</b></td><td>'+eta+'</td><td><b>'+st+'</b></td><td>'+rk+'</td><td>'+why+'</td></tr>';}).join('');
-  $('#tbx6').innerHTML='<table class="cmp"><thead><tr><th>Step method</th><th>Settings</th><th>Arrival</th><th>Rank</th><th>Why</th></tr></thead><tbody>'+rows+'</tbody></table>';})();
+    return '<tr><td style="color:var('+RC[k]+')"><b>'+RM[k]+'</b></td><td>'+eta+'</td><td><b>'+st+'</b></td><td>'+why+'</td></tr>';}).join('')+'<tr style="background:var(--panel2)"><td style="color:var('+RC.x2+')"><b>'+RM.x2+'</b></td><td><b>η 0.08 · β 0.9</b></td><td><b>'+MOM2.steps+' steps'+'</b></td><td>Only the settings changed, yet it is faster than all six.</td></tr>';
+  $('#tbx6').innerHTML='<table class="cmp"><thead><tr><th>Step method</th><th>Settings</th><th>Arrival</th><th>Why</th></tr></thead><tbody>'+rows+'</tbody></table>';})();
 
 /* ── 연습 6: 실전 연습장 ── */
 var TK=['valley','bowl','ravine'],DESC={valley:'Curved valley — steep across, gentle along the bottom. The same terrain as Exercise 5.',bowl:'Round bowl — the steepness is the same in every direction. The bottom is visible straight from the start.',ravine:'Narrow straight valley — very steep up and down, very gentle sideways (100× difference in steepness).'};
